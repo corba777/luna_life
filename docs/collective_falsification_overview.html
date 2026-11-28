@@ -263,6 +263,16 @@ p.open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
       </tbody>
     </table></div>
     <p class="cap">x̄: share of the 100 cells on H<sub>T</sub>, generations 13–24, range over the four worlds. Each test was fixed before its runs; one-sided exact permutation, four worlds against four.</p>
+    <p><strong>World 3 is easier for every model, because of where models test.</strong> At δ 1/8 its false rule differs from the true one on strings ending in D, and the strings models like to try, such as ABCD and AAAD, are of that kind. A random tester would put 12.5 % of its tests there. In the rule-only runs (δ 1/8 · B 1) the share of tests that land on the region was:</p>
+    <div class="frame"><table>
+      <thead><tr><th>model</th><th class="n">world 3</th><th class="n">worlds 0–2</th></tr></thead>
+      <tbody>
+        <tr><td>gpt-oss-20b</td><td class="n">53 %</td><td class="n">20–34 %</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td class="n">65 %</td><td class="n">5–15 %</td></tr>
+        <tr><td>gpt-oss-120b</td><td class="n">75 %</td><td class="n">4–23 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">One test per cell. So δ is the rarity of the error for a uniform tester, not for these models, and x̄ should not be compared across worlds without this share. The tests above compare the two message conditions within the same four worlds, so they are not affected; in world 3 the gap is smaller because most cells find the counterexample themselves. Counted after the data.</p>
     <p class="open"><button type="button" class="cbtn" data-x="d8" data-m="oss20">Open: gpt-oss-20b, δ 1/8</button> <button type="button" class="cbtn" data-x="d64" data-m="luna">gpt-6-luna, δ 1/64</button> <button type="button" class="cbtn" data-x="b4" data-m="haiku">Claude Haiku 5.5, four tests</button></p>
   </section>
 
