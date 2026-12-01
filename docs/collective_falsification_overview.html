@@ -159,7 +159,7 @@ p.open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </nav>
 <main>
   <header class="hero">
-    <p class="meta">Constitutional Life · QX track · overview, 2026-11-27</p>
+    <p class="meta">Constitutional Life · QX track · overview, December 2026</p>
     <h1>Collective Falsification</h1>
     <p class="lede">A population of language-model agents shares one wrong rule. Each agent can test a few inputs and message its neighbours. What does it take for the population to find the error, and to replace it with the right rule?</p>
     <p class="meta">Artem Zvyagintsev · the question was raised by <a href="https://misovalko.github.io/">Michal Valko</a> (Isara Labs and Inria)</p>
@@ -173,10 +173,10 @@ p.open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   <section id="tldr" class="tldr">
     <h2 class="nob">Summary</h2>
     <ul>
-      <li><strong>Passing on evidence, not rule names, is what spreads a correction</strong> for most models. With a common error, populations that may attach one result to their message reach the true rule more often than populations that send rule names only (gpt-oss-20b, Claude Haiku 5.5; tests fixed in advance, four worlds against four). gpt-6-luna is the exception: it follows a majority of its neighbours' rule names, so names alone already carry a common error.</li>
-      <li><strong>Finding a refutation is not finding the rule.</strong> When the error is rare, one counterexample fits the true rule and a simpler wrong one equally well, and cells take the simpler one.</li>
-      <li><strong>Two partial results, together, lead a cell to the true rule; neither does alone.</strong> Given a counterexample received from a neighbour and its own result against the simpler rule, a single cell names the true rule (gpt-6-luna, Claude Haiku 5.5; everything else in the prompt fixed). In Claude Haiku 5.5 populations with four tests per cell, 129 of the 189 cells that reached it held both pieces; that is observed there, not isolated.</li>
-      <li><strong>Models fail at different steps:</strong> one does not update on a received counterexample, another updates but rarely passes the evidence on, a third follows names. Each step is measured separately, in isolation, and compared with what the populations do.</li>
+      <li><strong>Passing on evidence, not rule names, is what spreads a correction</strong> for most models. With a common error, populations that may attach one result to their message reach the true rule more often than populations that send rule names only (gpt-oss-20b, gpt-oss-120b, Claude Haiku 5.5; tests fixed in advance, four worlds against four). gpt-6-luna is the exception: it follows a majority of its neighbours' rule names, so names alone already carry a common error.</li>
+      <li><strong>Finding a refutation is not finding the rule.</strong> When the error is rare, one counterexample fits the true rule and a simpler wrong one equally well, and cells take the simpler one. With a rare error and four tests per cell, gpt-oss-120b populations allowed to send a result did no better than those sending rule names (p = 35/70): few cells found a counterexample (44, 0, 1 and 0 in worlds 0–3). Its rule names still pointed neighbours to the right inputs: after a neighbour named H<sub>T</sub>, 65 % of a cell's tests went where H<sub>T</sub> and H<sub>F</sub> differ, against 0.7 % (test fixed in advance; <a href="https://corba777.github.io/luna_life/collective_falsification.html#entry-29">entry 29</a>).</li>
+      <li><strong>Two partial results, together, lead a cell to the true rule; neither does alone.</strong> Given a counterexample received from a neighbour and its own result against the simpler rule, a single cell names the true rule (gpt-6-luna, gpt-oss-120b, Claude Haiku 5.5; everything else in the prompt fixed). In Claude Haiku 5.5 populations with four tests per cell, 129 of the 189 cells that reached it held both pieces; that is observed there, not isolated.</li>
+      <li><strong>Models fail at different steps:</strong> one does not update on a received counterexample, another updates but rarely passes the evidence on, a third follows names. Each step is measured separately, in isolation, and compared with what the populations do. A simulator built from these single-cell rates did not predict how far gpt-oss-120b populations with a rare error get: 4 of 8 runs fell inside its predicted bands (fixed in advance; <a href="https://corba777.github.io/luna_life/collective_falsification.html#entry-29">entry 29</a>).</li>
     </ul>
   </section>
 
@@ -193,6 +193,7 @@ p.open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
       <div class="card"><p class="cn">04</p><h3>Protocol</h3>
         <dl><dt>Models</dt><dd>gpt-6-luna (named Luna in the preregistrations), gpt-oss-20b, gpt-oss-120b, Claude Haiku 5.5, Qwen3.6 (single cells only)</dd><dt>Same prompt</dt><dd>byte-equal for every model; only the model changes</dd><dt>Measure</dt><dd>x̄: share of the 100 cells on H<sub>T</sub>, generations 13–24</dd><dt>Tests</dt><dd>exact permutation, four runs or worlds against four (70 splits); single cells: 95 % cell bootstrap</dd></dl></div>
     </div>
+    <p>What the two message conditions change in the prompt. In one sentence, the description of a message gains "and it may also carry one test result you have (your own or one shared with you), written as input -> output". Once a cell holds a result, the instructions also gain the option to publish it. For cells in the same state nothing else differs (gpt-oss-120b · 1/8 · 1 · world 0: 124 such pairs of prompts, rebuilt from the runs and matched to the stored prompt hashes).</p>
     <h3>Why a rare error is hard</h3>
     <div class="frame"><table class="wrap rtab">
       <thead><tr><th>input region</th><th>H<sub>F</sub> (start)</th><th>U (simpler)</th><th>H<sub>T</sub> (true)</th></tr></thead>
