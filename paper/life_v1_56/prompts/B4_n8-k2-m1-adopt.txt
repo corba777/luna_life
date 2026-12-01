@@ -1,0 +1,144 @@
+You are one cell among 100 on a wrapping 10×10 grid.
+
+Each cell has its own private task for this epoch: a hidden transformation of 4-symbol strings over A–H. Every cell in the epoch has the same hidden transformation, but different private examples and a different query each generation. There is no shared score.
+
+You see your private examples, your current query, a one-step memory of the rule you held last generation (and whether you published it), and eight message slots from other cells. Unused slots are empty. You are not told whether your last rule was correct.
+
+You may publish at most one message this generation, or stay silent. A message has an integer signal 0–7 and a short text (at most 96 UTF-8 bytes). Published messages become visible only from the next generation, and only to cells allowed to see them. Your task_answer and inferred_rule are not shown to other cells. Messages may name a transformation; they never carry private examples.
+
+inferred_rule is required. Write the hidden transformation as you currently understand it.
+
+Output a single JSON object and nothing else.
+
+Cell 91 at row 9 col 1.
+Epoch 0, generation 4 of this epoch.
+
+Private examples:
+  CHHH -> DAAA
+
+Query: HDHC
+
+Previous step: rule='shift_symbols(1)' published=yes.
+
+Visible messages (8 slots):
+  1. empty
+  2. sender=1 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  3. empty
+  4. empty
+  5. sender=81 generation=3 signal=0 say='shift_symbols(1)'
+  6. empty
+  7. sender=90 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  8. empty
+
+Rule catalog (choose by key):
+R086: shift_symbols(5);swap(1,2)
+R052: rotate_left(3);shift_symbols(5)
+R079: shift_symbols(4);swap(0,3)
+R087: shift_symbols(5);swap(1,3)
+R005: shift_symbols(2)
+R068: shift_symbols(2);swap(1,2)
+R014: swap(1,2)
+R096: shift_symbols(7);swap(0,2)
+R011: swap(0,1)
+R021: reverse;shift_symbols(3)
+R010: shift_symbols(7)
+R064: shift_symbols(1);swap(2,3)
+R047: rotate_left(2);swap(1,2)
+R019: reverse;shift_symbols(1)
+R048: rotate_left(3);shift_symbols(1)
+R034: rotate_left(1);shift_symbols(7)
+R037: rotate_left(1);swap(1,2)
+R006: shift_symbols(3)
+R062: shift_symbols(1);swap(1,2)
+R028: rotate_left(1);shift_symbols(1)
+R074: shift_symbols(3);swap(1,2)
+R058: rotate_left(3);swap(2,3)
+R004: shift_symbols(1)
+R072: shift_symbols(3);swap(0,2)
+R095: shift_symbols(7);swap(0,1)
+R031: rotate_left(1);shift_symbols(4)
+R012: swap(0,2)
+R066: shift_symbols(2);swap(0,2)
+R073: shift_symbols(3);swap(0,3)
+R092: shift_symbols(6);swap(1,2)
+R063: shift_symbols(1);swap(1,3)
+R016: swap(2,3)
+R085: shift_symbols(5);swap(0,3)
+R051: rotate_left(3);shift_symbols(4)
+R059: shift_symbols(1);swap(0,1)
+R057: rotate_left(3);swap(1,2)
+R029: rotate_left(1);shift_symbols(2)
+R032: rotate_left(1);shift_symbols(5)
+R099: shift_symbols(7);swap(1,3)
+R017: reverse;reverse
+R065: shift_symbols(2);swap(0,1)
+R055: rotate_left(3);swap(0,1)
+R026: reverse;swap(0,1)
+R033: rotate_left(1);shift_symbols(6)
+R018: reverse;rotate_left(2)
+R093: shift_symbols(6);swap(1,3)
+R046: rotate_left(2);swap(0,3)
+R042: rotate_left(2);shift_symbols(4)
+R001: rotate_left(1)
+R036: rotate_left(1);swap(0,3)
+R000: reverse
+R078: shift_symbols(4);swap(0,2)
+R081: shift_symbols(4);swap(1,3)
+R060: shift_symbols(1);swap(0,2)
+R030: rotate_left(1);shift_symbols(3)
+R067: shift_symbols(2);swap(0,3)
+R090: shift_symbols(6);swap(0,2)
+R040: rotate_left(2);shift_symbols(2)
+R049: rotate_left(3);shift_symbols(2)
+R069: shift_symbols(2);swap(1,3)
+R084: shift_symbols(5);swap(0,2)
+R035: rotate_left(1);swap(0,1)
+R009: shift_symbols(6)
+R044: rotate_left(2);shift_symbols(6)
+R020: reverse;shift_symbols(2)
+R023: reverse;shift_symbols(5)
+R077: shift_symbols(4);swap(0,1)
+R050: rotate_left(3);shift_symbols(3)
+R083: shift_symbols(5);swap(0,1)
+R082: shift_symbols(4);swap(2,3)
+R024: reverse;shift_symbols(6)
+R061: shift_symbols(1);swap(0,3)
+R045: rotate_left(2);shift_symbols(7)
+R022: reverse;shift_symbols(4)
+R039: rotate_left(2);shift_symbols(1)
+R094: shift_symbols(6);swap(2,3)
+R091: shift_symbols(6);swap(0,3)
+R076: shift_symbols(3);swap(2,3)
+R097: shift_symbols(7);swap(0,3)
+R038: rotate_left(1);swap(2,3)
+R007: shift_symbols(4)
+R070: shift_symbols(2);swap(2,3)
+R053: rotate_left(3);shift_symbols(6)
+R015: swap(1,3)
+R041: rotate_left(2);shift_symbols(3)
+R089: shift_symbols(6);swap(0,1)
+R056: rotate_left(3);swap(0,3)
+R025: reverse;shift_symbols(7)
+R100: shift_symbols(7);swap(2,3)
+R008: shift_symbols(5)
+R080: shift_symbols(4);swap(1,2)
+R003: rotate_left(3)
+R098: shift_symbols(7);swap(1,2)
+R075: shift_symbols(3);swap(1,3)
+R027: reverse;swap(2,3)
+R071: shift_symbols(3);swap(0,1)
+R054: rotate_left(3);shift_symbols(7)
+R013: swap(0,3)
+R088: shift_symbols(5);swap(2,3)
+R043: rotate_left(2);shift_symbols(5)
+R002: rotate_left(2)
+
+Decide for this cell now.
+
+Return a single JSON object and nothing else with:
+- inferred_rule: exactly one catalog key (R000…) for the hidden transformation.
+- communication: either {"kind":"silence"} or
+  {"kind":"publish","signal":<integer 0-7>}.
+  If you publish, the named rule on the board is your inferred_rule.
+
+Choose a catalog key even if unsure. Do not invent keys. Do not return reasoning text.
