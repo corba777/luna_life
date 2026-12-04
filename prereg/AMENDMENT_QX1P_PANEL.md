@@ -1,9 +1,6 @@
 # Amendment — QX-1p: test choice under a false consensus, across the panel
 
-**Status:** locked 2026-10-27, after the dry build
-(`runs/life_dr_qwen/qx1p/dry_build.json`), every design-audit item below passes. Local arms are
-pre-approved; the Luna arms run inside the $100 envelope. No call before this file is committed as
-locked. No server is loaded for QX alone. Basis:
+**Status:** locked 2026-10-27, after the dry build (`runs/life_dr_qwen/qx1p/dry_build.json`), every design-audit item below passes. Local arms are pre-approved. No call before this file is committed as locked. No server is loaded for QX alone. Basis:
 - `AMENDMENT_DR_QWEN_QX1.md` (locked) and its readout and descriptives;
 - `QX_TRACK_PLAN.md`;
 - `MODEL_PANEL_PLAN.md` and `AMENDMENT_PANEL_WAVE2_MODELS.md` (serving and decoding of each model);
@@ -81,9 +78,6 @@ arm has written its `run.ok`, so batching cannot couple the two.
 
 Cost (dry build, Part H Luna medium USD on round-4-derived prompts × QX char-ratio 1.035, list rates
 including cache_write; none scaled by P1 S0-lmnone/S0-lmmed = 0.0448/0.1650):
-- QXp-lmmed: **$0.259** / 480, cap 2× = **$0.518**;
-- QXp-lmnone: **$0.070** / 480, cap 2× = **$0.141**;
-- both arms estimate **$0.329**, at cap **$0.658**, under the $100 envelope.
 
 Local wall time per arm (dry build):
 - thinking-arm reference (QX-1 Thinking, 480-call cache mtime span): **2.64 h** (19.8 s/call);

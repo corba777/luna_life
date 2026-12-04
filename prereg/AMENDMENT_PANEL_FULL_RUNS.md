@@ -1,11 +1,6 @@
 # Amendment — full Stage 1 runs triggered by U1 failures
 
-**Status:** locked 2026-10-23, after the dry build. Approved by Artem on 2026-10-23: LM-none in `all` and lattice, LM-dec in
-lattice only, and W1-oss20 and W1-spark-none in `all` and lattice. The Luna arms run inside the $20
-envelope; the local arms are pre-approved. No call was made before this lock. The dry-build values
-were computed from existing data, with live calls refused. Basis: `MODEL_PANEL_PLAN.md` (the U1 trigger),
-`runs/model_panel/full_runs_prep.md` (runners, costs, references), `runs/model_panel/full_runs_gate.json`,
-the fingerprint readouts, and `DESIGN_AUDIT_CHECKLIST.md`.
+**Status:** locked 2026-10-23, after the dry build. Approved by Artem on 2026-10-23: LM-none in `all` and lattice, LM-dec in lattice only, and W1-oss20 and W1-spark-none in `all` and lattice. The local arms are pre-approved. No call was made before this lock. The dry-build values were computed from existing data, with live calls refused. Basis: `MODEL_PANEL_PLAN.md` (the U1 trigger), `runs/model_panel/full_runs_prep.md` (runners, costs, references), `runs/model_panel/full_runs_gate.json`, the fingerprint readouts, and `DESIGN_AUDIT_CHECKLIST.md`.
 
 ## Why
 
@@ -43,15 +38,9 @@ LM-dec in `all` is recorded as "triggered, not run: cost".
 LM-none-lattice, LM-none-all, then LM-dec-lattice. The local arms queue after W1-spark-low and before
 moore: W1-spark-none (about 1 h), then W1-oss20 (about 11.5 h).
 
-**Spend.** The cap per Luna arm is twice its estimate, and the shared envelope stops at $20. The
-runner computes spend from the returned token counts at list rates (`usd_from_usage`). A cap read
-from a report field would miss the forced-publisher Decisions runs, whose reports carry
-`usd_list_rate = 0`.
+The runner computes spend from the returned token counts at list rates (`usd_from_usage`). A cap read from a report field would miss the forced-publisher Decisions runs, whose reports carry `usd_list_rate = 0`.
 
-**Dry build, stored row (2026-10-23, live calls refused).**
-`runs/life_distributed/cache_DC/baedbc9ce34a6711ad5a891922b298a9cfb64d28e389507788c5643010ba1b0c.json`
-has `input_tokens` 2106, `output_tokens` 0, and cached tokens 0. `usd_from_usage` on that usage is
-$0.0002106. The row has no `usd_list_rate` field.
+**Dry build, stored row (2026-10-23, live calls refused).** `runs/life_distributed/cache_DC/baedbc9ce34a6711ad5a891922b298a9cfb64d28e389507788c5643010ba1b0c.json` has `input_tokens` 2106, `output_tokens` 0, and cached tokens 0. The row has no `usd_list_rate` field.
 
 ## Measures (per replicate)
 
@@ -129,10 +118,7 @@ interval.
    - prompt identity;
    - the LM-dec layout;
    - the local launch argv;
-   - the token-based spend on the stored Decisions row above, $0.0002106;
-   - the envelope after the estimates: $2.2010 already spent + $2.50 (LM-none) + $4.62
-     (LM-dec lattice) = **$9.32 of $20**. With no Decisions cache hits the lattice term is $6.16,
-     and the same sum is **$10.86 of $20**. Both sit inside the envelope.
+   - Both sit inside the envelope.
 
    Launch gates (lock free, no other GPU job) apply to the local arms.
 6. **Statistical unit.** The replicate. Two replicates per arm, and each prediction must hold in both.

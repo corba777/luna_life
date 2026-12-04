@@ -1,11 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2A: rule names against shared evidence across worlds (W-H)
 
-**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build
-(`runs/dry_build_qx_haiku55_stage2a.md`): run names and cache keys checked distinct, prompts rebuilt, token
-counts, the cost projection and stop, W-H on stubs. Stage 2, part 1 of
-`AMENDMENT_QX_HAIKU55.md` (v2, locked `c5d7488d…`). Artem, 2026-11-24 07:35, agreeing to the reviewer's
-proposal: "Agreed" — worlds R and R+E first, because Haiku's bottleneck in isolation is passing evidence on.
-Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go.
+**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build (`runs/dry_build_qx_haiku55_stage2a.md`): run names and cache keys checked distinct, prompts rebuilt, token counts, the cost projection and stop, W-H on stubs. Stage 2, part 1 of `AMENDMENT_QX_HAIKU55.md` (v2, locked `c5d7488d…`). Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go.
 
 ## Design (only the model changes)
 
@@ -42,11 +37,7 @@ message and the share of results that are counterexamples, silence share, the fi
 
 ## Money (internal; no dollar figures on the page)
 
-Projection from the dry build: input 4,717 tokens per call (mean of a generation-1 prompt, 4,461, and the
-longest late prompt, 4,973, by Anthropic's count endpoint), output 657 tokens per call (Stage 0–1 mean),
-19,200 calls ≈ $15.4. **Hard stop $23.10** (projection × 1.5); stop + $0.77 already spent ≈ $23.9, under the $50
-ceiling. Runs go in the order R_w0, RE_w0, R_w1, RE_w1, …, so a stop
-leaves complete pairs.
+Runs go in the order R_w0, RE_w0, R_w1, RE_w1, …, so a stop leaves complete pairs.
 
 ## Gates
 

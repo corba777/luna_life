@@ -87,8 +87,7 @@ correct flag) and spreads it by mobility; then An0 stays well above Ca0.
 
 ## Cost
 
-One arm × 5 seeds at An rates (~$0.22 per seed): about $1.1. Alarm $3 (not a stop). Report the
-actual cost.
+Report the actual cost.
 
 ## Artifacts
 
@@ -103,6 +102,4 @@ do not edit running scripts in place. Commit this file before the gate; amendmen
 
 ## Not in this task (candidate, unregistered)
 
-Extending An and Ca from g10 to g30 to test whether the sticky population catches up (Ca's
-steady-share estimate is far above its g10 value; An is already near its own). Ca costs ~$1 per
-seed per 10 generations; decide after Z1–Z3.
+Extending An and Ca from g10 to g30 to test whether the sticky population catches up (Ca's steady-share estimate is far above its g10 value; An is already near its own). Decide after Z1–Z3.

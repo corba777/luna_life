@@ -1,8 +1,6 @@
 # Amendment — TASK_LIFE_DR_TIPPING: Part I, where the own-example filter fails
 
-**Status:** locked before any Part I call. Approved by Artem; inside the shared Luna envelope of this
-task (run without a new go while cumulative Part G + H + I spend stays below $10; at $10, stop and ask).
-Parents: `AMENDMENT_DR_TIPPING_PART_H.md` and its readout.
+**Status:** locked before any Part I call. Approved by Artem; inside the shared Luna envelope of this task. Parents: `AMENDMENT_DR_TIPPING_PART_H.md` and its readout.
 
 ## Why
 
@@ -26,8 +24,7 @@ Part I varies only that difference.
 - Prompt: the logged round-1 prompt of one fixed source cell (pinned DRc replicate 1, world 1, cell 0):
   empty inbox (8 empty slots), memory `Previous step: none.`, its own query. Only the example line is
   replaced. Round 1 has no social information, so any prefix answer is a checking error.
-- 12 pairs × 20 examples × 2 draws = 480 calls. Own cache `runs/life_dr_tipping/part_i/cache`, own lock,
-  one launch. Projected about $0.3.
+- 12 pairs × 20 examples × 2 draws = 480 calls. Own cache `runs/life_dr_tipping/part_i/cache`, own lock, one launch. Projected
 
 ## Scoring
 

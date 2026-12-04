@@ -1,7 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2E: δ 1/64, rule plus a chosen result, worlds 0–3
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 07:58: "For Haiku, of the shared experiments we are missing delta 1/64 R vs R+E + chosen result across worlds. For Haiku, which relies more on experiment, this matters". Money ceiling for Haiku: $72 in all (Artem, 2026-11-24). Locked after the agent's dry build and
-the reviewer's review; no call before the lock and Artem's go, logged verbatim.
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why
 
@@ -45,10 +44,7 @@ results and a finder had x̄ > 0 in 3 of 3 (Stage 2C). Chance that all four worl
 
 ## Money
 
-Projection: 9,600 × $0.000738 (mean cost per call of Haiku's δ 1/64 B 1 rule-plus-result runs in Stage 2C) ≈ **$7.08**;
-**stop $10.62** (1.5 ×). Haiku spent before this stage: $14.19 + $18.90 (2B) + $6.26 (2D) + $20.58 (2C) = $59.93; left
-$12.07; the stop fits. Start rule as before (spend so far + 1.5 × that run's projection ≤ stop). The page carries no
-dollar figures.
+The stop fits. Start rule as before (spend so far + 1.5 × that run's projection ≤ stop). The page carries no dollar figures.
 
 ## Gates, dry build, outputs
 

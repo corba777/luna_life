@@ -123,10 +123,7 @@ the random tester, not against intuition.
 - **Shared results carry no mark** that they were really observed. They are claims, so "explaining
   them away" is possible.
 - **Memory keeps all own results.**
-- **Model order.** gpt-oss-20b (pilot, then the grid), then Qwen3-4B-Thinking, then Luna. Luna goes
-  ahead only after a cost estimate. The estimate is built from QX-1p's measured spend (Luna medium:
-  $0.22 for 480 calls) scaled by the QX-2 prompt and answer token counts from the 20b pilot, and is
-  compared with the Luna envelope before any call.
+- **Model order.** gpt-oss-20b (pilot, then the grid), then Qwen3-4B-Thinking, then Luna. Luna goes ahead only after a cost estimate. The estimate is built from QX-1p's measured spend scaled by the QX-2 prompt and answer token counts from the 20b pilot, and is compared with the Luna envelope before any call.
 
 ## 8. Phase-1 lock and Luna budget rule (Artem, 2026-11-13)
 
@@ -139,9 +136,6 @@ the random tester, not against intuition.
   - δ = 1/64 as the main cell and δ = 1/8 as the control;
   - abandonment and recovery as the primary outcomes.
 - **Luna budget rule.**
-  - No Luna call in QX-2 unless the re-estimate from the 20b pilot's measured prompt and answer
-    lengths is **at most $5 in total**.
-  - Never above the **$13.20** left in the $100 envelope.
   - The full grid runs on local models only (20b, then Qwen).
   - Luna, if it runs, gets only **δ = 1/64 with B = 1 and B = 4, one replicate each**.
 

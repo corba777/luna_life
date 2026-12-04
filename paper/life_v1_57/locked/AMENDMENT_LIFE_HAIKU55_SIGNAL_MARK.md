@@ -1,8 +1,6 @@
 # Amendment — Claude Haiku 5.5, signal-mark probe on its "Who Speaks First" populations
 
-**Status:** draft v2 (2026-11-26; v1 `e66e532b…` corrected after the dry build: detection threshold and battery signals), written by the reviewer for Artem. Artem, 2026-11-26 10:26–10:27: "A probe with a non-zero mark on P_e. How much will it cost?", "Go ahead, write it". Locked after the agent's dry build and the reviewer's review; no
-call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter. Part of the
-Haiku line under its ceiling ($25, Artem).
+**Status:** draft v2 (2026-11-26; v1 `e66e532b…` corrected after the dry build: detection threshold and battery signals), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter. Part of the Haiku line under its ceiling.
 
 ## Why
 
@@ -59,8 +57,7 @@ may not have been tied to P_e lines the way `mark` ties them.
 
 ## Money (chat and logs only)
 
-Projection: 1,200 calls at Stage 3's measured cost per call; stop 1.5 ×. The dry build states the line's spend so far
-and the start rule (spend so far + 1.5 × projection ≤ $25). The page and paper carry no dollar figures.
+Projection: 1,200 calls at Stage 3's measured cost per call; stop 1.5 ×. The dry build states the line's spend so far and the start rule. The page and paper carry no dollar figures.
 
 ## Gates, dry build, outputs
 

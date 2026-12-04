@@ -53,8 +53,3 @@ correlated attention. F1 fails: the shared order is not shown to matter at this 
 mechanism of the `all` / `all8exact` difference stays open.
 
 ## Order and cost
-
-Part F starts after the intervention redo and the C3 completion have been launched, alongside B/C,
-under its own lock and cap of **$10**. About $1.0 per run, $8 in all. Projected task total about $32,
-inside the $40 stop. If the combined projection passes $38, Part F's replicate count is reduced
-before launch and the new n is written here first.

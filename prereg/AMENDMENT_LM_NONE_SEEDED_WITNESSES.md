@@ -1,9 +1,6 @@
 # Amendment — LM-none on the lattice with witnesses seeded on P_e (discovery against yielding)
 
-**Status:** locked. This is a Luna API job inside the $20 envelope, approved by Artem on
-2026-10-23. No call is made before this file is committed as locked after a dry build. The dry
-build is `runs/gate_lm_none_seedb.py` (0 live calls). Parents: `AMENDMENT_PANEL_FULL_RUNS.md`
-(locked), `runs/model_panel/lm_none_full_readout.md`, `DESIGN_AUDIT_CHECKLIST.md`.
+**Status:** locked. No call is made before this file is committed as locked after a dry build. The dry build is `runs/gate_lm_none_seedb.py` (0 live calls). Parents: `AMENDMENT_PANEL_FULL_RUNS.md` (locked), `runs/model_panel/lm_none_full_readout.md`, `DESIGN_AUDIT_CHECKLIST.md`.
 
 ## Why
 
@@ -30,9 +27,7 @@ truth would keep it and pass it on. This run gives the witnesses P_e and asks on
   This is a constructed state, as in Part H, and the readout says so.
 - **Control:** the existing LM-none-lattice replicates, which are the unseeded run. Luna medium on the
   lattice is the reference.
-- **Cost:** $0.9167, the measured token spend of LM-none-lattice. Cap $1.80, which is twice the
-  $0.90 estimate and above that measured spend. Shared envelope $20. The runner stops from
-  `usd_from_usage` on the live token counts.
+- The runner stops from `usd_from_usage` on the live token counts.
 
 ## Measures (per replicate)
 
@@ -93,11 +88,7 @@ Each must hold in both replicates. These are read only if the manipulation check
    - the round-1 diff against the control: 25 memory lines differ, nothing else; round 2 matches
      on all 100 cells;
    - k_hold = 14;
-   - the token-based spend cap is $1.80, and the measured LM-none-lattice spend $0.9167 is under it;
-   - the envelope after this run plus LM-dec. LM-dec had not closed at the dry build (replicate 1,
-     round 20, $2.3039 from token counts). Using the locked LM-dec estimate $4.62 and this run at
-     the measured $0.9167, the envelope is $9.85 of $20. If both arms stop at their caps ($9.24 and
-     $1.80), it is $15.36 of $20.
+   - The envelope after this run plus LM-dec. LM-dec had not closed at the dry build.
 6. **Statistical unit.** The replicate (2), and each prediction must hold in both. This is weak, and
    stated.
 7. **Pre-stated readings.** Above.

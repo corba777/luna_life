@@ -110,9 +110,7 @@ off in every arm. The only change against the matching silent arm is the memory 
 
 ## Cost
 
-Reasoning arms: Bs-mem, Bs-r, KHs-mem, 15 runs at about $0.5 each. One-pass arms: Cas-mem and
-Cas-r at both depths, 20 runs, cheap. Estimate ≈ $10–14; cap $20. This task runs before Dr-cat.
-Report the actual cost.
+Reasoning arms: Bs-mem, Bs-r, KHs-mem, 15 runs. One-pass arms: Cas-mem and Cas-r at both depths, 20 runs, cheap. This task runs before Dr-cat. Report the actual cost.
 
 ## Artifacts
 

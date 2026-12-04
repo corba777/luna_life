@@ -35,9 +35,7 @@ or a new task to be registered (predictions locked) before any number. Items mar
 - Per-seed chance E[1/|S_c|] beside DRs; drop share per arm.
 
 ### A2. Register and run `TASK_LIFE_DRO_ITER.md` (new; I will send the file)
-Question: does a single agent with all nine neighbourhood examples reach DR's level when it also
-gets ten generations and memory of its own rule? Arms: DRo-iter (same neighbourhoods and prompt as
-DRo, 10 generations, memory line `rule='…'`, no feedback). Cheap (~$1–2). Runs after A1.
+Question: does a single agent with all nine neighbourhood examples reach DR's level when it also gets ten generations and memory of its own rule? Arms: DRo-iter (same neighbourhoods and prompt as DRo, 10 generations, memory line `rule='…'`, no feedback). Cheap. Runs after A1.
 
 ### A3. Article
 - Hand `Luna_update_oct13.md` (attached separately) to insert into `article/Luna.md` now: banner,

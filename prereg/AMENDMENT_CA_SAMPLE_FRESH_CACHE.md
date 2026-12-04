@@ -30,9 +30,7 @@ live g≥2 requests on a fresh cache.
 
 ### Bug (relative to the task claim)
 
-Runner shared `cache_C` and used `decode=sample` + C’s seeds → free C replay /
-$0 live, while the task text said parent **Ca**. Gate allows **g1** hits vs Ca;
-**g≥2 must be live** when state diverges from Ca.
+Gate allows **g1** hits vs Ca; **g≥2 must be live** when state diverges from Ca.
 
 ## Fix (rerun)
 

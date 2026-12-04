@@ -1,8 +1,6 @@
 # Amendment — TASK_LIFE_DR_TIPPING: Part G, whose confidence holds the holder
 
-**Status:** locked before any Part G call. Approved by Artem, with a Part G cap of **$10**. This lifts the
-API freeze for Part G only. Parents: `TASK_LIFE_DR_TIPPING.md`, `AMENDMENT_DR_TIPPING_REDO.md`,
-`runs/life_dr_tipping/final_readout.md`.
+**Status:** locked before any Part G call. This lifts the API freeze for Part G only. Parents: `TASK_LIFE_DR_TIPPING.md`, `AMENDMENT_DR_TIPPING_REDO.md`, `runs/life_dr_tipping/final_readout.md`.
 
 ## Why
 
@@ -22,8 +20,7 @@ zeroing everything made holders leave more. Part G separates the two.
   - P_e lines: **7** or **0**;
   - opposing (prefix) lines: **logged** (drawn by the Part D hash from the source round's prefix-signal
     pool) or **0**.
-- 4 signal conditions × 2 lengths × 2 shares × 40 cells × 2 draws = 1280 calls. Own cache
-  `runs/life_dr_tipping/part_g/cache`, own lock, one launch, cap $10 (projected about $0.8).
+- 4 signal conditions × 2 lengths × 2 shares × 40 cells × 2 draws = 1280 calls.
 - Leave means a parsed catalog rule other than P_e. Parse failures are counted and excluded.
 
 ## Gates (before any call)

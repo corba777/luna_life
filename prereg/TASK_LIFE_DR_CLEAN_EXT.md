@@ -62,8 +62,7 @@ Notation: x(g) is the share of all 100 cells holding P_e at round g in one world
 
 ## Cost
 
-DRc rounds 1–10 cost about $3.8 for both replicates. Rounds 11–30 are about twice that, ≈ $8.
-**Alarm at $15. Stop at $20**, which is Artem's explicit cap for this task. Report the actual cost.
+DRc rounds 1–10 cost for both replicates. Report the actual cost.
 
 ## Constraints
 

@@ -79,7 +79,7 @@ readout of Ca.
 
 ## Cost
 
-Five seeds at Ca rates (~$1 per seed): about $5. Alarm $8 (not a stop). Report the actual cost.
+Report the actual cost.
 
 ## Artifacts
 

@@ -41,7 +41,6 @@ and the measures. The arms, the contrasts and the readings differ (below).
 - **Arms: `orig`, `zero`, `cross`.** `perm` is dropped. On 20b it showed that the particular number
   does not matter (−0.022), and the question here is only whether 120b reads a non-zero mark on $P_e$.
   Its budget goes to power.
-- **Contrasts: four** (`zero` and `cross` against `orig`, in two strata), each at $1 - 0.05/4$ = 98.75 %.
 - **Sample size: derived from the 20b effect, not from a time budget.**
   - At 120b's stored ADOPT rate (about 0.17), a floor limits how far adoption can fall.
   - The comparable effect is 20b's relative drop in ADOPT (−0.104 / 0.385 = −27 %) applied to

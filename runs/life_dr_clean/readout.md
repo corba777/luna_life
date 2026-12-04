@@ -114,5 +114,4 @@ The locked consequence of a C1 failure is that the article reports DRc as the re
 
 ## Cost
 
-Actual total $7.6782. Alarm $15 was not hit.
 

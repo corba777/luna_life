@@ -45,7 +45,7 @@ The cache directory is `cache_part0c`. It is not a cache of any other arm.
 
 The request is the Part 0b structured call. The schema tells the model not to return reasoning text. The report stores the catalog key, the rule it names, and the usage. It does not store reasoning text.
 
-Cost is checked after every 40 completed calls. The Part 0c stop is $1.50. At or above that amount the next batch does not start. A stopped run is reported as stopped, and P1 and P2 are not scored.
+Cost is checked after every 40 completed calls. At or above that amount the next batch does not start. A stopped run is reported as stopped, and P1 and P2 are not scored.
 
 ## Scoring
 

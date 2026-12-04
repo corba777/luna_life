@@ -24,7 +24,7 @@ One model, `gpt-6-luna` (OpenAI, public beta), asked three ways:
 
 Responses modes were sampled 8 times per question across the 4 orderings; all modes are compared on the chosen answer, not on probabilities. Predictions and pass thresholds were locked before any Responses accuracy number (public witness: [`PROVENANCE.md`](../PROVENANCE.md) and tag `prereg-luna-modes-lock`), including a control: without reasoning, the API should not matter.
 
-<!-- REVIEW: Lock = TASK_LUNA predictions + $50 budget before Responses numbers. Cite PROVENANCE / prereg-luna-modes-lock, not a private-repo URL. Close status on TASK_LUNA was updated after CIs; the *predictions* remain those of the lock. -->
+Cite PROVENANCE / prereg-luna-modes-lock, not a private-repo URL. Close status on TASK_LUNA was updated after CIs; the *predictions* remain those of the lock. -->
 
 ## Results
 

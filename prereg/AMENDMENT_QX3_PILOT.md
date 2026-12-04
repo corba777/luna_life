@@ -78,10 +78,7 @@ The cells were chosen as follows:
 
 Models and decoding are pinned as in the QX-2 pilot (20b) and the QX-2 Luna runs:
 - **gpt-oss-20b:** the pilot's revision, image and request body.
-- **Luna:** `gpt-6-luna` at effort medium, with temperature and top_p not sent, `max_output_tokens`
-  8,192 and corrected billing. The hard stop is at $5.00 for the three Luna arms together. Before
-  the lock, the dry build states the envelope left: **$15.00** as of 2026-11-16. The stop is not
-  the envelope.
+- **Luna:** `gpt-6-luna` at effort medium, with temperature and top_p not sent, `max_output_tokens` 8,192 and corrected billing. The stop is not the envelope.
 
 The arm order within each model is R, R+E, R+E forced.
 
@@ -151,7 +148,7 @@ There is no test and no p-value.
    QX-2 continuation → Qwen temperature. The earlier line put this pilot after the ladder. The
    live ladder waiter stays until this amendment is locked and the QX-3 20b waiter is ready; then
    the switch is logged and the ladder waits on this pilot's done marker.
-2. **Luna (API):** after the lock and Artem's go, at any time. Stop $5.00 for the three arms.
+2. **Luna (API):** after the lock and Artem's go, at any time.
 
 ## Outputs
 

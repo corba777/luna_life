@@ -61,9 +61,7 @@ enough for x̄ ≥ 0.998. The "finder" counts in the readout should be split int
 ## Integrity
 
 - 28,800 calls, no fallback, one attempt per decision, no truncation, no reasoning field.
-- No result in arm R; every shared result is in the sender's memory with the stored, true output; forced attachments
-  equal the reconstructed attach rule; no test in generation 24; memory in the traces equals memory rebuilt from
-  decisions. Cost of the 12 runs $15.28.
+- No result in arm R; every shared result is in the sender's memory with the stored, true output; forced attachments equal the reconstructed attach rule; no test in generation 24; memory in the traces equals memory rebuilt from decisions.
 
 ## Consequence for the reading
 

@@ -64,16 +64,8 @@ Not in scope: E-HP, mixed arms, `engine_check_v1` (Decisions already at ceiling)
 
 ## Cost gate (smoke, before any full set)
 
-**Budget (locked):** **$50**.
 
-**How dollars are obtained.** Smoke records **measured** `usage` from each Responses
-call (input / output / `reasoning_tokens` / cache fields). The Responses object has **no
-billed-cost field** (verified 2026-10-09); the organization Costs API returned 403 on this
-key. Therefore the gate’s `$` figure is **measured tokens × OpenAI published list rates**
-for `gpt-6-luna` Responses (input $0.10/M, cached input $0.01/M, cache writes $0.125/M,
-output incl. reasoning $0.50/M) — not a projection of token counts, and not Decisions’
-input-only $0.10/M. If a future usage payload includes a cost field, that becomes primary
-and list-rate conversion is demoted to beside.
+**How dollars are obtained.** Smoke records **measured** `usage` from each Responses call (input / output / `reasoning_tokens` / cache fields). The Responses object has **no billed-cost field** (verified 2026-10-09); the organization Costs API returned 403 on this key. If a future usage payload includes a cost field, that becomes primary and list-rate conversion is demoted to beside.
 
 Decisions artifacts are reused and **not** re-billed.
 
@@ -83,13 +75,9 @@ Decisions artifacts are reused and **not** re-billed.
 2. Project total cost for sets 1–3 in all three Responses modes by scaling smoke
    $/sample (and a short `resp_none` / `resp_medium` token spot-check if high-only smoke
    understates those modes — optional; default scale high smoke ×3 modes as upper bound).
-3. Proceed if projected ≤ **$50**. Otherwise, in this order: drop set 3; then K=4
-   (1 per ordering); then n=50 per n_ops stratum in set 1. The chosen reduction is
-   committed as an amendment **before** the full run. Smoke answers are cached and
-   reused, so no smoke call is wasted.
+3. Otherwise, in this order: drop set 3; then K=4 (1 per ordering); then n=50 per n_ops stratum in set 1. The chosen reduction is committed as an amendment **before** the full run. Smoke answers are cached and reused, so no smoke call is wasted.
 
-$50 leaves headroom if `resp_high` runs to tens of thousands of reasoning tokens; the cut
-order is a safety net and is not expected to fire at list rates with moderate reasoning.
+The cut order is a safety net and is not expected to fire at list rates with moderate reasoning.
 
 ## Predictions (lock with this file)
 

@@ -92,8 +92,7 @@ differences only.
 
 ## Cost
 
-From the logged DR usage scaled to 100 cells: ≈ $2.08 per arm-replicate (five worlds). Four
-arm-replicates ≈ $8.3. Alarm $15. Report the actual cost.
+Report the actual cost.
 
 ## Constraints
 

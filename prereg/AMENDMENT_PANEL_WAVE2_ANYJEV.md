@@ -1,9 +1,6 @@
 # Amendment — panel wave 2a: one-pass decision agents on open weights (AnyJev L0 and Tacit-4B)
 
-**Status:** locked 2026-10-25, after the dry build in `runs/model_panel/wave2_gate.json`.
-No call was made before this lock. The live gates (answer mass m, pilots) run before the local
-arms. LM-dec-fact starts on the API after this lock, under its cap of $3.8934, and stops if that
-cap is reached. The shared envelope stays below $20. Basis:
+**Status:** locked 2026-10-25, after the dry build in `runs/model_panel/wave2_gate.json`. No call was made before this lock. The live gates (answer mass m, pilots) run before the local arms. Basis:
 - `MODEL_PANEL_PLAN.md`;
 - the class-B 0/8 section of `runs/model_panel/panel_summary.md`;
 - the AnyJev technical report (Zhang et al., arXiv 2610.00831v1, read in full);
@@ -107,11 +104,7 @@ states n per arm. W2-q3-think and W2-tacit-adapt (escalation is generation) run 
   top-20 list.
 - Pilot: 20 calls per arm outside the battery, with the panel rule (more than 1 failure stops the
   arm). For W2-q3-think, truncation at the cap counts as a failure.
-- Cost: LM-dec-fact is 1160 × (P = 4) × 2 questions = 9,280 Decisions calls. The mean stored
-  LM-dec input is 2,097.76 tokens, from the 1,920 cache bodies. At the list rate of $0.10 per
-  million input tokens the cold estimate is $1.9467. The cap is twice that, $3.8934. Spent
-  $9.8365, remaining $10.1635 of $20. The cap fits. Those stored questions offer 101 options, so
-  the estimate is above the cost of Q1 and Q2.
+- Cost: LM-dec-fact is 1160 × (P = 4) × 2 questions = 9,280 Decisions calls. The mean stored LM-dec input is 2,097.76 tokens, from the 1,920 cache bodies. The cap fits. Those stored questions offer 101 options, so the estimate is above the cost of Q1 and Q2.
 
 ## Measures (per arm)
 

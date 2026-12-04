@@ -1,7 +1,6 @@
 # TASK_LIFE_DRO_ITER — readout
 
 Generated: 2026-10-14T08:56:53.052189+00:00 (updated seed-1 diag 2026-10-14)
-**USD (list):** $0.6176 (estimate ~$5, alarm $10)
 
 ## Verdicts
 

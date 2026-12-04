@@ -213,54 +213,54 @@ At g1 (before any message), all five 2-op tasks:
 
 ## Prediction record (Life)
 
-| ID | prediction | result |
-|---|---|---|
-| L1 | B − C lock gap ≥ +0.30, CI ≠ 0 | PASS formally; C-sample is decoding noise (flat Decisions mass), so the one-pass reading uses Ca |
-| L2 | B `frac_false_lock_epochs` ≤ 0.10 | **FAIL** — pooled 0.20; 2-op 0.40 (seeds 1,3: one brief false-lock gen → whole epoch); 1-op 0.00. FL_gen only 0.04 on 2-op — epoch metric is harsh |
-| L3 | infection Δ > 0 (CI ≠ 0) **and** genesis ≤ 0.05 | infection PASS; genesis **FAIL** (B 2-op genesis ≈ 0.24; \|H\| ≈ 2.5) |
-| L4 | B − C gap larger on 2-op than 1-op | PASS — 0.68 vs 0.45 (Ca/B reading; registered uses C-sample) |
-| L5 | registered: lock within 0.15 of B (point); amendment: Da > Ca on 2-op | **registered D FAIL** — mean lock 0.40 vs B 1.00 (Δ 0.60); seeds 1/3/5 lock 0. **registered Da PASS** — lock 1.00 all five 2-op seeds (Δ 0.00). **amendment PASS** Da−Ca +0.532 [+0.314, +0.696] |
-| L6 | A genesis ≥ 0.5 (descriptive) | **PASS** — A genesis 0.94 pooled (1-op 0.99, 2-op 0.89) |
-| Bs forecast | Bs 2-op J ≥ 0.6 | **FAIL** — 0.25; **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
-| Ca forecast | Ca 1-op high | partial — 0.53 |
-| CS1 | \|Ca − Cas\| < 0.05 on 2-op | **FAIL** — +0.133 [+0.029, +0.246]; **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
-| CS2 | Ca − Cas > 0 on 1-op | **PASS** — +0.335 [+0.196, +0.467]; **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
-| CS3 | Cas FL_gen ≥ 0.10 on 2-op | **FAIL** — 0.08 (seed 1 only); **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
-| CS4 | g1 prompt gap (descriptive) | none (Ca ≈ Cas ≈ 0.00 on 2-op; 1-op g1 Δ ≈ 0.04) |
-| **W1** | B1 J@g10 ≥ 0.80 and correct lock in ≥4/5 seeds | **PASS** — mean J 0.98, lock 5/5 |
-| **W2** | B1 median lag vs one-source bound ≤ 1 (received first-holds) | **PASS** — median lag −1.0 |
-| **W3** | Ca1 J@g10 ≤ 0.10 (wave dies without check) | **FAIL** — mean J 0.101 (by 0.001) |
-| **W4** | Da1 J@g10 ≥ 0.60 (one source + check) | **PASS** — mean J 0.92 |
-| **W5** | front exposure: 1 P_e neighbour in ≥60% of B1 switches | **FAIL** — frac_1 0.19 |
-| **W6** | B0 J@g10 ≥ 0.70 in ≥3/5 seeds (no sources) | **PASS** — 5/5 (0.98–1.00) |
-| **W7** | B0 seed 1 false-locks on `shift_symbols(1)` at g10 | **FAIL** — the 23% minority overturned the 75% false majority by g3 |
-| **W8** | descriptive J@g10: B0 vs B1 vs B(4src) vs Bs | descriptive — B0 ≈ B1 ≈ B ≫ Bs |
-| **K1** | seed-mean g1 solo share decreases K2 > K4 > KH | **PASS** — 0.33 / 0.042 / 0.00 |
-| **K2** | channel-on: Pe modal@g10 in all runs with g1 solo ≥0.15, and in ≤ half with g1 solo ≤0.05 | **FAIL** — low bin 5/8 modal, including runs with zero holders at g1; the readout assumed selection only, but P_e was proposed by cells that never received it |
-| **K3** | KH J@g10 > KHs in ≥4/5 seeds | **FAIL** — 3/5; **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
-| **K4** | false locks at g10 grow K2→KH (descriptive) | descriptive — 0 / 0 / 3 false locks; **restated (KHs-mem):** false-lock gens 0.3–0.5 with no channel — false majority at KH is also present without the channel (not a channel-only effect) |
-| **M3** | KHs-mem pooled self-revision hazard ≥ 0.02 | **PASS** — 0.039 (142/3642); 4/5 seeds; vs KHs-r 0 (`m3_khs_mem.md`) |
-| **E1** | unreceived Pe proposals: KH-r > KHs-r in ≥4/5 seeds; pooled hazard ≥3× | **PASS** — 4/5; 0.0116 vs 0 |
-| **E2** | KHc hazard ≥ 0.5 × KH-r (crowd recovers) | **confounded, not interpretable** (also FAIL on numbers: 0 vs 0.0116) |
-| **E3** | KHc hazard > KHe (count matters) | **confounded, not interpretable** (also FAIL: both 0) |
-| **E4** | descriptive KH-r J@g10 / Pe modal vs critical-mass KH | descriptive — J ≤ 0.37; Pe modal 0/5 |
-| **E5** | KHp hazard < KHc (content matters) | **confounded, not interpretable** (also FAIL: 0.0027 ≮ 0) |
-| post-hoc: crowd echo | fixed crowd/self echo inbox recovers discovery (E2/E3 story) | **failed guess** — arms confounded with silence; even on numbers KHc/KHe = 0 |
-| post-hoc: recombination | complementary one-op in inbox drives proposals | **failed guess for the live channel** — 0/47 proposals complementary; 0/338 complementary at-risk become proposals. Occurs only when the missing op is shown alone (KHp, 10/11) |
-| **T1** | Dr per-rule accuracy ≥ 0.95 | **FAIL** — 0.896; cause = 1-based `swap` reading after catalog removed in v3 (`swap_index_diag.md`) |
-| **T2** | Dr J@g10 ≥ Da-r − 0.10 (0.823) | **FAIL** — 0.696 vs Da-r 0.923 |
-| **T3** | Mx10 < Mx25 < Mx50 junior J@g10 | **PASS** — 0.42 < 0.72 < 0.81 |
-| **T4** | Mx50 junior < Dr in ≥4/5 seeds | **FAIL** — 3/5 |
-| **T5** | J@g10 vs reasoning $/B (descriptive) | descriptive — B★ at J@g10 0.99; Ca-r/Da-r at $0 on the **reasoning-only** axis (`fig_tech_lead.png`). **Mark: reasoning tokens only; total-cost version → `fig_tech_lead_total_usd.png`** (total API USD / seed; Ca-r/Da-r no longer forced to $0). **Cost axis = P=4 Decisions** (see caveat: ÷4 ≠ equivalent agent) |
-| post-hoc: 1-based index | FR concentrates where 1-based reading fails | **confirmed** — FR 0.685 vs 0/166; design error = dropping catalog in v3 |
-| post-hoc: ≈0.98 if index fixed | counterfactual accuracy | **descriptive only** — not a registered estimand; Dr-cat tests it |
-| **M1** | Bs-mem J@g10 > Bs-r J@g10 in ≥4/5 seeds | **PASS** — 5/5 (`runs/life_own_memory/summary.json`) |
-| **M2** | seed-mean J@g10, B − Bs-mem ≥ 0.20 | **FAIL** — Δ = 0.10 (B 0.99 − Bs-mem 0.89) |
-| **M4** | on 2-op, seed-mean \|Cas-mem − Cas-r\| J@g10 < 0.05 | **PASS** — 0.0167 (`m4_cas_mem.md`) |
-| **M5** | persistence Bs-mem vs Bs-r on seed 1 (descriptive) | descriptive — 0.076 vs 0.938 (`m5_persistence_seed1.md`) |
-| **V1** | KHe-pub pooled hazard ≥ 0.006 | **PASS** — ≈ 0.042 (`runs/life_publish_void/summary.json`) |
-| **V2** | KHv pooled hazard ≤ 0.002 | **FAIL** — ≈ 0.041 |
-| **V3** | KHc-pub vs KHe-pub and live bin (descriptive) | descriptive — KHc-pub ≈ 0.032; KHe-pub ≈ 0.042 |
+| ID | prediction |
+|---|---|
+| L1 | B − C lock gap ≥ +0.30, CI ≠ 0 |
+| L2 | B `frac_false_lock_epochs` ≤ 0.10 |
+| L3 | infection Δ > 0 (CI ≠ 0) **and** genesis ≤ 0.05 |H\| ≈ 2.5) |
+| L4 | B − C gap larger on 2-op than 1-op |
+| L5 | registered: lock within 0.15 of B (point); amendment: Da > Ca on 2-op |
+| L6 | A genesis ≥ 0.5 (descriptive) |
+| Bs forecast | Bs 2-op J ≥ 0.6 |
+| Ca forecast | Ca 1-op high |
+| CS1 | \| < 0.05 on 2-op | **FAIL** — +0.133 [+0.029, +0.246]; **also confounded with own-rule memory (silent cells' memory line omits their previous rule; see TASK_LIFE_OWN_MEMORY)** |
+| CS2 | Ca − Cas > 0 on 1-op |
+| CS3 | Cas FL_gen ≥ 0.10 on 2-op |
+| CS4 | g1 prompt gap (descriptive) |
+| **W1** | B1 J@g10 ≥ 0.80 and correct lock in ≥4/5 seeds |
+| **W2** | B1 median lag vs one-source bound ≤ 1 (received first-holds) |
+| **W3** | Ca1 J@g10 ≤ 0.10 (wave dies without check) |
+| **W4** | Da1 J@g10 ≥ 0.60 (one source + check) |
+| **W5** | front exposure: 1 P_e neighbour in ≥60% of B1 switches |
+| **W6** | B0 J@g10 ≥ 0.70 in ≥3/5 seeds (no sources) |
+| **W7** | B0 seed 1 false-locks on `shift_symbols(1)` at g10 |
+| **W8** | descriptive J@g10: B0 vs B1 vs B(4src) vs Bs |
+| **K1** | seed-mean g1 solo share decreases K2 > K4 > KH |
+| **K2** | channel-on: Pe modal@g10 in all runs with g1 solo ≥0.15, and in ≤ half with g1 solo ≤0.05 |
+| **K3** | KH J@g10 > KHs in ≥4/5 seeds |
+| **K4** | false locks at g10 grow K2→KH (descriptive) |
+| **M3** | KHs-mem pooled self-revision hazard ≥ 0.02 |
+| **E1** | unreceived Pe proposals: KH-r > KHs-r in ≥4/5 seeds; pooled hazard ≥3× |
+| **E2** | KHc hazard ≥ 0.5 × KH-r (crowd recovers) |
+| **E3** | KHc hazard > KHe (count matters) |
+| **E4** | descriptive KH-r J@g10 / Pe modal vs critical-mass KH |
+| **E5** | KHp hazard < KHc (content matters) |
+| post-hoc: crowd echo | fixed crowd/self echo inbox recovers discovery (E2/E3 story) |
+| post-hoc: recombination | complementary one-op in inbox drives proposals |
+| **T1** | Dr per-rule accuracy ≥ 0.95 |
+| **T2** | Dr J@g10 ≥ Da-r − 0.10 (0.823) |
+| **T3** | Mx10 < Mx25 < Mx50 junior J@g10 |
+| **T4** | Mx50 junior < Dr in ≥4/5 seeds |
+| **T5** | J@g10 vs reasoning $/B (descriptive) |
+| post-hoc: 1-based index | FR concentrates where 1-based reading fails |
+| post-hoc: ≈0.98 if index fixed | counterfactual accuracy |
+| **M1** | Bs-mem J@g10 > Bs-r J@g10 in ≥4/5 seeds |
+| **M2** | seed-mean J@g10, B − Bs-mem ≥ 0.20 |
+| **M4** | on 2-op, seed-mean \| J@g10 < 0.05 | **PASS** — 0.0167 (`m4_cas_mem.md`) |
+| **M5** | persistence Bs-mem vs Bs-r on seed 1 (descriptive) |
+| **V1** | KHe-pub pooled hazard ≥ 0.006 |
+| **V2** | KHv pooled hazard ≤ 0.002 |
+| **V3** | KHc-pub vs KHe-pub and live bin (descriptive) |
 
 ## Caveats
 
@@ -312,9 +312,4 @@ M1/M2; `m3_khs_mem.md` — M3 PASS + descriptive J / false-lock notes; `m4_cas_m
 `m4_cas_mem.json`; `m5_persistence_seed1.md`, `m5_persistence_seed1.json`;
 `c_l4_bs_mem_false_lock_seed1.md` — C-L4 vs Bs-mem seed 1 consistency).
 
-`runs/life_tech_lead/` (`summary.json`, `reviewer_accuracy.json`, `fig_tech_lead.png`
-[reasoning-only T5], `fig_tech_lead_total_usd.png` [total API USD],
-`swap_index_diag.md`, `noop_fr_diag.md`, `posthoc_diag.md`).
-`runs/life_own_memory/cost_readout.md` (own-memory vs $10–14 / $20; compared-arm
-total API USD per seed; P=4 Decisions note).
-`runs/life_reasoning_cells/p1_vs_p4_argmax.md` (P=1 vs P=4 rule-argmax disagree rates).
+`runs/life_tech_lead/` (`summary.json`, `reviewer_accuracy.json`, `fig_tech_lead.png` [reasoning-only T5], `fig_tech_lead_total_usd.png` [total API USD], `swap_index_diag.md`, `noop_fr_diag.md`, `posthoc_diag.md`). `runs/life_own_memory/cost_readout.md`. `runs/life_reasoning_cells/p1_vs_p4_argmax.md` (P=1 vs P=4 rule-argmax disagree rates).

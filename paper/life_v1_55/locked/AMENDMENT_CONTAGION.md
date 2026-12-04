@@ -1,8 +1,6 @@
 # Amendment — response rule × topology: a dose-response battery, a micro → macro simulation, and a gpt-oss-20b confirmation in worlds 3 and 5
 
-**Status:** locked 2026-10-25. The second dry build (`runs/contagion/gate.json`, 2026-10-25) filled the
-values below. Local arms are pre-approved. The Luna arm runs inside the $20 envelope
-(spent $10.3993). Basis:
+**Status:** locked 2026-10-25. The second dry build (`runs/contagion/gate.json`, 2026-10-25) filled the values below. Local arms are pre-approved. Basis:
 
 - `runs/model_panel/oss20_all_readout.md`;
 - `runs/model_panel/oss20_lattice_readout.md`;
@@ -75,8 +73,7 @@ worlds.
   get 6 draws in both directions, because A2 had power 0.216 at 2 draws. Power at 6 draws is 0.637, moderate.
 - **Calls per model:** 2,960. That is 19 × 2 × 20 × 2 = 1,520 at n = 8, plus 480 for the six
   non-minority shares at 2 draws, plus 960 for the four minority shares at 6 draws.
-  - Luna cost $1.4356, cap $2.8712. Stored medium means, first 2,000 files: short input 2,212.83,
-    long input 3,805.06, output 372.53. Envelope after this arm: $11.8349 of $20.
+  - Stored medium means, first 2,000 files: short input 2,212.83, long input 3,805.06, output 372.53.
   - Local wall time: gpt-oss-20b 3.90 h at 4.74 s/call; Qwen 31.23 h at 37.98 s/call. Qwen is the
     long arm.
 

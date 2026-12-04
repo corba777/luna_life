@@ -65,10 +65,7 @@ stay beside it. Two locked measures per arm are planned:
 - X1, the consensus shift;
 - the C0 confirming rate, the individual bias.
 
-Thresholds come from QX-1 and QX-1r, for example the replicate difference as noise. They are not set
-by intuition. Cross-model question: does reasoning reduce the individual bias, the social shift, or
-neither? The Luna arms run inside the $20 envelope. The local arms queue after the current panel
-chain.
+Thresholds come from QX-1 and QX-1r, for example the replicate difference as noise. They are not set by intuition. Cross-model question: does reasoning reduce the individual bias, the social shift, or neither? The local arms queue after the current panel chain.
 
 **QX-2 (experiments return results).** This step covers V3, with V2 as the start state. Each cell
 may request the hidden rule's output on inputs of its choice, under a budget. The design problem is

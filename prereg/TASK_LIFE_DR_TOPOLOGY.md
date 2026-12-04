@@ -133,11 +133,7 @@ until the readout is reviewed.
 
 ## Cost
 
-Agent estimate from logged tokens, scaled by prompt length, 2 replicates × 5 worlds × 20 rounds:
-all ≈ $7.4, r8 ≈ $4.8, total ≈ $12.2. Output tokens are assumed equal to the lattice, which may
-understate the cost if reasoning gets longer on a 99-sender inbox. Before the full launch, the first
-round of world 1 in `all` is run alone and its measured cost per call replaces the estimate.
-**Alarm at $15. Stop at $20** (confirmed by Artem).
+Output tokens are assumed equal to the lattice, which may understate the cost if reasoning gets longer on a 99-sender inbox. Before the full launch, the first round of world 1 in `all` is run alone and its measured cost per call replaces the estimate.
 
 ## Order of work
 

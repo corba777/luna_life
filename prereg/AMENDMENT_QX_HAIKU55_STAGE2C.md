@@ -1,11 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2C: the QX-3 main set at δ 1/64 (repeated runs, world 0)
 
-**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build
-(`runs/dry_build_qx_haiku55_stage2c.md`, of v1 `ad1e9034…`): run names, 0 prompt and 0 schema mismatches against
-Luna's main-phase generation-1 prompts (400 cells per arm), token counts, the projection and the start rule. Stage 2, item 4 of `AMENDMENT_QX_HAIKU55.md`
-(v2, locked `c5d7488d…`): "The QX-3 main set at δ 1/64 (as entries 7, 8) — only if money remains." Artem,
-2026-11-24 18:44: "Go ahead". Money ceiling for Haiku: $72 in all (Artem, 2026-11-24 10:52). Locked after the
-agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim.
+**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build (`runs/dry_build_qx_haiku55_stage2c.md`, of v1 `ad1e9034…`): run names, 0 prompt and 0 schema mismatches against Luna's main-phase generation-1 prompts (400 cells per arm), token counts, the projection and the start rule. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why
 
@@ -81,11 +76,7 @@ differ, and at δ 1/64 a received counterexample also fits K047, so receivers ma
 
 ## Money
 
-Projection from Haiku's measured cost per call (δ 1/64 B 1 R, Stage 2B: $0.00064; δ 1/8 R+E, Stage 2A: $0.00075;
-forced taken as $0.00072): R 9,600 × 0.00064 + R+E 9,600 × 0.00075 + forced 9,600 × 0.00072 ≈ **$20.3** (dry build: $20.256).
-**Stop $30.40** (1.5 × projection), summed from non-cached rows of this stage's calls. Haiku money left before this
-stage: $72 − $14.19 − $18.90 = $38.91; the stop fits. Start rule as in the original: a run starts only if the
-spend so far plus 1.5 × that run's projection is at most the stop. The page and paper carry no dollar figures.
+The stop fits. Start rule as in the original: a run starts only if the spend so far plus 1.5 × that run's projection is at most the stop. The page and paper carry no dollar figures.
 
 ## Gates
 

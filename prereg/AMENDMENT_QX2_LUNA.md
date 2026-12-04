@@ -1,8 +1,6 @@
 # Amendment — QX-2: one Luna run per cell, δ ∈ {1/64, 1/8} × B ∈ {1, 4}
 
-**Status:** locked v2 (2026-11-15; v2 adds the two δ = 1/8 cells and sets the spend stop at $10, both Artem's decisions), written by the reviewer for Artem. Dry build passed (no model call); locked after the reviewer's review. No call is made before Artem's
-go, logged in the switch log with his words. The run uses the API, so it needs no GPU and may run
-beside the GPU queue.
+**Status:** locked v2, written by the reviewer for Artem. Dry build passed (no model call); locked after the reviewer's review. No call is made before Artem's go, logged in the switch log with his words. The run uses the API, so it needs no GPU and may run beside the GPU queue.
 
 ## Why
 
@@ -19,9 +17,7 @@ same cells on the threshold model, which is the strongest model in the project.
 
 ## Scope (Artem, 2026-11-15)
 
-The pilot amendment (§5) allowed only δ = 1/64, at an upper estimate of at most $5. Artem widened
-the scope to the four cells below and set the limit at $10 (2026-11-15). That decision is recorded
-here and in the switch log.
+That decision is recorded here and in the switch log.
 
 | order | arm | δ | B | replicates | calls |
 |---:|---|---|---:|---:|---:|
@@ -58,20 +54,14 @@ The prompt bytes are those the pilot renders. Only the model client differs.
 
 - **Running cost.** It is computed after every call from that call's billed usage at the QX-1p unit
   prices.
-- **Hard stop at $10.00 in total.**
-  - The run stops when the cost reaches $10.00, and it is never resumed without a new amendment line
-    and Artem's go.
   - The stop leaves the run's state as is, marked `.aborted`, with the reason.
   - Calls already in flight when the stop fires are allowed to finish and are billed. The overshoot
     is at most the concurrency times the cost of one call, a few cents at the QX-1p settings, and it
     is reported.
   - Arms finished before the stop stand as complete. The interrupted arm is reported as partial,
     with the generation it reached.
-- **Expected cost.** It scales `luna_estimate.json` (2,400 calls: $2.07 central, $3.50 upper) to 4,800
-  calls: about $4.1, with an upper case of $7.0. That estimate uses 20b completion lengths, and
-  Luna's may be longer.
-- **Before any call.** The dry build states the envelope left. It is $13.20, so the most the run can
-  leave is $3.20.
+- That estimate uses 20b completion lengths, and Luna's may be longer.
+- **Before any call.** The dry build states the envelope left.
 
 ## Readout (descriptive)
 
@@ -93,8 +83,7 @@ these two runs.
    of the four cells (δ, B). The pilot ran δ = 1/8 at both budgets and δ = 1/64 at B = 4. For
    δ = 1/64 at B = 1, the reference is the phase-1 sample `gen1_B1.txt`.
 2. **Request body.** It shows the model string, effort medium, and no temperature or top_p.
-3. **Spend stop.** On synthetic usage, it fires at the first call that would cross $10.00. The run is
-   marked `.aborted` and makes no further call.
+3. The run is marked `.aborted` and makes no further call.
 4. **Fake client.** It runs the four arms in order through the engine, with every invariant asserted.
 5. **Records.** No reasoning field is written.
 

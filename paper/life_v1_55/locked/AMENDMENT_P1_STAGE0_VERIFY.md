@@ -1,8 +1,6 @@
 # Amendment — P1 stage 0: can one-pass agents verify a single rule against their own example?
 
-**Status:** locked 2026-10-25, after the dry build in `runs/p1_stage0/gate.json`. No call was
-made before this lock. Local arms are pre-approved and wait for the wave-2a servers. The Luna
-arms run inside the $20 envelope. Parent: `RESEARCH_ROADMAP.md`, protocol track P1.
+**Status:** locked 2026-10-25, after the dry build in `runs/p1_stage0/gate.json`. No call was made before this lock. Local arms are pre-approved and wait for the wave-2a servers. Parent: `RESEARCH_ROADMAP.md`, protocol track P1.
 
 ## Why this comes first
 
@@ -74,21 +72,15 @@ mass m ≥ 0.99 per question for decision arms, and the sampler gate for local e
 - S0-lmdec: 2,272 × 2 Decisions calls, the built items;
 - S0-lmnone and S0-lmmed: 2,272 Responses calls each.
 
-The cost is from stored token counts, with a cap at twice the estimate. The price below uses
-2,400 items, the written size, so the cap sits above the built set. Uncached input is $0.10/M
-and output is $0.50/M. Decisions input is 0.497 tokens per character on 480 stored rows, and
-those rows have no output tokens. Responses input is 0.417 tokens per character on 480 stored
-rows. Effort-none output averages 28.43 tokens. Effort-medium output averages 316.05 tokens on
-the 80 stored QI-1b calls.
+The cost is from stored token counts, with a cap at twice the estimate. The price below uses 2,400 items, the written size, so the cap sits above the built set. Decisions input is 0.497 tokens per character on 480 stored rows, and those rows have no output tokens. Responses input is 0.417 tokens per character on 480 stored rows. Effort-none output averages 28.43 tokens. Effort-medium output averages 316.05 tokens on the 80 stored QI-1b calls.
 
-| arm | priced calls | input mean | output mean | estimate | cap |
-|---|---:|---:|---:|---:|---:|
-| S0-lmdec | 4,800 | 249.03 | 0 | $0.1195 | $0.2391 |
-| S0-lmnone | 2,400 | 184.62 | 28.43 | $0.0784 | $0.1569 |
-| S0-lmmed | 2,400 | 184.62 | 316.05 | $0.4236 | $0.8471 |
+| arm | priced calls | input mean | output mean |
+|---|---:|---:|---:|
+| S0-lmdec | 4,800 | 249.03 | 0 |
+| S0-lmnone | 2,400 | 184.62 | 28.43 |
+| S0-lmmed | 2,400 | 184.62 | 316.05 |
 
-The three estimates sum to $0.6215 and the caps to $1.2431. Spent $10.0983. Projection $10.7198
-of $20, so the run does not stop to ask. Exact figures are in `runs/p1_stage0/gate.json`.
+Exact figures are in `runs/p1_stage0/gate.json`.
 
 ## Measures (per arm, by n_ops and class)
 

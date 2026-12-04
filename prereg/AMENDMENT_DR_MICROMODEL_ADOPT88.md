@@ -1,8 +1,6 @@
 # Amendment — adoption interventions at 8 and 88 lines (draft, not locked)
 
-**Status:** locked. The dry-build gate passed. Parent: `TASK_LIFE_DR_MICROMODEL.md`. No refit
-in this amendment. The calls sit inside the shared Part G + H + I envelope: cumulative spend
-stays below $10, and at $10 the run stops and asks.
+**Status:** locked. The dry-build gate passed. Parent: `TASK_LIFE_DR_MICROMODEL.md`. No refit in this amendment.
 
 ## Why
 
@@ -45,9 +43,7 @@ says `88 message slots`.
 | S625 | 88 | 55 | 33 | 0 | 0.625 | 33 |
 | empty88 | 88 | 0 | 0 | 88 | — | — |
 
-11/88 = 0.125. 20 × 7 × 2 = 280 calls. Part I was $0.267 for 480 calls, so this is about $0.16.
-Own cache, own lock, one launch. The cap is the cumulative envelope, not a new $10. Cumulative
-spend before this draft is $1.32.
+11/88 = 0.125. 20 × 7 × 2 = 280 calls.
 
 ## Intended use
 

@@ -15,6 +15,5 @@ The first continuation of DRc from round 11 to round 30 is invalid. `Simulation.
 
 ## Cost
 
-The budget is cumulative for this task, including the $7.62 already spent on the invalid extension. Alarm at $15. Stop at $20.
 
 Closed-model outputs are not used as training data. No reasoning text is requested or stored.

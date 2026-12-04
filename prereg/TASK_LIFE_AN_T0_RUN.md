@@ -72,7 +72,6 @@ definitions as `TASK_LIFE_AN_FILTER`; locks; modal rule at g10; refusals and inv
 
 ## Cost
 
-About $1.1 (An rates), alarm $3 (not a stop).
 
 ## Artifacts
 

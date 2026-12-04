@@ -133,9 +133,7 @@ for Dr); P_e false-reject rate per seed; false locks; cost.
 
 ## Cost
 
-Part A: none. Part B: ≤ 600 items × 2 orders ≈ 1,200 Decisions calls, ≈ $1. Part C: one Da-r run
-(≈ $1.19 per seed) plus 2–5 yes/no checks per cell per generation × 2 orders; estimate ≈ $3 per
-seed, ≈ $15 total; alarm $25. Report actual cost.
+Part A: none. Part C: one Da-r run plus 2–5 yes/no checks per cell per generation × 2 orders. Report actual cost.
 
 ## Artifacts
 

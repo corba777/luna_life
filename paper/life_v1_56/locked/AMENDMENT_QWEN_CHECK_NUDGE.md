@@ -68,7 +68,6 @@ reasoning by 20 %.
 
 - **Unit.** The cell. Differences are paired by prompt, and intervals come from a cell bootstrap:
   4,000 resamples, numpy `default_rng(0)`, percentile intervals.
-- **Contrasts.** Three, each two-sided at $1 - 0.05/3$ = 98.33 % (Bonferroni):
 
 | name | statistic (MAIN) | holds if |
 |---|---|---|

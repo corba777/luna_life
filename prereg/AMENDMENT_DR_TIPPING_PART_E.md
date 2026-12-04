@@ -42,5 +42,4 @@ and senders, in shuffled order. 2 × 20 × 2 draws = 80 calls. Adopt means the p
 
 ## Cost
 
-Part E stops at $0.30, checked after every 40 calls. A batch that finishes over the cap is kept and
-no further batch starts. This cap is separate from the C/B stop.
+A batch that finishes over the cap is kept and no further batch starts. This cap is separate from the C/B stop.

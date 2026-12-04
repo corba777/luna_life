@@ -1,9 +1,6 @@
 # Amendment — Luna without reasoning on the fingerprint battery: Responses `effort=none` and Decisions
 
-**Status:** locked 2026-10-23, after the dry build in `runs/model_panel/luna_modes_gate.json`.
-No call was made before this lock. Shared envelope: $1.5202 of $10 spent. Basis:
-`runs/model_panel/luna_fingerprint_modes_prep.md`, the first article ("Same Weights, Three Ways to
-Answer", Oct 9, 2026), `MODEL_PANEL_PLAN.md`, `DESIGN_AUDIT_CHECKLIST.md`.
+**Status:** locked 2026-10-23, after the dry build in `runs/model_panel/luna_modes_gate.json`. No call was made before this lock. Basis: `runs/model_panel/luna_fingerprint_modes_prep.md`, the first article ("Same Weights, Three Ways to Answer", Oct 9, 2026), `MODEL_PANEL_PLAN.md`, `DESIGN_AUDIT_CHECKLIST.md`.
 
 ## Why
 
@@ -28,13 +25,7 @@ same weights and the same request, with only `reasoning.effort` changed.
   medium class-B 0/8 draws 2–11 are absent. The Luna redo cache, the QI-1b Luna cache and the
   original Part 0b Luna cache each hold 0 of the 200. The medium arm of the fit and filter tests
   is draws 0–1 only. The readout says so. No medium call is added.
-- Costs, recomputed with live calls refused. LM-none is $0.2732: 2,571,372 input tokens from the
-  medium caches of these prompts, and 27.62 output tokens per call (the mean of the effort=none
-  2-op and 1-op full-seed means). Cap $0.5463. LM-dec is $0.9759, not the $0.50 placeholder. A
-  sample of 4,000 Ca Decisions calls separates a heavy third, the rule question, at a mean of
-  2,090 input tokens and $0.000209 per cold call; the fingerprint states are 1.006 times the
-  An-versus-Ca gate states, and 1,160 prompts × 4 orderings use that unit. Cap $1.9517. The two
-  caps sum to $2.498. Remaining envelope $8.4798. The caps fit.
+- Costs, recomputed with live calls refused. The fingerprint states are 1.006 times the An-versus-Ca gate states, and 1,160 prompts × 4 orderings use that unit. The caps fit.
 - Own caches, own locks, runtime invariants (expected call count, byte identity of `input` /
   state text at send time, body diff against LM-medium in `reasoning.effort` only for LM-none).
 
@@ -108,7 +99,6 @@ same weights and the same request, with only `reasoning.effort` changed.
    - the LM-dec state identity, 1160/1160;
    - the medium filter-draw check, absent, so draws 0–1 only;
    - the cost recomputation against the caps;
-   - the remaining envelope, caps sum $2.498 inside $8.4798.
 6. **Statistical unit.** The source cell, with paired comparisons over the same 40 cells.
 7. **Pre-stated readings.** Above.
 

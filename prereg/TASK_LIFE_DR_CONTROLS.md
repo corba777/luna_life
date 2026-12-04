@@ -1,11 +1,6 @@
 # Task — Controls from the external review: sampling noise, graph realization, base rate
 
-**Status:** locked. Budget confirmed: alarm at $45, stop at $55. Predictions are locked with this
-file, before any API call. Luna Responses,
-`reasoning.effort = medium`, the same settings as DRc and the topology runs. Parents:
-`TASK_LIFE_DR_TOPOLOGY.md` and amendments, `runs/life_dr_topology/readout_final.md`,
-`runs/life_dr_topology/adopt_by_share.md`, `runs/life_dr_topology/review_checks.md`, the external
-review (Google Deep Review), `ARM_REGISTRY.md`.
+**Status:** locked. Predictions are locked with this file, before any API call. Luna Responses, `reasoning.effort = medium`, the same settings as DRc and the topology runs. Parents: `TASK_LIFE_DR_TOPOLOGY.md` and amendments, `runs/life_dr_topology/readout_final.md`, `runs/life_dr_topology/adopt_by_share.md`, `runs/life_dr_topology/review_checks.md`, the external review (Google Deep Review), `ARM_REGISTRY.md`.
 
 ## Why
 
@@ -60,7 +55,7 @@ switched at the next round. Report the switch rate by P_e share bin (as in `adop
 it next to the population curve. This shows whether those domains survive because their boundary
 cells rarely see a P_e majority, or because they refuse a P_e majority.
 
-## Part 0b — Inbox intervention at a fixed cell state (≈ $1)
+## Part 0b — Inbox intervention at a fixed cell state
 
 This is the causal version of the share curve. A cell's own example, query and memory stay fixed. Only
 the inbox is set by us.
@@ -168,15 +163,13 @@ The worlds are named `dist-m60` and `dist-m85` in the registry. Arm `all`. 2 rep
 
 ## Cost
 
-Estimates from the topology run: about $1.4 per 8-line run, about $2.0 per `all` run, and about
-$0.0007 per call for a single intervention prompt.
+Estimates from the topology run: per 8-line run per `all` run, and for a single intervention prompt.
 - Part 0: free.
-- Part 0b: 800 calls, about $0.6–1.
-- Part 1: 6 runs, about $9.
-- Part 2: 5 + 10 = 15 runs of 8 lines, about $21.
-- Part 3: 4 `all` runs, about $8.
+- Part 0b: 800 calls
+- Part 1: 6 runs
+- Part 2: 5 + 10 = 15 runs of 8 lines
+- Part 3: 4 `all` runs
 
-Total about $39. **Alarm at $45, stop at $55.** Confirmed.
 
 ## Constraints
 
@@ -192,6 +185,3 @@ Pid 3541299 was the last allowed writer. Remaining work is local (Qwen) and anal
 Pid 3541299 exited at 2026-10-19 08:37 EDT. `part2.ok` is present. Both r8q replicates finished
 all five worlds, 20 rounds each. No API writer is running.
 
-Final controls spend, the sum of the controls caches: **$41.55**. That includes the $5.16 duplicate
-inside `cache_r8_r3` ($11.90 for 17668 files) and Part 0c ($0.26). The process's own counter in
-`part2.ok` is $41.30 because it does not add Part 0c. The total is under the $45 alarm.

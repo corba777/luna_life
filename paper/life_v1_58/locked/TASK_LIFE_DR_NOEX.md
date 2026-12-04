@@ -60,7 +60,6 @@ cell's hidden example); cost.
 
 ## Cost
 
-DR cost ≈ $0.36 per world (Phase 1); five worlds ≈ $2 (shorter prompts from g2). Alarm $5.
 
 ## Artifacts
 

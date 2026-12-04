@@ -136,8 +136,7 @@ because Cas 2-op ≈ 0):
 
 ## Cost and schedule
 
-Three arms × 5 seeds × 10 generations, the same call pattern as the parent arms. Cap at $40;
-report the actual cost. Runs in parallel with the GPU grid.
+Three arms × 5 seeds × 10 generations, the same call pattern as the parent arms. Report the actual cost. Runs in parallel with the GPU grid.
 
 ## Artifacts
 

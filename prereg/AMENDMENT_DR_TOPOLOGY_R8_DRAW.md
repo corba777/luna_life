@@ -40,9 +40,7 @@ carries `inbox_says_kind` naming the arm. Independent finds are counted from tha
 
 ## Cost is checked after every round
 
-The pinned DRc runner adds the world's `usd_list_rate` only after `run_world` returns.
-The topology runner reads the cumulative list-rate cost after every round, alarms at $15 and
-stops at $20. The caps are unchanged.
+The pinned DRc runner adds the world's `usd_list_rate` only after `run_world` returns. The caps are unchanged.
 
 ## What k means in Part A
 

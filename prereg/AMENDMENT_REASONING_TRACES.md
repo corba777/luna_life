@@ -55,9 +55,7 @@ read. No model is used as a judge.
 
 ## Predictions (locked)
 
-There are three contrasts. Each uses a two-sided percentile interval at level $1 - 0.05/3$ (98.33 %),
-so the family-wise error over the three is at most 5 % (Bonferroni). The baseline in each case is a
-second group of the same model's traces, so no threshold is assumed.
+There are three contrasts. The baseline in each case is a second group of the same model's traces, so no threshold is assumed.
 
 - **Q1 (does it read the inbox).** Among non-adopting traces, the share with PE where $k$ is high,
   minus the share where $k$ is low. "High" means $k$ is above the median $k$ of that form's

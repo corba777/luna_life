@@ -1,8 +1,6 @@
 # Task — Life with reasoning cells: does a population that can verify spread the right rule?
 
-**Status:** locked (budget $80; design check OK). Predictions locked with this file, before
-any torus number from these arms. API-only; no GPU. Placement only: Luna trajectories and
-messages are never training data for our models.
+**Status:** locked (; design check OK). Predictions locked with this file, before any torus number from these arms. API-only; no GPU. Placement only: Luna trajectories and messages are never training data for our models.
 
 **Gate:** (1) v1b M_0 pilot JSON reviewed + torus reachability bound (`reachable`, lock by
 g=3 — no geometry amendment); (2) seed schedule (stratified 50/50 by n_ops)
@@ -89,10 +87,7 @@ passes. The cause matters for how to read lock + retention.
 If (2) dominates, high retention is “I learned from my own correctness bits,” not
 “a verifying population holds knowledge,” and lock can be the sum of individual learning.
 
-**Control Bs (B-silent):** same Luna Responses medium cells, same sparse examples, same
-seeded sources present on the board, **`channel=False`** (no delivered messages; sources
-still hold `P_e` but cannot publish into anyone’s inbox). Same seed schedule and
-generations as B. Cost ≈ one Responses arm (~$7 at smoke scale).
+**Control Bs (B-silent):** same Luna Responses medium cells, same sparse examples, same seeded sources present on the board, **`channel=False`** (no delivered messages; sources still hold `P_e` but cannot publish into anyone’s inbox). Same seed schedule and generations as B. Cost ≈ one Responses arm.
 
 **Bug (2026-10-10 first Bs run — void):** engine `no_channel` parse forbids a
 `communication` field; Luna Responses always encoded `Silence` → every non-source
@@ -326,10 +321,7 @@ Run the v1b acceptance suite with the new Completer in place:
 
 ## Cost / time gate (smoke)
 
-**Budget cap (unchanged):** **$80** list-rate USD for the full A–D run at the pilot
-fallback size (10 seeds × 1 epoch × 10 gens), plus the 1-gen smokes. Rates:
-Responses input $0.10/M, cached input $0.01/M, cache writes $0.125/M, output incl.
-reasoning $0.50/M; Decisions input $0.10/M (no output). Parallelism: **16**.
+Parallelism: **16**.
 
 **Smoke close (2026-10-09)** — artifact `runs/life_reasoning_cells/smoke_cost.json`
 (world_seed=5401, 1 gen, 96 model cells; usage only).
@@ -350,9 +342,7 @@ not 1.3k×4 alone). Wall: B ≈ 43 s; C ≈ 213 s at 16 workers.
 | C+D (230400 Decisions calls) | **19.98** |
 | **A–D total** | **33.68** |
 
-Within $80 with headroom. Do **not** drop A or shrink seeds on cost grounds. Full run
-still gated on: (1) design check ✓; (2) v1b M_0 pilot reviewed + seed schedule; (3) Luna
-modes high+CI closed.
+Do **not** drop A or shrink seeds on cost grounds. Full run still gated on: (1) design check ✓; (2) v1b M_0 pilot reviewed + seed schedule; (3) Luna modes high+CI closed.
 
 ## Metrics
 

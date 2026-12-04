@@ -1,12 +1,6 @@
 # Amendment — QI-1b: one supporting line, and P_e count without the prefix (Luna, Qwen, gpt-oss-120b)
 
-**Status:** locked before any QI-1b call. Re-locked so classification uses the hull of the Wilson
-95% interval and the cluster-bootstrap 95% interval. Approved by Artem. Qwen and gpt-oss calls are
-local. The Luna part is 80 calls. The dry-build cost is $0.0383, inside the shared Luna envelope
-(cumulative spend so far $1.49 of $10; below $10 no new go is needed). No call was made before this
-re-lock.
-Parents: `runs/life_dr_qwen/qi1/readout.md` (with its 8/0 addendum),
-`runs/life_dr_tipping/redo/redo_readout.md`, `AMENDMENT_DR_GPTOSS_QI1.md`, `DESIGN_AUDIT_CHECKLIST.md`.
+**Status:** locked before any QI-1b call. Re-locked so classification uses the hull of the Wilson 95% interval and the cluster-bootstrap 95% interval. Approved by Artem. Qwen and gpt-oss calls are local. The Luna part is 80 calls. No call was made before this re-lock. Parents: `runs/life_dr_qwen/qi1/readout.md` (with its 8/0 addendum), `runs/life_dr_tipping/redo/redo_readout.md`, `AMENDMENT_DR_GPTOSS_QI1.md`, `DESIGN_AUDIT_CHECKLIST.md`.
 
 ## Why
 
@@ -146,8 +140,7 @@ A rate is classified against two reference values:
    - inbox counts;
    - empty-slot rendering;
    - builder-unchanged hash check;
-   - Luna cost estimate below the remaining envelope. The mean of the 440 class-A redo calls is
-     $0.000478, so 80 calls are $0.0383. The remaining envelope is $8.51. This is below it.
+   - Luna cost estimate below the remaining envelope. This is below it.
    - power, recorded below. All six gates passed with live calls refused. The re-lock recomputed
      the power under the hull. The other five gates are the same build.
 

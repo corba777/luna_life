@@ -71,8 +71,7 @@ evidence.
 
 ## Cost
 
-About 20 neighbourhoods × 10 generations × 5 seeds ≈ 1,000 calls with nine examples each; estimate
-~$5, alarm $10. Report the actual cost.
+About 20 neighbourhoods × 10 generations × 5 seeds ≈ 1,000 calls with nine examples each. Report the actual cost.
 
 ## Artifacts
 

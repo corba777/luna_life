@@ -1,12 +1,6 @@
 # Amendment — QX isolation battery, worlds 1–3 and condition U3 (sender names H_T)
 
-**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build of v1
-(`runs/dry_build_qx_isolation_worlds_u3.md`, no model call): the cell lists, 260 distinct prompts (780 calls),
-the world checks, U2/U3 differing in one token, and the consistent sets (equal in U2 and U3; four U0 cells
-have one extra fitting rule, which does not matter because only *leave* is read in U0). Extends `AMENDMENT_QX_ISOLATION.md`
-(v3, locked `efd8bef6…`) and its addendum `ADDENDUM_QX_ISOLATION_JOINT.md` (`143f823b…`); changes neither.
-Locked after the agent's dry build (no model call) and the reviewer's review. No call before the lock and
-Artem's go, logged with his words. Artem, 2026-11-24 01:20: "let's do isolation on the worlds and U3".
+**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build of v1 (`runs/dry_build_qx_isolation_worlds_u3.md`, no model call): the cell lists, 260 distinct prompts (780 calls), the world checks, U2/U3 differing in one token, and the consistent sets (equal in U2 and U3; four U0 cells have one extra fitting rule, which does not matter because only *leave* is read in U0). Extends `AMENDMENT_QX_ISOLATION.md` (v3, locked `efd8bef6…`) and its addendum `ADDENDUM_QX_ISOLATION_JOINT.md` (`143f823b…`); changes neither. Locked after the agent's dry build (no model call) and the reviewer's review. No call before the lock and Artem's go, logged with his words.
 
 ## Why
 
@@ -64,9 +58,7 @@ Luna (gpt-6-luna, medium, `max_output_tokens` 8192 as in v3), gpt-oss-20b, gpt-o
 2026-11-24: operational). Claude Haiku 5.5 runs the same 780 prompts as Stage 1 of `AMENDMENT_QX_HAIKU55.md`;
 for it T-U3 is predicted **uncertain** (no population data).
 
-**Luna cost:** 780 calls at the v3 rate ($0.0003886 per call, dry build) ≈ $0.303; hard stop $0.60, within the
-unreserved remainder of the $45 authorization ($0.95). **GPU:** at the v3 timings, about 2–3 h each for
-gpt-oss-20b and gpt-oss-120b; Qwen3.6 from its v3 timing.
+**GPU:** at the v3 timings, about 2–3 h each for gpt-oss-20b and gpt-oss-120b; Qwen3.6 from its v3 timing.
 
 ## Measures
 

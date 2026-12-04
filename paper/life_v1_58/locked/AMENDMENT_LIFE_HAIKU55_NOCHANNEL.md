@@ -49,7 +49,7 @@ The band covers parameter and sampling uncertainty only. It excludes structural 
 
 ## Money
 
-Ceiling **$20** (Artem, 2026-11-27), hard stop on this amendment's own spend. Start rule: projection × 1.5 ≤ ceiling. Upper bound before the dry build: 8,000 calls at the Stage-3 rate (16,000 calls, full inboxes) ≈ $5.8.
+Start rule: projection × 1.5 ≤ ceiling.
 
 ## Constraints
 

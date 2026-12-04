@@ -1,23 +1,16 @@
 # Amendment — TASK_LIFE_DR_TOPOLOGY: budget
 
-**Status:** written after the cost projection and before the full launch. Parent:
-`TASK_LIFE_DR_TOPOLOGY.md`. This supersedes the alarm at $15 and the stop at $20
-in that task.
+**Status:** written after the cost projection and before the full launch. Parent: `TASK_LIFE_DR_TOPOLOGY.md`.
 
 ## Cap
 
-Artem raises the cap for this task. Alarm at **$28**. Hard stop at **$35**.
+Artem raises the cap for this task.
 
-The runner checks the cumulative list-rate cost after every round. The total
-includes the world-1 round-1 `all` probe. Crossing $28 is logged and the run
-continues. Crossing $35 stops before the next round.
+The runner checks the cumulative list-rate cost after every round. The total includes the world-1 round-1 `all` probe.
 
 ## Projection recorded before launch
 
-The projection for both arms, 2 replicates × 5 worlds × 20 rounds, is **$24.01**
-(`r8` $9.09, `all` $14.92). Output tokens are the pinned DRc tokens for the same
-world, replicate, and round. Input tokens start from the measured round-1 cost
-and grow with inbox length.
+Output tokens are the pinned DRc tokens for the same world, replicate, and round. Input tokens start from the measured round-1 cost and grow with inbox length.
 
 Measured round 1, world 1, per call:
 

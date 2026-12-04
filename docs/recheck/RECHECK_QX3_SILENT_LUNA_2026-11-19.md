@@ -1,10 +1,6 @@
 # Recheck — QX-3 without messages, Luna, T-SL (2026-11-19)
 
-Package `qx3_luna_silent_artem_recheck_2026-11-19.zip`, sha256 `4beea40d…1b84a`; SHA256SUMS passes (9,614 files).
-Amendment `AMENDMENT_QX3_SILENT.md` locked v2 with addendum 1 (`4ca1367a…5815545`, stop $5.00 → $6.00, written
-before any result was read). Recomputed with `sl_check.py` (own code; keys from the traces, world 0 computed; H_T
-at δ = 1/8 rebuilt independently per world; every stored test output equals it). Every number in the agent's
-readout reproduces.
+Package `qx3_luna_silent_artem_recheck_2026-11-19.zip`, sha256 `4beea40d…1b84a`; SHA256SUMS passes (9,614 files). Amendment `AMENDMENT_QX3_SILENT.md` locked v2 with addendum 1. Recomputed with `sl_check.py` (own code; keys from the traces, world 0 computed; H_T at δ = 1/8 rebuilt independently per world; every stored test output equals it). Every number in the agent's readout reproduces.
 
 Luna · δ 1/8 · B 1 · worlds 0–3.
 

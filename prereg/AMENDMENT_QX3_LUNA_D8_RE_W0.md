@@ -1,8 +1,6 @@
 # Amendment — Luna, δ 1/8, rule plus a chosen result, world 0 (descriptive)
 
-**Status:** draft v1 (2026-11-26), written by the reviewer for Artem. Artem, 2026-11-26 14:33–14:35, on adding rule plus
-chosen result for Luna at δ 1/8: "Let's do one world". Locked after the agent's dry build and the reviewer's review; no
-call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter.
+**Status:** draft v1 (2026-11-26), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter.
 
 ## Why
 
@@ -39,8 +37,7 @@ One run in one world: these are descriptions, not tests.
 
 ## Money (chat and logs only)
 
-2,400 calls at Luna's measured cost per call in its δ 1/8 runs; stop 1.5 ×. Start rule against the Luna authorization: spent
-so far + 1.5 × projection ≤ $45 (spent before this run ≈ $42.77). Pages carry no dollar figures.
+2,400 calls at Luna's measured cost per call in its δ 1/8 runs; stop 1.5 ×. Pages carry no dollar figures.
 
 ## Gates, dry build, outputs
 

@@ -43,12 +43,10 @@ As locked in `AMENDMENT_QX2_LUNA.md`:
   the arm name. No answer from the first run, or from another arm, can be served.
 - **Spend.** Counted with the corrected `usage_token_parts`, where uncached = input − cached −
   cache_write.
-- **Hard stop at $5.00 in total,** with the same rules as before:
   - no resume without a new amendment line and Artem's go;
   - calls in flight finish and are reported;
   - finished arms stand, and an interrupted arm is reported as partial.
-- **Expected cost.** About $2.30, from the first run's corrected cost. More may be spent, because no
-  answer is reused. The envelope left is about $10.95.
+- More may be spent, because no answer is reused. The envelope left is
 
 ## Readout (descriptive)
 
@@ -67,7 +65,6 @@ There is no test and no p-value. With two runs per cell, the page reports both a
 2. **Cache key.** It includes the arm. Two arms with an identical prompt get different keys, and the
    r2 cache directory is empty at start.
 3. **Spend.** The corrected billing on a stored r1 usage row reproduces that row's corrected cost.
-4. **Spend stop.** It fires at $5.00 on synthetic usage.
 5. **Fake client.** It runs the four arms in order through the engine, with every invariant asserted.
 
 ## Outputs

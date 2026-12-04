@@ -58,13 +58,7 @@ in a new world varies the world and the model's sampling at once, so the world i
 
 ### Luna
 
-- **Cost at the measured QX-3 rates:** R $1.02, R+E $1.44, dose R $1.06 per run, so $7.38 for the
-  message comparison and $4.24 for the majority step, $11.62 in all. Generation-1 prompts in worlds 1–4
-  are 6,192–6,195 characters, as in world 0, so the rates should carry over.
-- **Hard stop: $16.00** for this amendment's Luna calls, summed from their non-cached rows.
-- **Start rule:** a run starts only if this amendment's Luna spend so far plus 1.5 × the run's projected
-  cost is at most $16.00, and the total Luna spend stays within the authorization ($45.00; Artem,
-  2026-11-18: "OK, $20 on top, but no more").
+- Generation-1 prompts in worlds 1–4 are 6,192–6,195 characters, as in world 0, so the rates should carry over.
 - **Order:** the message comparison first (w1 R, w1 R+E, w2 R, …), then the dose runs (w1 … w4).
 
 ### gpt-oss-20b
@@ -130,7 +124,6 @@ with it. The share of tests on the region is reported per world for that reason.
 - **Format:** as in the main phase (more than 4 fallbacks or truncations in the first 400 decisions
   stops that run).
 - **Engine:** the main phase's invariants in every run.
-- **Luna:** the $16.00 stop and the start rule.
 
 ## Dry build (CPU, no model call)
 

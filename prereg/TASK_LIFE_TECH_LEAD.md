@@ -117,7 +117,7 @@ Six arms × 5 seeds.
 - Mx scale with the lead share.
 - Ca-r and Da-r are cheap.
 
-Estimate ≈ $10–12; cap $20. Report the actual cost.
+Report the actual cost.
 
 ## Artifacts
 

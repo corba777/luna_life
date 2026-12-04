@@ -23,7 +23,7 @@ scattered solo finds, the channel and feedback?**
   side as a check.
 - Invariant checks as in the parent. Add one more: no cell is marked as a source in any
   generation.
-- Cost: about B1's (~$0.45 per seed); cap $5 for this arm, inside the parent's $40.
+- Cost: about B1's.
 
 ## 2. Predictions (lock)
 

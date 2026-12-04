@@ -78,8 +78,7 @@ the stored traces, and its decision is logged before any continuation call.
    - Everything else is as locked in `AMENDMENT_QX2_PHASE1.md`.
 5. **Models.**
    - gpt-oss-20b uses the pilot's pins (revision `6cee5e81…`, its SGLang image and launch spec).
-   - Luna uses the first run's client and settings, with the corrected billing. The hard stop is at
-     $2.00 for all Luna extended-run calls together, with the same rules as before.
+   - Luna uses the first run's client and settings, with the corrected billing.
    - 120b and Nemotron use the ladder's pins.
 
 ## Scripted references

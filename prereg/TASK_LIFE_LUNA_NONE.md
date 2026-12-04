@@ -70,8 +70,7 @@ decision models (Unsloth V1).
 
 ## Cost
 
-Reasoning off: one request per cell-generation, no reasoning tokens. Expected well below B's
-$0.44 per seed; 10 seeds ≈ $2–4. Alarm $5 (alarm, not a stop). Report the actual cost.
+Reasoning off: one request per cell-generation, no reasoning tokens. Report the actual cost.
 
 ## Artifacts
 

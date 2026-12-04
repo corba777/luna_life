@@ -1,8 +1,6 @@
 # Amendment — gpt-oss-120b on two core QX-3 experiments, worlds 0–3
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 22:38: "I don't want to drop 120b: it is closer to Luna, and it gives us an open-weight model besides the GPT models"; 22:42, on the reviewer's proposal to close 120b before adding models:
-"What do you think is better: switch over, finish 120b as fully as possible, and then add models?". Locked after the agent's dry
-build and the reviewer's review; no model call before the lock and Artem's go, logged verbatim. GPU only; no API money.
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no model call before the lock and Artem's go, logged verbatim. GPU only; no API money.
 
 ## Why
 

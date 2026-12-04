@@ -27,6 +27,4 @@ The error was the reviewer's, in the task text. The gate caught it before any sp
 
 ## What does not change
 
-Part A, the gate, the predictions T1–T3, the noise test, the cost caps ($15 alarm, $20 stop) and
-the order of work. The adoption and keep tables were measured on DRc as it actually ran, with one
-private example per cell, so they apply to the r8 and all arms without change.
+Part A, the gate, the predictions T1–T3, the noise test, the cost caps and the order of work. The adoption and keep tables were measured on DRc as it actually ran, with one private example per cell, so they apply to the r8 and all arms without change.

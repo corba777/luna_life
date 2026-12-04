@@ -223,9 +223,7 @@ Reporting rule (`DESIGN_CHECKLIST.md` item 7; `AMENDMENT_DIST_COST_COMPUTE.md`):
 gives (a) API USD at list price and (b) compute — prefill and decode tokens per cell-generation,
 separately; for local runs also measured GPU-seconds per cell-generation.
 
-Phase 1 (API): DR and DRs ≈ $0.45 per seed each (10 seeds total); DC and DCs ≈ $1.0 per seed
-each at P=4 (10 seeds); DRo ≈ 100 calls. Estimate ≈ $16–20; alarm $25 (alarm, not a stop).
-Report actual list-price USD per arm and prefill/decode tokens per cell-generation.
+DRo ≈ 100 calls. Report actual list-price USD per arm and prefill/decode tokens per cell-generation.
 
 Phase 2 (local): same (b) with GPU-seconds per cell-generation; USD only if an API surface is
 used. Predictions for Phase 2 remain in a separate amendment before its first run.
@@ -244,10 +242,6 @@ Placement only for closed models: no training on outputs, no reasoning text requ
 Same prompts for all models. New runner script; running scripts are never edited in place. Commit
 this file before the gate. Amendments before numbers.
 
-**`ALLOW_PHASE1`:** released after Ca-sample close (`runs/life_distributed/ALLOW_PHASE1`).
-Startup asserts (mandatory in Phase 1 runner): `AMENDMENT_DISTRIBUTED_DR_DC_DIFF.md` §5 —
-fresh per-arm caches; per-gen live/cached/fallback log; Decisions g≥2: live>0 and
-uniform≤2%. Cost estimate before first call: `runs/life_distributed/phase1_cost_estimate.md`
-(≈ $16–20; alarm $25).
+**`ALLOW_PHASE1`:** released after Ca-sample close (`runs/life_distributed/ALLOW_PHASE1`). Startup asserts (mandatory in Phase 1 runner): `AMENDMENT_DISTRIBUTED_DR_DC_DIFF.md` §5 — fresh per-arm caches; per-gen live/cached/fallback log; Decisions g≥2: live>0 and uniform≤2%. Cost estimate before first call: `runs/life_distributed/phase1_cost_estimate.md`.
 
 **2026-11-14. Phase 2 closed as not run (Artem, 2026-11-14).** Phase 2 (local cells: Qwen3-4B-Instruct-2507 cot, SPADE-4B cot, the V1/V2 decision models) was never run, and its prediction amendment was never written. The same world was run locally only in B3 (`TASK_LIFE_LOCAL_REASONING.md`), with one model and Step 0 only. Phase 1 is unaffected, apart from the existing replacement of DR / DR-noex by DRc / DRc-noex (`TASK_LIFE_DR_CLEAN.md`, 2026-10-17).

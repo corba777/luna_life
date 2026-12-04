@@ -1,9 +1,6 @@
 # Amendment — Claude Haiku 5.5 on the "Who Speaks First" line: battery, held-out prediction, populations
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 23:48: "I meant the whole 'Who Speaks First' line"; 23:51: "Well, that is on CPU, it can go before QX. If it all fits in $20, we can take a look". Locked
-after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim. API
-only; it runs beside the GPU queue (120b core) and touches neither the GPU nor any waiter. The paper carries no dollar
-figures.
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim. API only; it runs beside the GPU queue (120b core) and touches neither the GPU nor any waiter. The paper carries no dollar figures.
 
 ## Why
 
@@ -66,11 +63,7 @@ topologies and no tip; the Stage-2 record replaces this with derived numbers.
 
 ## Money (chat and logs only)
 
-Projection from Haiku's QX cost per call ($0.0007, ≈ 4.7k input and 0.66k output tokens): 18,960 calls ≈ $13. The dry
-build replaces it with Anthropic's token count on the actual prompts (shortest and longest of each form; `all` inboxes
-hold up to 99 lines). **Ceiling $20 for this line (Artem).** Start rule per stage: spend so far + 1.5 × the stage's
-projection ≤ $20. If Stage 3 does not fit at 4 runs per topology, it runs at 2 per topology (8,000 calls), HL2 is
-reported without the permutation p, and the deviation is logged before the first population call.
+The dry build replaces it with Anthropic's token count on the actual prompts (shortest and longest of each form; `all` inboxes hold up to 99 lines). If Stage 3 does not fit at 4 runs per topology, it runs at 2 per topology (8,000 calls), HL2 is reported without the permutation p, and the deviation is logged before the first population call.
 
 ## Gates, order, outputs
 

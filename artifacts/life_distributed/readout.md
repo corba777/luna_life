@@ -2,7 +2,6 @@
 
 Generated: 2026-10-14T08:40:10.963216+00:00
 **Complete:** True
-**USD (list):** $3.9662 (alarm $25)
 
 ## Verdicts
 

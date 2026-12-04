@@ -1,11 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2B: silence (T-SH) and four tests per cell (T-H4)
 
-**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build
-(`runs/dry_build_qx_haiku55_stage2b.md`): run names, rebuilt prompts (0 mismatches against the stored Luna and
-gpt-oss-20b prompts), token counts, the projection, the T-SH comparison traces by sha256. Stage 2 of `AMENDMENT_QX_HAIKU55.md`
-(v2, locked `c5d7488d…`). Artem, 2026-11-24 12:20: "Write it". Money ceiling for Haiku: $72 in all (Artem,
-2026-11-24 10:52: "I meant the $50 on top of that $22"). Locked after the agent's dry build and the reviewer's review;
-no call before the lock and Artem's go.
+**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build (`runs/dry_build_qx_haiku55_stage2b.md`): run names, rebuilt prompts (0 mismatches against the stored Luna and gpt-oss-20b prompts), token counts, the projection, the T-SH comparison traces by sha256. Stage 2 of `AMENDMENT_QX_HAIKU55.md` (v2, locked `c5d7488d…`). Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go.
 
 ## Why
 
@@ -60,8 +55,6 @@ majority-step counts on the rule-only runs.
 
 ## Money (internal; no dollar figures on the page)
 
-Dry build: input 4,365.5 (silent) and 4,486 (B 4/B 1) tokens per call, output 490 (Stage 2A mean); 28,800 calls
-≈ $19.86. **Hard stop $29.80**; stop + $14.19 spent ≈ $44.0, under $72.
 
 ## Gates and outputs
 

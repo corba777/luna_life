@@ -1,11 +1,6 @@
 # Amendment — QX evidence integration in isolation: two results from different sources, δ 1/64
 
-**Status:** draft v4 (2026-11-26; v3 `92e9a9f4…` with two editorial points from a second ChatGPT review: INT2
-readings, limits; v2 `8b8a10c9…` with the predictions fixed from the dry build `c3cccd66…`; v1 `40f1a754…`
-clarified after a ChatGPT review: paired resampling, full consistent sets, provenance, name of the effect), written by
-the reviewer for Artem. Artem, 2026-11-26 12:32, on the proposal that
-followed a ChatGPT review of the page: "Go ahead, but don't forget luna either". Locked after the agent's dry build and the
-reviewer's review; no call before the lock and Artem's go, logged verbatim.
+**Status:** draft v4 (2026-11-26; v3 `92e9a9f4…` with two editorial points from a second ChatGPT review: INT2 readings, limits; v2 `8b8a10c9…` with the predictions fixed from the dry build `c3cccd66…`; v1 `40f1a754…` clarified after a ChatGPT review: paired resampling, full consistent sets, provenance, name of the effect), written by the reviewer for Artem. Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why
 
@@ -110,9 +105,7 @@ this design exists before the lock.
 
 ## Money (chat and logs only)
 
-Luna: 1,200 calls at its isolation cost per call (≈ $0.00035) ≈ $0.42, from the remaining Luna authorization.
-Claude Haiku 5.5: ≈ $0.00075 per call ≈ $0.90, under the QX Haiku ceiling ($80; ≈ $5.9 left). Stop 1.5 × each; start
-rule as before. Pages carry no dollar figures.
+Stop 1.5 × each; start rule as before. Pages carry no dollar figures.
 
 ## Gates, dry build, outputs
 

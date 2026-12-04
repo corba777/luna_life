@@ -1,9 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2D: QX-2 on the four cells
 
-**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 (before any dry build) adds the extension to 24 generations by the locked group-B rule and a fixed 2D stop of $8.51 (Artem 19:44: 12 or 24 generations should not be split). Artem, 2026-11-24 19:31, on the reviewer's
-question "Should I write Stage 2D (QX-2 for Haiku)?": "Yes, write it". Money ceiling for Haiku: $72 in all (Artem,
-2026-11-24 10:52). Locked after the agent's dry build and the reviewer's review; no call before the lock and
-Artem's go, logged verbatim.
+**Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 (before any dry build) adds the extension to 24 generations by the locked group-B rule (Artem 19:44: 12 or 24 generations should not be split). Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why
 
@@ -52,11 +49,7 @@ tests on the region are rare (1.6 % in Stage 2B), so that cell may find nothing 
 
 ## Money
 
-Projection = 4,800 (and up to 4,800 more for extensions) × the measured Haiku cost per call at the QX-2 prompt length, from the dry build's token
-counts (rough guide: QX-3 prompts gave $0.00064–0.00075 per call, ≈ $3–4 here). Ceiling: Haiku money left before Stages 2C and 2D is $38.91 and Stage 2C's stop is $30.40, so
-Stage 2D may spend at most **$8.51** (its stop). Start rule: generations 1–12 of a cell, and each extension, start
-only if the spend so far plus 1.5 × that part's projection is at most $8.51; a part not started is reported. **Order: Stage 2D runs before Stage 2C** (smaller, fills the
-shared experiment); each has its own go. The page and paper carry no dollar figures.
+Projection = 4,800 (and up to 4,800 more for extensions) × the measured Haiku cost per call at the QX-2 prompt length, from the dry build's token counts. A part not started is reported. **Order: Stage 2D runs before Stage 2C** (smaller, fills the shared experiment); each has its own go. The page and paper carry no dollar figures.
 
 ## Gates
 
@@ -72,8 +65,7 @@ arm); API errors retried once, then counted; a run with more than 2 % failed cal
    pinned `qx2_cell_decision_v1` as passed in Luna's QX-2 run (mismatch counts).
 2. Request bodies for Haiku (decoding above); how the QX-2 schema is passed, compared with Luna's QX-2 request.
 3. Four run names with distinct cache keys; a fake-client pass through the engine with every invariant asserted.
-4. Token counts (count endpoint) for generation 1, B 1 and B 4, cell 0 and the longest cell; projection for
-   1–12 and for the extensions (G = 24 prompts); the start rule against $8.51.
+4. Token counts (count endpoint) for generation 1, B 1 and B 4, cell 0 and the longest cell; projection for 1–12 and for the extensions (G = 24 prompts).
 
 ## Outputs
 

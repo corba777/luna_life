@@ -1,9 +1,6 @@
 # Amendment — TASK_LIFE_DR_TIPPING: Part H, does compositional completion generalize across worlds
 
-**Status:** locked before any Part H call. Approved by Artem: Part G and Part H together, and any
-further Luna call in this task, run without a new go while their cumulative spend stays below **$10**;
-above that, stop and ask. Parents: `AMENDMENT_DR_TIPPING_REDO.md`, `AMENDMENT_DR_TIPPING_PART_G.md`,
-the third Google Deep Review.
+**Status:** locked before any Part H call. Above that, stop and ask. Parents: `AMENDMENT_DR_TIPPING_REDO.md`, `AMENDMENT_DR_TIPPING_PART_G.md`, the third Google Deep Review.
 
 ## Why
 
@@ -34,8 +31,7 @@ eligible cell-round. Part H tests worlds 1, 2 and 5, with world 3 rebuilt the sa
 Prefix-line signals are drawn by the Part D hash from the source round's prefix-signal pool of that
 world's DRc run (signal 7 if that pool is empty); the P_e line has signal 7. Generation = 3.
 
-4 worlds × 20 cells × 3 conditions × 2 draws = 480 calls. Own cache `runs/life_dr_tipping/part_h/cache`,
-own lock, one launch. Projected about $0.3.
+4 worlds × 20 cells × 3 conditions × 2 draws = 480 calls. Own cache `runs/life_dr_tipping/part_h/cache`, own lock, one launch. Projected
 
 ## Gates (before any call)
 

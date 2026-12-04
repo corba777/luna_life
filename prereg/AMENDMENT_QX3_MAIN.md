@@ -46,15 +46,8 @@ not part of this amendment.
 ### Luna
 
 - `gpt-6-luna`, effort medium, temperature and top_p not sent, `max_output_tokens` 8,192.
-- **Cost at the measured rates** (per call: R $0.000422, R+E $0.000582, forced $0.000639; dose
-  arm R $0.000442): δ = 1/64 arms about $15.77, dose arm about $5.30, together about **$21.1**.
-- **Hard stop: $24.00** for the whole Luna part, summed from the non-cached rows of all its
-  `calls.jsonl` files.
-- **Start rule.** A run is started only if the spend so far plus 1.5 × that run's projected cost is
-  at most $24.00. So the stop falls between runs, not inside one. A run that is not started is a
-  missing run. Envelope left before this phase: **$25.00** (Artem, 2026-11-17: "$25, agreed"). The stop is not the envelope.
-- The measured rates were checked against the provider's bill: the ledger's November spend,
-  $11.66, matches the provider's $11.67.
+- **Cost at the measured rates**: δ = 1/64 arms dose arm together.
+- So the stop falls between runs, not inside one. A run that is not started is a missing run. The stop is not the envelope.
 
 ### gpt-oss-20b
 
@@ -170,8 +163,7 @@ the page may say that each family held.
 - **Engine:** the pilot's invariants (no result in arm R; results in memory with stored, true
   outputs; the attach rule; no test in generation 24) are asserted in every run.
 - **20b:** the usual GPU precheck and monitor; manifest checked in precheck.
-- **Luna:** the $24.00 stop and the start rule. A stopped Luna part is not restarted without a report of the spend
-  and Artem's word.
+- A stopped Luna part is not restarted without a report of the spend and Artem's word.
 
 ## Dry build (CPU, no model call)
 

@@ -14,7 +14,6 @@ The original lock commit SHA (still only in the private repo) is:
 60564e8474afeb55ba1a07de27c31f849472782f
 ```
 
-Subject: `Lock Luna Decisions vs Responses modes (none/medium/high), budget $50.`
 Author date: 2026-10-09 02:16:45 −0400.
 
 **Verification of the private history is available on request** (maintainer

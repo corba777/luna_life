@@ -91,9 +91,7 @@ The why-probe asks for a reason for the rule chosen. Here a third condition asks
 
   and one required string field `message_reason`, `maxLength` 300. Condition A is the stored prompt.
 - Both models on all 120 prompts, A and C, two draws each: 960 calls, 480 per model.
-- **Cost:** Luna at the measured R+E rate, $0.288 for 480 calls; hard stop $0.60, separate from and in
-  addition to the why-probe's $2.00, all within the $45.00 authorization. gpt-oss-20b about 0.6
-  GPU-hours at 16 workers.
+- Gpt-oss-20b about 0.6 GPU-hours at 16 workers.
 - **Queue:** the live queue is not changed. The gpt-oss-20b calls wait until the locked reasoning study
   has a waiter and finishes. The Luna calls can run after the lock and Artem's go.
 - **Measures:** whether C changes the share of draws that attach a result, against the within-prompt

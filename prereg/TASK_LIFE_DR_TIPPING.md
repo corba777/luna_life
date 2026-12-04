@@ -1,9 +1,6 @@
 # Task — Tipping probability and the signal × length interaction (Luna, world 1)
 
-**Status:** closed 2026-10-19. The predictions below stay as locked. The close is
-`runs/life_dr_tipping/final_readout.md`. List-rate spend for the whole task is **$30.30**
-(Part D $0.3816, Parts B and C $17.2513, the intervention redo $1.0467, Part E $0.2297,
-the C3 completion $3.9506, Part F $7.4405).
+**Status:** closed 2026-10-19. The predictions below stay as locked. The close is `runs/life_dr_tipping/final_readout.md`.
 
 **API freeze.** No further Luna call for this task without a new explicit approval from Artem.
 
@@ -12,8 +9,7 @@ the C3 completion $3.9506, Part F $7.4405).
 Parents: `TASK_LIFE_DR_CONTROLS.md` and its amendments, `runs/life_dr_controls/part0c_report.md`,
 `runs/life_dr_controls/part1_readout.md`, the second Google Deep Review, `ARM_REGISTRY.md`.
 
-**Budget:** new and separate from the controls total ($41.55). Alarm at $15, stop at $20 (approved by
-Artem). Cost is checked after every round of every run and after every 40 intervention calls.
+**Budget:** new and separate from the controls total. Cost is checked after every round of every run and after every 40 intervention calls.
 
 ## Why
 
@@ -23,7 +19,7 @@ Artem). Cost is checked after every round of every run and after every 40 interv
 2. The claim that `all8exact` tips more often than `all` rests on 3 of 6 against 0 of 6 runs, across
    three worlds. Two replicates per condition cannot bound a tipping probability.
 
-## Part D — signal × length, fixed cell state (≈ $0.45)
+## Part D — signal × length, fixed cell state
 
 Source cells: the same 40 Part 0c cell-rounds (`part0c_selection.json`), class A, fresh P_e holders at
 d = 1, pre-tipping. Their own example, query and memory are fixed. Only the inbox is set.
@@ -90,15 +86,11 @@ run; a run cut mid-way is excluded and reported.
 - P_e and the example hash checked every round. EPOCH_LENGTH ≥ 21.
 - Part D: the 40 source prompts rebuilt and checked byte-identical to the logged prompts before any
   call, as in the Part 0c audit.
-- Cost after every round and every 40 intervention calls. Alarm $15, stop $20. nohup, liveness
-  watchdog, no auto-relaunch.
+- Cost after every round and every 40 intervention calls. Nohup, liveness watchdog, no auto-relaunch.
 
 ## Order and cost
 
-Part D first (≈ $0.45), report. Then C and B interleaved: about $1.29 per `all8exact` run (8 runs, about
-$10.3) and about $0.9 per `all` run at H_C ≈ 10 (8 runs, about $7.2; less or more with H_C). Total about
-$18. If the projection after D and H_C exceeds $20, the number of replicates is reduced equally in both
-arms before launch, and the new n is written into this file as an amendment before any B or C call.
+Part D first, report. Then C and B interleaved: per `all8exact` run (8 runs) and per `all` run at H_C ≈ 10 (8 runs; less or more with H_C).
 
 ## Constraints
 

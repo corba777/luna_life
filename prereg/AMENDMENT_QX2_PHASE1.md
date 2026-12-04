@@ -263,22 +263,17 @@ quality equals δ (0.0155 and 0.124).
 
 **Luna cost.**
 
-- Basis: QX-1p Luna medium, $0.2185 for 480 calls = **$0.000455 per call**. That breaks down into a
-  cached fixed prefix of 14,764 tokens ($0.000148), cache writes of 476 tokens ($0.000060) and
-  400 output tokens ($0.000200).
-- QX-2's per-cell prompt is not cacheable across calls, because the catalog order is shuffled. Billing
-  its about 2,200 tokens at the cache-write rate ($0.125/M) adds $0.000275.
+- That breaks down into a cached fixed prefix of 14,764 tokens, cache writes of 476 tokens and 400 output tokens.
+- QX-2's per-cell prompt is not cacheable across calls, because the catalog order is shuffled.
 - Output is assumed 400–1,200 tokens.
-- **$0.00062–0.00102 per call**:
 
-| scope | calls | cost |
-|---|---:|---:|
-| one 1,200-call run | 1,200 | $0.75–1.23 |
-| a pilot-sized Luna arm | about 7,300 | $4.5–7.5 |
-| a full δ × B grid with 2 replicates + control | about 16,800 | $10.4–17.1 |
+| scope | calls |
+|---|---:|
+| one 1,200-call run | 1,200 |
+| a pilot-sized Luna arm | about 7,300 |
+| a full δ × B grid with 2 replicates + control | about 16,800 |
 
-- The $100 envelope has $13.20 left ($86.80 spent). A pilot-sized arm fits. A full grid fits only at
-  the low end.
+- A pilot-sized arm fits. A full grid fits only at the low end.
 - The estimate is re-done from the 20b pilot's measured QX-2 completion lengths before any Luna call
   (plan §7).
 

@@ -119,9 +119,7 @@ the signal; if the range differs, `perm` uses the schema's range. After each edi
 - **Contrast.** For each stratum and each arm $a \in \{$`zero`, `perm`, `cross`$\}$:
   $$\Delta_a = \overline{y}_a - \overline{y}_{\text{orig}},$$
   paired by item and draw.
-- **Multiplicity.** There are six contrasts: three arms × two strata. Each uses a two-sided interval
-  at $1 - 0.05/6$ = 99.17 % (Bonferroni, so the family-wise error is ≤ 5 %). The direction is not
-  assumed.
+- **Multiplicity.** There are six contrasts: three arms × two strata. The direction is not assumed.
 - **Minimum detectable difference.** For each contrast it comes from a simulation at the observed
   `orig` rates, and it is reported beside the result.
 

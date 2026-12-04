@@ -5,10 +5,7 @@ Parts B and C or the locked T1, which are running.
 
 ## Budget
 
-The task budget rises to **alarm $30, stop $40** (approved by Artem). It covers Part D, Parts B and C,
-the redo below and the C3 completion. The running B/C process keeps its own $20 stop; the redo runs
-as a separate process with its own cap of $2 and the C3 completion with its own cap of $5, so all
-together stay under $40 (projected about $25).
+It covers Part D, Parts B and C, the redo below and the C3 completion.
 
 ## Why
 
@@ -28,8 +25,7 @@ sender would carry under the original rule of that part (Part 0b: the original l
 0c: the original sender's signal or 0; Part D: logged or zero as locked). Empty slots in Part 0b keep
 their positions.
 
-Calls: Part 0b 880, Part 0c 320, Part D 640; 1840 in all, about $1.05. Own cache namespaces
-(`cache_part0b_mix`, `cache_part0c_mix`, `cache_part_d_mix`), own lock file.
+Calls: Part 0b 880, Part 0c 320, Part D 640; 1840 in all Own cache namespaces (`cache_part0b_mix`, `cache_part0c_mix`, `cache_part_d_mix`), own lock file.
 
 ## Gates (before any call)
 
@@ -78,7 +74,6 @@ budget, so C3 can be reported on five worlds as locked.
 - Gates: round-1 prompts byte-identical to r1's for the same cells; P_e and example hash every round;
   the r3 sender schedule of round 2 matches the schedule the clean worlds 2 and 3 used for the same
   round and world seed definition.
-- About $1.4 per world, $4.2 in all, inside the $40 stop; own cap $5.
 - **C3 stays descriptive** as locked: the r1–r3 variance at g20 over five worlds, next to r1–r2
   (0.00006) and the lattice (0.040). The two-world figure (0.00005) is kept beside it.
 - Order: after the intervention redo; it may run alongside B/C, each under its own lock.

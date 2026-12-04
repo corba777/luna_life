@@ -25,8 +25,6 @@ evidence of their own hear another rule from several neighbours.
   counterexample by generation 12.
 - **Runs and calls:** 1 run, 2,400 calls. Run name `qx3_luna_d8_B1_R_r1`; the cache key includes
   the arm and the run.
-- **Cost:** at the measured arm-R rate ($0.000422 per call), about $1.01. Hard stop $2.00.
-  Envelope left before this run: $11.06 (2026-11-16).
 - **Runner:** `runs/run_qx3_luna_r_dose.py`, a new file. The files pinned by the QX-3 20b manifest
   are not edited. The spend ledger starts from the non-cached rows already in this run's
   `calls.jsonl`, so a restart cannot reset the stop.

@@ -74,8 +74,7 @@ Commit `prompts/an_t0_gate.md` before spend.
 
 ## Cost
 
-≤ 11 Responses calls (1 + 5 + 5) on one An-sized prompt. Alarm **$3** (not a stop).
-Report actual USD and tokens.
+≤ 11 Responses calls (1 + 5 + 5) on one An-sized prompt. Report actual USD and tokens.
 
 ## Queue
 

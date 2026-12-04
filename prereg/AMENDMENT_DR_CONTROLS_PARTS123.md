@@ -37,8 +37,7 @@ Plurality for C1 and C2 is the unique most common rule among the messages publis
 round 2, counted once per publisher from the decisions of that round. A tie means P_e is
 not the plurality. The eight-line sample is not the count.
 
-The task spend is the Part 0b cache plus the caches of these parts. Alarm at $45. Stop at $55,
-checked after every round.
+The task spend is the Part 0b cache plus the caches of these parts.
 
 ## Part 3 — where the prefix is ruled out
 

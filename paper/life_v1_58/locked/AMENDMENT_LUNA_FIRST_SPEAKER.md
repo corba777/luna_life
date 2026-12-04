@@ -1,7 +1,6 @@
 # Amendment — the first-speaker lottery: Luna medium on `all` with a constructed round-2 board (F0 / F1)
 
-**Status:** locked 2026-10-27. Luna API job inside the $100 envelope (spent $54.55). Dry build filled
-every dry-build value (below). Gates passed (`runs/luna_first_speaker/gate.json`). Basis:
+**Status:** locked 2026-10-27. Dry build filled every dry-build value (below). Gates passed (`runs/luna_first_speaker/gate.json`). Basis:
 - `AMENDMENT_LUNA_ALL_TIPPING.md` and `runs/luna_all_tip/readout.md`;
 - the post-hoc pooled-round-1 simulation `runs/luna_all_tip/posthoc_r1_pool22.md`;
 - `THEORY.md` §3;
@@ -41,9 +40,7 @@ file (`runs/run_luna_first_speaker.py`) handles the construction; no running scr
     takes a signal from the Part D hash over the world-1 published-signal pool of that rule.
 - **Rounds 3–20** run live and unchanged from the constructed round-2 state: published decisions,
   inboxes and memory come from the cells' own outputs again.
-- **Replicates:** 8 per arm, 16 in total. Cost **$1.969 per replicate** (the tipping arm's audited spend, $39.379 over 20), so **$31.50** for 16;
-  cap twice the estimate, **$63.01**; envelope stop at $100 (envelope before $54.55, **$86.05** after the
-  estimate). The cap does not fit under the envelope ($54.55 + $63.01 > $100): the $100 stop binds first.
+- **Replicates:** 8 per arm, 16 in total.
 
 ## Measures (per replicate)
 

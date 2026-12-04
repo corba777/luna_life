@@ -144,17 +144,12 @@ outputs).
   - its measured prompt tokens, with a ×1.10 tokenizer margin, since they are 20b token counts;
   - its completion tokens: the mean, and the 95th percentile as the upper case;
   - its retry rate.
-  - QX-1p Luna medium unit costs: the cached fixed prefix (14,764 tokens at $0.01/M) and the output
-    rate ($0.50/M), with the per-cell prompt billed at the cache-write rate ($0.125/M), because the
-    catalog order is shuffled.
+  - QX-1p Luna medium unit costs: the cached fixed prefix and the output rate, with the per-cell prompt billed at the cache-write rate, because the catalog order is shuffled.
 - **Rule.**
-  - A Luna call in QX-2 is allowed **only if the upper-case estimate is at most $5 in total**, and
-    never above the $13.20 left in the $100 envelope.
   - **And only with Artem's explicit go** (Artem, 2026-11-14), logged in the switch log with his
     words. Meeting the cost rule alone never starts or arms a Luna call.
   - Otherwise there is no Luna arm in QX-2.
-- **Output.** The estimate is written to `runs/qx2_pilot20b/luna_estimate.json` and logged as
-  `MILESTONE: QX-2 Luna estimate $… (rule: ≤ $5) → eligible / not eligible`.
+- **Output.** The estimate is written to `runs/qx2_pilot20b/luna_estimate.json` and logged as `MILESTONE: QX-2 Luna estimate $… → eligible / not eligible`.
 - **A pass does not start Luna.** A Luna arm needs its own amendment and Artem's go.
 - **The full grid runs on local models only** (20b, then Qwen3-4B-Thinking).
 
@@ -228,14 +223,7 @@ summary.
 | `runs/qx2/sim_reference.json` (phase 1, locked) | `8289693c7a8929acd18e94a2b9753f804cc3073d6fab18da5a2a48278ee67e9a` |
 | `AMENDMENT_QX2_PHASE1.md` (locked) | `b95f47ab697d1618449baa9ee207d06824d4bff1abf1f32101cc61aa71032364` |
 
-**Dry check result (2026-11-14, CPU only, 0 model calls, 127 s):** pass. 200 population replicates per
-(δ, B, agent), 400 single-agent replicates per (baseline, δ, B); simulator 1,000 / 2,000 replicates per
-row, as locked. All 15 checks pass, including "simulator per-replicate values reproduce
-`sim_reference.json`". Engine vs simulator, 16 rows × 2 outcomes, replicate-unit SE: max |z| = 0.90.
-Pooled replicate variance in 26 of 32 comparisons; Bhatia–Davis in 6 where both samples are constant
-and equal (z = 0). Main-cell rows (δ = 1/64, B = 4): adopt_shared abandonment 1.000 vs 0.998 (SE
-0.0032, z 0.63), recovery 0.611 vs 0.610; random abandonment 0.062 vs 0.061. Luna estimate arithmetic on
-synthetic usage: $2.45 central / $3.58 upper (synthetic numbers, not a forecast).
+**Dry check result (2026-11-14, CPU only, 0 model calls, 127 s):** pass. 200 population replicates per (δ, B, agent), 400 single-agent replicates per (baseline, δ, B); simulator 1,000 / 2,000 replicates per row, as locked. All 15 checks pass, including "simulator per-replicate values reproduce `sim_reference.json`". Engine vs simulator, 16 rows × 2 outcomes, replicate-unit SE: max |z| = 0.90. Pooled replicate variance in 26 of 32 comparisons; Bhatia–Davis in 6 where both samples are constant and equal (z = 0). Main-cell rows (δ = 1/64, B = 4): adopt_shared abandonment 1.000 vs 0.998 (SE 0.0032, z 0.63), recovery 0.611 vs 0.610; random abandonment 0.062 vs 0.061.
 
 The 15th check is new: the test descriptives of §6 on a hand case (AAAA, ABCD, one of cell 0's
 example inputs, and that input shifted by four letters) and on a stub single-agent run.

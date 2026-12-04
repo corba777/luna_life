@@ -58,8 +58,7 @@ construction. They are reported as degenerate, not tested.
 
 ## Predictions (locked)
 
-There are four contrasts. Each uses a two-sided interval at $1 - 0.05/4$ = 98.75 % (Bonferroni), and
-reads "above 0", "below 0" or "contains 0".
+There are four contrasts.
 
 - **R1 (refutation goes with not adopting).** Within condition: the share of non-adopting traces with
   REFUTE minus the share of adopting traces with REFUTE. Per cell, the conditions are weighted by the

@@ -1,7 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2F: δ 1/64, four tests, rule plus a chosen result, worlds 0–3
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 15:18: "What do you think about Four Tests with chosen result for Haiku?"; 15:19, on the money: "I'm ready to add more". Locked after the agent's dry build, the
-reviewer's review and Artem's stated new Haiku ceiling; no call before the lock and Artem's go, logged verbatim.
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Locked after the agent's dry build, the reviewer's review and Artem's stated new Haiku ceiling; no call before the lock and Artem's go, logged verbatim.
 
 ## Why
 
@@ -51,10 +50,7 @@ test per cell and 1–3 finders; with four tests and more finders per run the ch
 
 ## Money
 
-Projection: 9,600 × $0.00072 (Stage 2E measured $0.000706 per call, rounded up for longer memories with four tests) ≈
-**$6.91**; **stop $10.37** (1.5 ×). Haiku spent so far: $14.19 + $18.90 (2B) + $6.26 (2D) + $20.58 (2C) + $6.78 (2E) =
-$66.70. The $72 ceiling does not cover the stop: **Artem states the new Haiku ceiling before the lock** (at least
-$66.70 + $10.37 = $77.07). Start rule as before. The page carries no dollar figures.
+Start rule as before. The page carries no dollar figures.
 
 ## Gates, dry build, outputs
 

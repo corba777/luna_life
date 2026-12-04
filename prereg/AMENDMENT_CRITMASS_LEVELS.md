@@ -46,7 +46,7 @@ observed range**, not as pass or fail.
 
 ## Cost
 
-Adds KH + KHs (10 runs, ~$5). New cap for the task: $20.
+Adds KH + KHs.
 
 ## Artifacts
 

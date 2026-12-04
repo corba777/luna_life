@@ -4,7 +4,7 @@
 
 **Gate:** after Life v1b M_0 pilot frees attention (`QUEUE_ORDER` §2b). API-only — does **not** need the Spark GPU. **Deviation (2026-10-08):** ran API-parallel to the live v1b GPU pilot — preds were already locked; no Spark / no pilot attention steal. Recorded in `QUEUE_ORDER` §2b.
 
-Docs: [Decisions guide](https://developers.openai.com/api/docs/guides/decisions). Endpoint `POST /v1/decisions`, model `gpt-6-luna` (public beta). Pricing (as of smoke): **$0.10 / 1M input tokens**; no output / cache charges.
+Docs: [Decisions guide](https://developers.openai.com/api/docs/guides/decisions). Endpoint `POST /v1/decisions`, model `gpt-6-luna` (public beta). No output / cache charges.
 
 ## Questions
 
@@ -65,7 +65,6 @@ Reuse `runs/eval_glide_battery.py` structure and `E.evaluate_hp` / `speaker_inde
 
 ## Cost (order of magnitude)
 
-- E1-P n=100 × 2 splits × P=4 × (1 sender + ~K receiver probes): same ballpark as GLiDE ~**$0.5** if ~5M input tokens.
 - Full registered Life torus: **hundreds of $** — **out of scope**. Part-2 probe + engine-check pairs only (~few $).
 - Decide any torus arm only after v1b M_0 pilot + this battery’s Life-probe readout.
 

@@ -75,9 +75,7 @@ spreading the sources' rule or from discovery inside the population has not been
 
 ## Cost
 
-Two Decisions arms × 5 seeds, same as Ca/Da per seed. Estimate a few dollars; cap $8 as an alarm,
-not a stop. Runs after own-memory closes, before or in parallel with Dr-cat (separate process,
-combined cost tracked). Report the actual cost.
+Two Decisions arms × 5 seeds, same as Ca/Da per seed. Estimate a few dollars. Runs after own-memory closes, before or in parallel with Dr-cat (separate process, combined cost tracked). Report the actual cost.
 
 ## Artifacts
 

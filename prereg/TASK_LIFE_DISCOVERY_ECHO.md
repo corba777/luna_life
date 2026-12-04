@@ -106,7 +106,7 @@ in critical mass.
 
 ## Cost
 
-5 arms × 5 seeds, as critical mass (~$0.5 per run): about $12.5. Cap $18. Report the actual cost.
+Report the actual cost.
 
 ## Artifacts
 

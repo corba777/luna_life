@@ -82,8 +82,7 @@ For each world seed 1–5 (the same 2-op P_e as all Life runs) and each k:
 
 ## Cost and schedule
 
-4 arms × 5 seeds, as B0 (~$0.45 per seed): about $9. Cap $15; report the actual cost. Runs in
-parallel with Ca1/Da1 and the GPU grid.
+Report the actual cost. Runs in parallel with Ca1/Da1 and the GPU grid.
 
 ## Artifacts
 

@@ -52,10 +52,7 @@ Every run is labelled **model · δ · B · message · world**.
 
 ### Luna
 
-- Cost at the dose rule-only rate, $1.06 per run, about $4.24 for four runs.
-- **Hard stop: $5.00.** Start rule: this amendment's spend so far plus 1.5 × the run's projected cost is at
-  most $5.00, and all Luna spend stays within the $45.00 authorization (Artem, 2026-11-18: "OK, $20 on top, but no more") with the why-probe's $2.00 and the withhold probe's $0.60 still unspent. If that
-  margin is not there, the run is not started and the part is reported as not decided.
+- If that margin is not there, the run is not started and the part is reported as not decided.
 - Order: w0, w1, w2, w3.
 
 ### gpt-oss-20b

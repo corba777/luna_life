@@ -56,8 +56,7 @@ This probe separates them on single agents, before any long grid runs.
 
 ## Cost
 
-A: 5 × P=4 requests; B: 5 × 100 × P=4; C: ≈ 1,200 replayed decisions (P=4). Under $3 at observed
-Decisions rates; alarm $5. Report API USD and prefill tokens.
+A: 5 × P=4 requests; B: 5 × 100 × P=4; C: ≈ 1,200 replayed decisions (P=4). Report API USD and prefill tokens.
 
 ## Artifacts
 

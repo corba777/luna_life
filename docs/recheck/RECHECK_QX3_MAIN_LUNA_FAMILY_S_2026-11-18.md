@@ -29,5 +29,4 @@ Nominal: cells within a run interact.
 - Arm R: no received results in any trace.
 - r6 resume: 28 cache hits, all generation 1, cells 0–27. calls.jsonl holds 2,428 r6 rows over 2,400 distinct
   (generation, cell, draw); each of the 28 duplicate pairs matches on text, `prompt_sha256` and `cache_key`.
-- Spend: r6 $1.0579 from non-cached rows; Luna main phase $20.566 against the $24.00 stop; envelope left $4.434.
 - Go phrase for the resume: logged in Artem's words (agent's report; Artem copied the phrase himself).
