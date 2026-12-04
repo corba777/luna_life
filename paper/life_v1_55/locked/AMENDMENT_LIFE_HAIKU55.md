@@ -1,7 +1,6 @@
 # Amendment — Claude Haiku 5.5 on the "Who Speaks First" line: battery, held-out prediction, populations
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 23:48: «я имел в виду всю линию
-«Who Speaks First»»; 23:51: «Ну это на CPU, можно и раньше QX. Если все в $20 уложится, то можно посмотреть». Locked
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 23:48: "I meant the whole 'Who Speaks First' line"; 23:51: "Well, that is on CPU, it can go before QX. If it all fits in $20, we can take a look". Locked
 after the agent's dry build and the reviewer's review; no call before the lock and Artem's go, logged verbatim. API
 only; it runs beside the GPU queue (120b core) and touches neither the GPU nor any waiter. The paper carries no dollar
 figures.

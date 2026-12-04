@@ -1,8 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2E: δ 1/64, rule plus a chosen result, worlds 0–3
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 07:58: «По Haiku, из общих
-экспериментов не хватает delta 1/64 R vs R+E + chosen result по мирам. Для Haiku, который опирается больше на
-эксперимент, это важно». Money ceiling for Haiku: $72 in all (Artem, 2026-11-24). Locked after the agent's dry build and
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 07:58: "For Haiku, of the shared experiments we are missing delta 1/64 R vs R+E + chosen result across worlds. For Haiku, which relies more on experiment, this matters". Money ceiling for Haiku: $72 in all (Artem, 2026-11-24). Locked after the agent's dry build and
 the reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why

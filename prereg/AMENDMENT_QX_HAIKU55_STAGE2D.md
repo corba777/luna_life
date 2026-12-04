@@ -1,7 +1,7 @@
 # Amendment — Claude Haiku 5.5, Stage 2D: QX-2 on the four cells
 
 **Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 (before any dry build) adds the extension to 24 generations by the locked group-B rule and a fixed 2D stop of $8.51 (Artem 19:44: 12 or 24 generations should not be split). Artem, 2026-11-24 19:31, on the reviewer's
-question "Писать ли Stage 2D (QX-2 для Haiku)?": «Да, писать». Money ceiling for Haiku: $72 in all (Artem,
+question "Should I write Stage 2D (QX-2 for Haiku)?": "Yes, write it". Money ceiling for Haiku: $72 in all (Artem,
 2026-11-24 10:52). Locked after the agent's dry build and the reviewer's review; no call before the lock and
 Artem's go, logged verbatim.
 

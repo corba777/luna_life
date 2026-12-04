@@ -4,7 +4,7 @@
 (`runs/dry_build_qx_haiku55_stage2a.md`): run names and cache keys checked distinct, prompts rebuilt, token
 counts, the cost projection and stop, W-H on stubs. Stage 2, part 1 of
 `AMENDMENT_QX_HAIKU55.md` (v2, locked `c5d7488d…`). Artem, 2026-11-24 07:35, agreeing to the reviewer's
-proposal: "Согласен" — worlds R and R+E first, because Haiku's bottleneck in isolation is passing evidence on.
+proposal: "Agreed" — worlds R and R+E first, because Haiku's bottleneck in isolation is passing evidence on.
 Locked after the agent's dry build and the reviewer's review; no call before the lock and Artem's go.
 
 ## Design (only the model changes)

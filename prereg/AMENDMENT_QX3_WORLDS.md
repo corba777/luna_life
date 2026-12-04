@@ -64,7 +64,7 @@ in a new world varies the world and the model's sampling at once, so the world i
 - **Hard stop: $16.00** for this amendment's Luna calls, summed from their non-cached rows.
 - **Start rule:** a run starts only if this amendment's Luna spend so far plus 1.5 × the run's projected
   cost is at most $16.00, and the total Luna spend stays within the authorization ($45.00; Artem,
-  2026-11-18: «ну давай $20 сверху, но не больше»).
+  2026-11-18: "OK, $20 on top, but no more").
 - **Order:** the message comparison first (w1 R, w1 R+E, w2 R, …), then the dose runs (w1 … w4).
 
 ### gpt-oss-20b

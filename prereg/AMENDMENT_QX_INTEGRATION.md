@@ -4,7 +4,7 @@
 readings, limits; v2 `8b8a10c9…` with the predictions fixed from the dry build `c3cccd66…`; v1 `40f1a754…`
 clarified after a ChatGPT review: paired resampling, full consistent sets, provenance, name of the effect), written by
 the reviewer for Artem. Artem, 2026-11-26 12:32, on the proposal that
-followed a ChatGPT review of the page: «Давай, но и luna не забывай». Locked after the agent's dry build and the
+followed a ChatGPT review of the page: "Go ahead, but don't forget luna either". Locked after the agent's dry build and the
 reviewer's review; no call before the lock and Artem's go, logged verbatim.
 
 ## Why

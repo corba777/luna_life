@@ -2,7 +2,7 @@
 
 **Status:** LOCKED 2026-12-02 by the reviewer, after the v3 dry build (`runs/qx_integration/matched_v3_dry_build.json` `ca5307649c636dbf0a59c3da838e1be783be12f4abc79ad414402ee51ad20af0`, script `baa027b0…`): uninformative input `AAAA -> BBBB` in all four worlds (H_F, U, H_T all give BBBB; no catalog rule removed; consistent set H_T in C, C2, D, D2); C2/D2 differ from C/D only in the budget sentence, tests-used line and the added generation-5 line in all 80 cells; 0 network calls; output paths free. Locked text = draft v3 `9de1096f…` with this status line. Draft history: (v1 `4ba21f4c…`; v2 `1472a2d3…` reworded the BUDGET and PROV-C-fails readings and added the decomposition after an external review; v3 fixes two remaining sentences and the Haiku bound after a second review; conditions, tests and predictions unchanged). No call was made before the lock.
 
-**Origin.** Michal Valko, 2026-12-02, on the S1/S2 arms: "if you can also match how many tests the agent has already spent when it sees both pieces, … the provenance comparison will be much easier to interpret". Artem, 16:19: «пиши amendment».
+**Origin.** Michal Valko, 2026-12-02, on the S1/S2 arms: "if you can also match how many tests the agent has already spent when it sees both pieces, … the provenance comparison will be much easier to interpret". Artem, 16:19: "write the amendment".
 
 **Parents.**
 - `AMENDMENT_QX_INTEGRATION.md`, locked v4 (sha256 `3564919eae8ec5eceac78f9494d3af22ee2151f671c49611794dd3ed97c5f2dd`): conditions C and D.

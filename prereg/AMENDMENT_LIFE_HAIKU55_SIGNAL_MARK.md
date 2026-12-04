@@ -1,7 +1,6 @@
 # Amendment — Claude Haiku 5.5, signal-mark probe on its "Who Speaks First" populations
 
-**Status:** draft v2 (2026-11-26; v1 `e66e532b…` corrected after the dry build: detection threshold and battery signals), written by the reviewer for Artem. Artem, 2026-11-26 10:26–10:27: «Проба с ненулевой
-меткой у P_e. — сколько будет стоить?», «Давай, пиши». Locked after the agent's dry build and the reviewer's review; no
+**Status:** draft v2 (2026-11-26; v1 `e66e532b…` corrected after the dry build: detection threshold and battery signals), written by the reviewer for Artem. Artem, 2026-11-26 10:26–10:27: "A probe with a non-zero mark on P_e. How much will it cost?", "Go ahead, write it". Locked after the agent's dry build and the reviewer's review; no
 call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter. Part of the
 Haiku line under its ceiling ($25, Artem).
 

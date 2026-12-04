@@ -3,8 +3,8 @@
 **Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build
 (`runs/dry_build_qx_haiku55_stage2b.md`): run names, rebuilt prompts (0 mismatches against the stored Luna and
 gpt-oss-20b prompts), token counts, the projection, the T-SH comparison traces by sha256. Stage 2 of `AMENDMENT_QX_HAIKU55.md`
-(v2, locked `c5d7488d…`). Artem, 2026-11-24 12:20: «Пиши». Money ceiling for Haiku: $72 in all (Artem,
-2026-11-24 10:52: «$50 я считал сверху этих $22»). Locked after the agent's dry build and the reviewer's review;
+(v2, locked `c5d7488d…`). Artem, 2026-11-24 12:20: "Write it". Money ceiling for Haiku: $72 in all (Artem,
+2026-11-24 10:52: "I meant the $50 on top of that $22"). Locked after the agent's dry build and the reviewer's review;
 no call before the lock and Artem's go.
 
 ## Why

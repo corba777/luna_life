@@ -3,9 +3,8 @@
 **Status:** draft v2 (2026-11-24), written by the reviewer for Artem. v2 takes in the dry build
 (`runs/dry_build_qx_isolation_budget.md`): the end-of-thinking markers, the continuation demonstrated on a
 stored answer (not sent), prompt sha256 equal to the earlier builds, time estimates. Locked after the agent's dry build and the
-reviewer's review; no call before the lock and Artem's go, logged with his words. Artem, 2026-11-24: «может можно
-принудительно сократить output токены, а то как-то ни одна os модель не вписывается, кроме gpt»; on the
-reviewer's option 1 (budget forcing): «Я тоже, тогда и Nemotron включить можно будет». This reverses, for this
+reviewer's review; no call before the lock and Artem's go, logged with his words. Artem, 2026-11-24: "maybe we can force-cut the output tokens, since otherwise no open-weight model except gpt fits"; on the
+reviewer's option 1 (budget forcing): "Me too; then Nemotron can be included as well". This reverses, for this
 amendment only, the decision of 00:51 to run Nemotron no further.
 
 ## Why

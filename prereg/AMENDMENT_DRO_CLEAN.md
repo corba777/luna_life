@@ -1,7 +1,7 @@
 # Amendment: the informed individual without the earlier output line (DRo-clean, DRo-iter-clean)
 
 Label: gpt-6-luna · medium effort · single agent with the nine examples of one Moore neighbourhood · no channel · worlds 1–5.
-Written 2026-12-01 by the reviewer, before any call of this amendment. Go: Artem, 2026-12-01 00:08, "Давай запустим".
+Written 2026-12-01 by the reviewer, before any call of this amendment. Go: Artem, 2026-12-01 00:08, "Let's run it".
 
 ## Why
 

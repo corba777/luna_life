@@ -1,6 +1,6 @@
 # Amendment — gpt-oss-20b world-1 runs r1 and r2 continued from round 20 to round 80
 
-**Status:** LOCKED 2026-12-01 by the reviewer, from the filled draft sha256 `f4b32cc061912d9631d8c91986259ce777f766d667fd0f253196c671ba38aad7` with two text changes: this status line and the wording of gate 2. Drafted 2026-11-28; scope chosen by Artem on 2026-11-28 at 17:15 (world 1, r1 and r2 of each topology); run length confirmed by Artem on 2026-12-01 ("Давай уже 80"). No outcome after round 20 exists. Nothing in the predictions changes after any call.
+**Status:** LOCKED 2026-12-01 by the reviewer, from the filled draft sha256 `f4b32cc061912d9631d8c91986259ce777f766d667fd0f253196c671ba38aad7` with two text changes: this status line and the wording of gate 2. Drafted 2026-11-28; scope chosen by Artem on 2026-11-28 at 17:15 (world 1, r1 and r2 of each topology); run length confirmed by Artem on 2026-12-01 ("Let's just do 80"). No outcome after round 20 exists. Nothing in the predictions changes after any call.
 
 **Basis.**
 - `AMENDMENT_OSS120_CONTINUE80.md` (locked 2026-11-05, sha256 `7cb8c3af…`), whose structure this follows.

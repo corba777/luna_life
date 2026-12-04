@@ -1,7 +1,7 @@
 # Amendment — Luna, δ 1/8, rule plus a chosen result, world 0 (descriptive)
 
 **Status:** draft v1 (2026-11-26), written by the reviewer for Artem. Artem, 2026-11-26 14:33–14:35, on adding rule plus
-chosen result for Luna at δ 1/8: «Давай один мир сделаем». Locked after the agent's dry build and the reviewer's review; no
+chosen result for Luna at δ 1/8: "Let's do one world". Locked after the agent's dry build and the reviewer's review; no
 call before the lock and Artem's go, logged verbatim. API only; it touches neither the GPU nor any waiter.
 
 ## Why

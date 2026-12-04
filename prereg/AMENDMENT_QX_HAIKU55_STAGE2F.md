@@ -1,7 +1,6 @@
 # Amendment — Claude Haiku 5.5, Stage 2F: δ 1/64, four tests, rule plus a chosen result, worlds 0–3
 
-**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 15:18: «Что ты думаешь про Four
-Tests with choosen result for Haiku?»; 15:19, on the money: «Готов докинуть». Locked after the agent's dry build, the
+**Status:** draft v1 (2026-11-25), written by the reviewer for Artem. Artem, 2026-11-25 15:18: "What do you think about Four Tests with chosen result for Haiku?"; 15:19, on the money: "I'm ready to add more". Locked after the agent's dry build, the
 reviewer's review and Artem's stated new Haiku ceiling; no call before the lock and Artem's go, logged verbatim.
 
 ## Why

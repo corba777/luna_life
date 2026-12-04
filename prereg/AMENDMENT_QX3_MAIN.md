@@ -52,8 +52,7 @@ not part of this amendment.
   `calls.jsonl` files.
 - **Start rule.** A run is started only if the spend so far plus 1.5 × that run's projected cost is
   at most $24.00. So the stop falls between runs, not inside one. A run that is not started is a
-  missing run. Envelope left before this phase: **$25.00** (Artem, 2026-11-17: "$25
-  согласен"). The stop is not the envelope.
+  missing run. Envelope left before this phase: **$25.00** (Artem, 2026-11-17: "$25, agreed"). The stop is not the envelope.
 - The measured rates were checked against the provider's bill: the ledger's November spend,
   $11.66, matches the provider's $11.67.
 

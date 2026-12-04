@@ -6,7 +6,7 @@ the world checks, U2/U3 differing in one token, and the consistent sets (equal i
 have one extra fitting rule, which does not matter because only *leave* is read in U0). Extends `AMENDMENT_QX_ISOLATION.md`
 (v3, locked `efd8bef6…`) and its addendum `ADDENDUM_QX_ISOLATION_JOINT.md` (`143f823b…`); changes neither.
 Locked after the agent's dry build (no model call) and the reviewer's review. No call before the lock and
-Artem's go, logged with his words. Artem, 2026-11-24 01:20: «давай сделаем isolation на мирах и U3».
+Artem's go, logged with his words. Artem, 2026-11-24 01:20: "let's do isolation on the worlds and U3".
 
 ## Why
 

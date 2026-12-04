@@ -49,7 +49,7 @@ Every run is labelled **model · δ · B · message · world**.
   length (5,996 characters at B = 4 against 5,994 at B = 1): $4.08 for four runs.
 - **Hard stop: $6.00.** **Start rule:** a run starts only if this amendment's Luna spend so far plus
   1.5 × the run's projected cost is at most $6.00, and all Luna spend stays within the $45.00
-  authorization (Artem, 2026-11-18: «ну давай $20 сверху, но не больше») with $2.00 still unspent for
+  authorization (Artem, 2026-11-18: "OK, $20 on top, but no more") with $2.00 still unspent for
   the why-probe.
 
 ### gpt-oss-20b
