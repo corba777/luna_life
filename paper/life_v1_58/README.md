@@ -20,7 +20,9 @@ quoting them. Every file is listed with its sha256 in `SHA256SUMS`.
 - `data/oss20_continue80/`: gpt-oss-20b, world 1, lattice and complete graph, r1 and r2, rounds 1–80.
   Each run has `cell_states.jsonl` and `rule_history.json`.
 - `data/nc120/`: gpt-oss-120b, world 1, no channel, r1–r4. Each run has `cell_states.jsonl`.
+- `data/nc20/`: gpt-oss-20b, world 1, no channel, r1–r4, rounds 1–20. Each run has
+  `cell_states.jsonl` and `rule_history.json`.
 
-Every file in this folder is the same bytes as in `paper/life_v1_57/`. v1.58 changes the prose
-and the placement of Table 11; it adds no cited file, and the draft still cites `paper/life_v1_57/`.
+Every file in this folder except this README, `SHA256SUMS` and `data/nc20/` is the same bytes as in
+`paper/life_v1_57/`. The draft cites `paper/life_v1_58/`.
 Appendix E prints the first 16 characters of each sha256; the full hash is in `SHA256SUMS`.
