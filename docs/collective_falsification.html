@@ -800,7 +800,7 @@ a.toc-top:hover{color:var(--accent)}
   <article id="entry-4" style="display:flex;flex-direction:column;gap:16px">
     <div class="entry-head"><h3 style="margin:0">4 · Rule alone against rule plus counterexample (gpt-6-luna)</h3><span class="tag">2026-11-16</span><span class="tag">descriptive pilot</span></div>
     <p class="setup">gpt-6-luna · δ 1/64 · B 1 · message: rule only / rule + chosen result / rule + attached result · 24 generations · world 0 · a cell may also send nothing</p>
-    <p>Entries 1–3 found that cells which reach the true rule without a counterexample of their own had almost always seen one shared by a neighbour. That was noticed after the data were seen, and it does not show that the evidence causes the switch. Michal Valko proposed the test: compare sharing the rule alone with sharing the rule plus a counterexample, under matched budgets: the same tests, the same number of messages, and only the content of a message changes. This entry runs it for gpt-6-luna (<a href="https://github.com/corba777/luna_life/blob/main/prereg/AMENDMENT_QX3_PILOT.md">amendment</a>, fixed before the runs).</p>
+    <p>Entries 1–3 found that cells which reach the true rule without a counterexample of their own had almost always seen one shared by a neighbour. That was noticed after the data were seen, and it does not show that the evidence causes the switch. The test: compare sharing the rule alone with sharing the rule plus a counterexample, under matched budgets: the same tests, the same number of messages, and only the content of a message changes. This entry runs it for gpt-6-luna (<a href="https://github.com/corba777/luna_life/blob/main/prereg/AMENDMENT_QX3_PILOT.md">amendment</a>, fixed before the runs).</p>
 
     <h3>Configuration</h3>
     <p>Three message conditions. Everything else is the same: the world, δ = 1/64, one test per cell, one message per generation and 24 generations, stated in the prompt from the start. The rare error is used because there only a few cells find the counterexample, so the outcome turns on whether it spreads. The run is 24 generations because in entry 3 rare-error runs needed until generation 16–22 to finish.</p>
@@ -1961,7 +1961,7 @@ a.toc-top:hover{color:var(--accent)}
       <p class="cap" id="igrWorldCap" style="margin:0 0 8px"></p>
       <div class="frame" style="position:relative;padding:10px 12px;overflow-x:auto"><svg id="igrGrid" role="img" aria-label="Answers of each cell, by condition and draw" style="display:block"></svg></div>
       <div class="segrow" style="margin-top:8px;font-size:.8rem;color:var(--ink-2)" id="igrLegend"></div>
-      <figcaption>One column per cell (the same 20 cells as in entry 16; cx = counterexample to H<sub>F</sub>), three rows per condition, one per draw. Fill is the rule the cell named; the mark is what its message carried. Hover a square for the answer. Rows C2, D2, S1 and S2 are the conditions of <a href="#entry-30">entry 30</a>; row S3 is <a href="#entry-31">entry 31</a>; rows CX2 and CY2 are <a href="#entry-32">entry 32</a>.</figcaption>
+      <figcaption>One column per cell (the same 20 cells as in entry 16; cx = counterexample, a result that refutes H<sub>F</sub>; anti-U = a result that refutes U; recv. = received from the first neighbour in the inbox), three rows per condition, one per draw. Fill is the rule the cell named; the mark is what its message carried. Hover a square for the answer. Rows C2, D2, S1 and S2 are the conditions of <a href="#entry-30">entry 30</a>; row S3 is <a href="#entry-31">entry 31</a>; rows CX2 and CY2 are <a href="#entry-32">entry 32</a>.</figcaption>
     </figure>
 
     <h4 style="margin:0">Reading (fixed in advance)</h4>
@@ -1977,7 +1977,7 @@ a.toc-top:hover{color:var(--accent)}
   <article id="entry-30" style="display:flex;flex-direction:column;gap:16px">
     <div class="entry-head"><h3 style="margin:0">30 · Own or received, at the same number of tests</h3><span class="tag">December 2026</span><span class="tag">tests and predictions fixed in advance</span></div>
     <p class="setup">gpt-6-luna, Claude Haiku 5.5, gpt-oss-20b, gpt-oss-120b · <span style="text-transform:none">δ</span> 1/64 · rule plus a chosen result · worlds 0–3 · one cell, generation 6, as in entry 25 · 20 cells × 4 new conditions × 3 draws; C and D from entry 25</p>
-    <p>In entry 25 a cell named H<sub>T</sub> more often when the counterexample was its own (D) than when a neighbour sent it (C). Michal Valko asked two things about that comparison. Would one agent that holds both results itself do as well as the cell that combines its own result with a neighbour's? And does the source still matter once the cells have spent the same number of tests? In C the cell has one test, used; holding both results itself means two. Four new conditions answer this, each with every other line of the prompt fixed.</p>
+    <p>In entry 25 a cell named H<sub>T</sub> more often when the counterexample was its own (D) than when a neighbour sent it (C). Two questions follow. Would one agent that holds both results itself do as well as the cell that combines its own result with a neighbour's? And does the source still matter once the cells have spent the same number of tests? In C the cell has one test, used; holding both results itself means two. Four new conditions answer this, each with every other line of the prompt fixed.</p>
     <div class="frame"><table class="wrap">
       <thead><tr><th>condition</th><th>own results</th><th>received result</th><th>tests: budget / used / left</th><th>neighbours</th></tr></thead>
       <tbody>
@@ -2147,9 +2147,9 @@ a.toc-top:hover{color:var(--accent)}
 const NS="http://www.w3.org/2000/svg";
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const FILL={F:['var(--cell-f)',1],T:['var(--s1)',1],U:['var(--s3)',1],o:['var(--ink-3)',.6]};
-const COND=[['N','control'],['A','cx received'],['B','own result vs U'],['C','both, cx received'],['D','both, cx own'],['C2','C, 2 tests spent'],['D2','D, 2 tests spent'],['S1','both own, 2 tests'],['S2','S1, empty inbox'],['S3','S1, inbox names X'],['CX2','C2, sender names X'],['CY2','C2, sender names Y']];
+const COND=[['N','no informative result'],['A','received cx only'],['B','own anti-U only'],['C','own anti-U + recv. cx'],['D','own cx + recv. anti-U'],['C2','C + spare test'],['D2','D + spare test'],['S1','both own'],['S2','both own, no inbox'],['S3','both own, inbox X'],['CX2','C2, sender names X'],['CY2','C2, sender names Y']];
 const svg=document.getElementById('igrGrid');if(!svg)return;
-const S=20,G=3,LW=160,TOP=18;
+const S=20,G=3,LW=178,TOP=18;
 const box=svg.parentNode;const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
 let model='luna',world=0;
 function draw(){
