@@ -105,6 +105,7 @@
         <p class="lede">A hundred language-model agents on a 10 × 10 torus each hold one example of a hidden string rule. No example is enough on its own; the examples together are. Agents may pass only rule names to their neighbours. When does the population come to hold a rule that none of its members can find alone, and what decides whether it does?</p>
         <p class="meta">Artem Zvyagintsev</p>
         <div class="btns">
+          <a class="btn" href="https://doi.org/10.5281/zenodo.24955325">Paper (preprint, Zenodo)</a>
           <a class="btn" href="https://corba777.github.io/luna_life/what_none_of_them_knew.html">What None of Them Knew (report)</a>
           <a class="btn" href="https://corba777.github.io/luna_life/wandering_holes.html">Wandering Holes (runs)</a>
           <a class="btn" href="https://corba777.github.io/luna_life/collective_falsification_overview.html">Collective Falsification</a>
@@ -306,7 +307,7 @@
   
       <section id="related" class="block">
         <h2>Close work</h2>
-        <p class="cap">Newest first. Full references in Section 9 of the paper.</p>
+        <p class="cap">Newest first. Full references in Section 9 of the <a href="https://doi.org/10.5281/zenodo.24955325">paper</a>.</p>
         <ul>
           <li><strong>A partner shapes the output.</strong> <a href="https://arxiv.org/abs/2612.06945">AgentMixerBench</a> (Burns et al. 2026) puts two agents in one conversation on behalf of two people; a partner prompted to share freely raises an agent's irrelevant disclosure in all seven models tested, even when the agent is prompted to be guarded. <em>Difference:</em> This is the two-agent case of the page's starting point, that what a cell outputs depends on what its neighbours send; the page asks how such responses compose into what a population of 100 cells comes to hold.</li>
           <li><strong>Organization learned with a team reward.</strong> <a href="https://arxiv.org/abs/2611.08615">s3</a> (Jha et al. 2026) trains language-model agents with a shared team reward to decide for themselves how long to work alone and when to share findings or read teammates' messages; roles emerge from training, and the trained swarms carry over to larger teams. <em>Difference:</em> Here the organization of untrained models is measured and predicted from each model's response to what it reads; the next step, distillation, changes one model's individual response toward another's (Qwen3-4B-Thinking toward gpt-oss-20b) and tests whether the population result follows, with no team reward.</li>
