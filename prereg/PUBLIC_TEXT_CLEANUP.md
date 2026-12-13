@@ -180,3 +180,6 @@ No condition, test, prediction, reading or result changed. The original texts re
 | `prereg/TASK_LUNA_RULE_PREFERENCE.md` | `49913a63753c1aec97296c6536d2854d2e6cee40d4c49c1a38b10420700bdfbf` | `3d73bd9cd4600d35ca8136fa8e167c163246c1c599514c7889a5548b16736f0f` |
 | `prereg/TASK_OPENAI_DECISIONS_BATTERY.md` | `1c48388af2a7e7947e0dc20ca1c255b5f22a62d259ebd9c69c776ac865fd8887` | `acee2d5c191b87ca370eae1405aac9f9909b595f2d8489ff35356659e22c86be` |
 | `runs/life_dr_clean/readout.md` | `813a0d2c21ac8062adef834bbf5baa4500e52eb00d50554e41a7f5ef32cb4977` | `e794be71b548dde26b2075f0d2677005b81e893ffa4a13e3d404a4c01559cf11` |
+| `prereg/AMENDMENT_LIFE_QWEN_BATTERY_T10.md` | `d7bd989fb78d483b311b16b357f16a5cc5a9cc25a3857f5faabce0da447d0d33` | `17623b5d0c4fbd88c6a7e79a54c5ceab68603d6cae95a0807950e1d6711a2db1` |
+
+The last row was added on 2026-12-13, when the locked AMENDMENT_LIFE_QWEN_BATTERY_T10.md (locked 2026-12-04) was made public without its quoted approval sentence.

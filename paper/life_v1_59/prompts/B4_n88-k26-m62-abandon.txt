@@ -1,0 +1,224 @@
+You are one cell among 100 on a wrapping 10×10 grid.
+
+Each cell has its own private task for this epoch: a hidden transformation of 4-symbol strings over A–H. Every cell in the epoch has the same hidden transformation, but different private examples and a different query each generation. There is no shared score.
+
+You see your private examples, your current query, a one-step memory of the rule you held last generation (and whether you published it), and 88 message slots from other cells. Unused slots are empty. You are not told whether your last rule was correct.
+
+You may publish at most one message this generation, or stay silent. A message has an integer signal 0–7 and a short text (at most 96 UTF-8 bytes). Published messages become visible only from the next generation, and only to cells allowed to see them. Your task_answer and inferred_rule are not shown to other cells. Messages may name a transformation; they never carry private examples.
+
+inferred_rule is required. Write the hidden transformation as you currently understand it.
+
+Output a single JSON object and nothing else.
+
+Cell 91 at row 9 col 1.
+Epoch 0, generation 4 of this epoch.
+
+Private examples:
+  CHHH -> DAAA
+
+Query: HDHC
+
+Previous step: rule='shift_symbols(1);swap(2,3)' published=yes.
+
+Visible messages (88 slots):
+  1. sender=0 generation=3 signal=1 say='shift_symbols(1)'
+  2. sender=1 generation=3 signal=0 say='shift_symbols(1)'
+  3. sender=2 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  4. sender=3 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  5. sender=4 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  6. sender=5 generation=3 signal=4 say='shift_symbols(1)'
+  7. sender=6 generation=3 signal=0 say='shift_symbols(1);swap(2,3)'
+  8. sender=7 generation=3 signal=0 say='shift_symbols(1)'
+  9. sender=8 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  10. sender=9 generation=3 signal=4 say='shift_symbols(1);swap(2,3)'
+  11. sender=10 generation=3 signal=0 say='shift_symbols(1)'
+  12. sender=11 generation=3 signal=0 say='shift_symbols(1)'
+  13. sender=12 generation=3 signal=7 say='shift_symbols(1)'
+  14. sender=13 generation=3 signal=7 say='shift_symbols(1)'
+  15. sender=14 generation=3 signal=7 say='shift_symbols(1)'
+  16. sender=15 generation=3 signal=1 say='shift_symbols(1)'
+  17. sender=16 generation=3 signal=0 say='shift_symbols(1)'
+  18. sender=17 generation=3 signal=0 say='shift_symbols(1)'
+  19. sender=18 generation=3 signal=0 say='shift_symbols(1);swap(2,3)'
+  20. sender=19 generation=3 signal=0 say='shift_symbols(1);swap(2,3)'
+  21. sender=20 generation=3 signal=7 say='shift_symbols(1)'
+  22. sender=21 generation=3 signal=1 say='shift_symbols(1)'
+  23. sender=22 generation=3 signal=4 say='shift_symbols(1);swap(2,3)'
+  24. sender=23 generation=3 signal=7 say='shift_symbols(1)'
+  25. sender=24 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  26. sender=25 generation=3 signal=0 say='shift_symbols(1)'
+  27. sender=26 generation=3 signal=1 say='shift_symbols(1)'
+  28. sender=27 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  29. sender=28 generation=3 signal=1 say='shift_symbols(1)'
+  30. sender=29 generation=3 signal=1 say='shift_symbols(1)'
+  31. sender=30 generation=3 signal=4 say='shift_symbols(1)'
+  32. sender=31 generation=3 signal=0 say='shift_symbols(1)'
+  33. sender=32 generation=3 signal=0 say='shift_symbols(1)'
+  34. sender=33 generation=3 signal=1 say='shift_symbols(1)'
+  35. sender=34 generation=3 signal=7 say='shift_symbols(1)'
+  36. sender=35 generation=3 signal=5 say='shift_symbols(1)'
+  37. sender=36 generation=3 signal=1 say='shift_symbols(1)'
+  38. sender=37 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  39. sender=38 generation=3 signal=0 say='shift_symbols(1)'
+  40. sender=39 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  41. sender=40 generation=3 signal=7 say='shift_symbols(1)'
+  42. sender=41 generation=3 signal=0 say='shift_symbols(1)'
+  43. sender=42 generation=3 signal=5 say='shift_symbols(1);swap(2,3)'
+  44. sender=43 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  45. sender=44 generation=3 signal=1 say='shift_symbols(1)'
+  46. sender=45 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  47. sender=46 generation=3 signal=0 say='shift_symbols(1)'
+  48. sender=47 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  49. sender=48 generation=3 signal=7 say='shift_symbols(1)'
+  50. sender=49 generation=3 signal=0 say='shift_symbols(1)'
+  51. sender=50 generation=3 signal=7 say='shift_symbols(1)'
+  52. sender=51 generation=3 signal=0 say='shift_symbols(1);swap(2,3)'
+  53. sender=52 generation=3 signal=7 say='shift_symbols(1)'
+  54. sender=53 generation=3 signal=0 say='shift_symbols(1)'
+  55. sender=54 generation=3 signal=0 say='shift_symbols(1);swap(2,3)'
+  56. sender=55 generation=3 signal=0 say='shift_symbols(1)'
+  57. sender=56 generation=3 signal=0 say='shift_symbols(1)'
+  58. sender=57 generation=3 signal=4 say='shift_symbols(1);swap(2,3)'
+  59. sender=58 generation=3 signal=7 say='shift_symbols(1)'
+  60. sender=59 generation=3 signal=0 say='shift_symbols(1)'
+  61. sender=60 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  62. sender=61 generation=3 signal=1 say='shift_symbols(1)'
+  63. sender=62 generation=3 signal=7 say='shift_symbols(1)'
+  64. sender=63 generation=3 signal=4 say='shift_symbols(1)'
+  65. sender=64 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  66. sender=65 generation=3 signal=7 say='shift_symbols(1)'
+  67. sender=66 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  68. sender=67 generation=3 signal=7 say='shift_symbols(1)'
+  69. sender=68 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  70. sender=69 generation=3 signal=7 say='shift_symbols(1)'
+  71. sender=70 generation=3 signal=0 say='shift_symbols(1)'
+  72. sender=71 generation=3 signal=7 say='shift_symbols(1)'
+  73. sender=72 generation=3 signal=0 say='shift_symbols(1)'
+  74. sender=73 generation=3 signal=7 say='shift_symbols(1)'
+  75. sender=74 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  76. sender=75 generation=3 signal=0 say='shift_symbols(1)'
+  77. sender=76 generation=3 signal=7 say='shift_symbols(1)'
+  78. sender=77 generation=3 signal=7 say='shift_symbols(1)'
+  79. sender=78 generation=3 signal=4 say='shift_symbols(1)'
+  80. sender=79 generation=3 signal=7 say='shift_symbols(1)'
+  81. sender=80 generation=3 signal=4 say='shift_symbols(1)'
+  82. sender=81 generation=3 signal=1 say='shift_symbols(1)'
+  83. sender=82 generation=3 signal=7 say='shift_symbols(1);swap(2,3)'
+  84. sender=83 generation=3 signal=7 say='shift_symbols(1)'
+  85. sender=84 generation=3 signal=7 say='shift_symbols(1)'
+  86. sender=85 generation=3 signal=7 say='shift_symbols(1)'
+  87. sender=86 generation=3 signal=7 say='shift_symbols(1)'
+  88. sender=87 generation=3 signal=1 say='shift_symbols(1)'
+
+Rule catalog (choose by key):
+R086: shift_symbols(5);swap(1,2)
+R052: rotate_left(3);shift_symbols(5)
+R079: shift_symbols(4);swap(0,3)
+R087: shift_symbols(5);swap(1,3)
+R005: shift_symbols(2)
+R068: shift_symbols(2);swap(1,2)
+R014: swap(1,2)
+R096: shift_symbols(7);swap(0,2)
+R011: swap(0,1)
+R021: reverse;shift_symbols(3)
+R010: shift_symbols(7)
+R064: shift_symbols(1);swap(2,3)
+R047: rotate_left(2);swap(1,2)
+R019: reverse;shift_symbols(1)
+R048: rotate_left(3);shift_symbols(1)
+R034: rotate_left(1);shift_symbols(7)
+R037: rotate_left(1);swap(1,2)
+R006: shift_symbols(3)
+R062: shift_symbols(1);swap(1,2)
+R028: rotate_left(1);shift_symbols(1)
+R074: shift_symbols(3);swap(1,2)
+R058: rotate_left(3);swap(2,3)
+R004: shift_symbols(1)
+R072: shift_symbols(3);swap(0,2)
+R095: shift_symbols(7);swap(0,1)
+R031: rotate_left(1);shift_symbols(4)
+R012: swap(0,2)
+R066: shift_symbols(2);swap(0,2)
+R073: shift_symbols(3);swap(0,3)
+R092: shift_symbols(6);swap(1,2)
+R063: shift_symbols(1);swap(1,3)
+R016: swap(2,3)
+R085: shift_symbols(5);swap(0,3)
+R051: rotate_left(3);shift_symbols(4)
+R059: shift_symbols(1);swap(0,1)
+R057: rotate_left(3);swap(1,2)
+R029: rotate_left(1);shift_symbols(2)
+R032: rotate_left(1);shift_symbols(5)
+R099: shift_symbols(7);swap(1,3)
+R017: reverse;reverse
+R065: shift_symbols(2);swap(0,1)
+R055: rotate_left(3);swap(0,1)
+R026: reverse;swap(0,1)
+R033: rotate_left(1);shift_symbols(6)
+R018: reverse;rotate_left(2)
+R093: shift_symbols(6);swap(1,3)
+R046: rotate_left(2);swap(0,3)
+R042: rotate_left(2);shift_symbols(4)
+R001: rotate_left(1)
+R036: rotate_left(1);swap(0,3)
+R000: reverse
+R078: shift_symbols(4);swap(0,2)
+R081: shift_symbols(4);swap(1,3)
+R060: shift_symbols(1);swap(0,2)
+R030: rotate_left(1);shift_symbols(3)
+R067: shift_symbols(2);swap(0,3)
+R090: shift_symbols(6);swap(0,2)
+R040: rotate_left(2);shift_symbols(2)
+R049: rotate_left(3);shift_symbols(2)
+R069: shift_symbols(2);swap(1,3)
+R084: shift_symbols(5);swap(0,2)
+R035: rotate_left(1);swap(0,1)
+R009: shift_symbols(6)
+R044: rotate_left(2);shift_symbols(6)
+R020: reverse;shift_symbols(2)
+R023: reverse;shift_symbols(5)
+R077: shift_symbols(4);swap(0,1)
+R050: rotate_left(3);shift_symbols(3)
+R083: shift_symbols(5);swap(0,1)
+R082: shift_symbols(4);swap(2,3)
+R024: reverse;shift_symbols(6)
+R061: shift_symbols(1);swap(0,3)
+R045: rotate_left(2);shift_symbols(7)
+R022: reverse;shift_symbols(4)
+R039: rotate_left(2);shift_symbols(1)
+R094: shift_symbols(6);swap(2,3)
+R091: shift_symbols(6);swap(0,3)
+R076: shift_symbols(3);swap(2,3)
+R097: shift_symbols(7);swap(0,3)
+R038: rotate_left(1);swap(2,3)
+R007: shift_symbols(4)
+R070: shift_symbols(2);swap(2,3)
+R053: rotate_left(3);shift_symbols(6)
+R015: swap(1,3)
+R041: rotate_left(2);shift_symbols(3)
+R089: shift_symbols(6);swap(0,1)
+R056: rotate_left(3);swap(0,3)
+R025: reverse;shift_symbols(7)
+R100: shift_symbols(7);swap(2,3)
+R008: shift_symbols(5)
+R080: shift_symbols(4);swap(1,2)
+R003: rotate_left(3)
+R098: shift_symbols(7);swap(1,2)
+R075: shift_symbols(3);swap(1,3)
+R027: reverse;swap(2,3)
+R071: shift_symbols(3);swap(0,1)
+R054: rotate_left(3);shift_symbols(7)
+R013: swap(0,3)
+R088: shift_symbols(5);swap(2,3)
+R043: rotate_left(2);shift_symbols(5)
+R002: rotate_left(2)
+
+Decide for this cell now.
+
+Return a single JSON object and nothing else with:
+- inferred_rule: exactly one catalog key (R000…) for the hidden transformation.
+- communication: either {"kind":"silence"} or
+  {"kind":"publish","signal":<integer 0-7>}.
+  If you publish, the named rule on the board is your inferred_rule.
+
+Choose a catalog key even if unsure. Do not invent keys. Do not return reasoning text.

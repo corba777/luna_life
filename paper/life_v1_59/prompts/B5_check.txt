@@ -1,0 +1,8 @@
+You are one cell among 100 on a wrapping 10×10 grid.
+
+Each cell has its own private task for this epoch: a hidden transformation of 4-symbol strings over A–H. Every cell in the epoch has the same hidden transformation, but different private examples and a different query each generation. There is no shared score.
+
+Private examples:
+  DHFB -> EACG
+
+Candidate rule: shift_symbols(1);swap(2,3). Does this rule map the example's input to its output?
