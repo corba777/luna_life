@@ -1,9 +1,12 @@
-# Paper v1.58: the record behind the appendices
+# Paper v1.59: the record behind the appendices
 
-This folder holds the texts that the arXiv version v1.58 of the Life paper cites by sha256 instead of
+This folder holds the texts that version v1.59 of the Life paper cites by sha256 instead of
 quoting them. Every file is listed with its sha256 in `SHA256SUMS`.
 
-- `locked/`: the locked prediction files of Appendix E (E.1–E.31), byte-identical to `prereg/`.
+- `locked/`: the public copies of the locked prediction files of Appendix E (E.1–E.33), byte-identical to `prereg/`.
+  Appendix E prints the sha256 of each file as it was locked. Where a public copy was cleaned of cost figures and
+  quoted approvals (on 2026-12-04, and for E.32 on 2026-12-13), `prereg/PUBLIC_TEXT_CLEANUP.md` maps the locked
+  sha256 to the sha256 of the copy here.
   E.25 is the H-PROV entry of the paper change log (`PAPER_LIFE_CHANGELOG_H-PROV_excerpt.md`: its heading, lock line and
   clarification, as quoted in Appendix E.25).
 - `prompts/`: the full text of every prompt of Appendix B, one file per condition. Appendix B gives
@@ -23,6 +26,7 @@ quoting them. Every file is listed with its sha256 in `SHA256SUMS`.
 - `data/nc20/`: gpt-oss-20b, world 1, no channel, r1–r4, rounds 1–20. Each run has
   `cell_states.jsonl` and `rule_history.json`.
 
-Every file in this folder except this README, `SHA256SUMS` and `data/nc20/` is the same bytes as in
-`paper/life_v1_57/`. The draft cites `paper/life_v1_58/`.
-Appendix E prints the first 16 characters of each sha256; the full hash is in `SHA256SUMS`.
+Every file in this folder except this README, `SHA256SUMS`, `locked/AMENDMENT_LIFE_QWEN_BATTERY_T10.md` and
+`locked/AMENDMENT_LIFE_QWEN_SIGNAL_PROBE.md` is the same bytes as in `paper/life_v1_58/`. The paper cites
+`paper/life_v1_59/`. `SHA256SUMS` lists the sha256 of the files in this folder, which for cleaned copies differ
+from the locked sha256 printed in Appendix E.
