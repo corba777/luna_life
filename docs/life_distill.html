@@ -119,7 +119,7 @@
 :root[data-theme="dark"] .lv{--s0:#4a525b;--s1:#f0954f;--s2:#5aa0ea;--s3:#4cc07e;--s4:#e0638f;--s5:#a688ec;--s6:#d2ad43;--s7:#3cc4c4;--silent:#23272c}
 </style>
 <div class="wrap">
-  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
+  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#sameboards">Same boards</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
   <header class="hero">
     <p class="meta">Constitutional Life · distillation line · December 2026</p>
     <span class="wip">Work in progress</span>
@@ -140,7 +140,8 @@
       <li>First attempt: fine-tune the student on its own answers, weighted toward the teacher's choices, with the signal digit replaced by the teacher's. Result: 1 of 290 (0.3 %). Initiation did not move; neither did any rule-response measure.</li>
       <li>Why, as far as the training data show: the digit is 0.0125 % of the weighted training tokens, and in all 555 training answers whose target signal was nonzero, the student's own reasoning above it concludes 0.</li>
       <li>Second route: written advice placed in the student's prompt, to be distilled afterwards. Three of four arms tested their advice (written by the student, then by the teacher); no piece of advice moved the student toward the teacher's rate. One teacher statement, advising a small nonzero signal in about 10 % of publications, switched the student to a nonzero signal on every publication, on every rule.</li>
-      <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. In single calls on states from teacher populations the student repeats such a mark about 21 % of the time; in its own population it does not.</li>
+      <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. Given the same round-2 boards in single calls, the teacher repeated the mark in 26 of 421 prefix publications (6&nbsp;%): on these boards neither model takes it up.</li>
+      <li>Where the gap is: on an empty inbox on the complete graph (a narrower set than the 48 situations above), the teacher publishes a nonzero signal in 27&nbsp;% of its publications, the student in 5&nbsp;%. Qwen3-4B-Instruct-2507, tried as an alternative student, starts no more often per decision and names the true rule less often (0.37 against 0.70 on cells whose evidence separates it).</li>
     </ul>
   </section>
 
@@ -231,7 +232,24 @@
       <li>In run 2, after the markers stopped, three 4s in round 11 grew to 11 of 46 prefix publications in round 13 without any scripted input, then died out by round 18; 32 of the run's 49 ordinary prefix publications with 4 fall in rounds 12–16. The sequence alone cannot tell a delayed effect of the markers from ordinary variation.</li>
       <li>The single-call reference came from inboxes of teacher populations, with 20–29 nonzero messages around the marks. Here the marks were nearly the only nonzero messages. A plausible reason the reference did not carry over, not a tested one.</li>
     </ul>
-    <p class="cap">For distillation this means the student lacks more than the start: it does not grow a mark that is supplied either, and training data for it would have to include situations from its own populations, not only from the teacher's.</p>
+    <p class="cap">The student does not grow a supplied mark. The next section asks whether the teacher would, on the same boards.</p>
+  </section>
+
+  <section id="sameboards" class="block">
+    <h2>The teacher on the student's boards</h2>
+    <p>Was the marker result a weakness of the student, or of the boards? The round-2 inboxes of the 184 ordinary cells in the two marker runs were given unchanged to the teacher, and to a third model, in single calls.</p>
+    <p class="cap">Single calls · world 1 · complete graph · boards = round-2 inboxes of the 184 ordinary cells of the two marker runs above (both runs are in the viewer) · 4 calls per board per model · gpt-oss-20b (teacher) and Qwen3-4B-Instruct-2507; the student's figures are its live round-2 decisions · preregistration <code>AMENDMENT_LIFE_QWEN_INSTRUCT_SINGLE.md</code>, locked before any model call.</p>
+    <div class="tw"><table class="plain"><thead><tr><th>model</th><th class="n">prefix publications per decision</th><th class="n">carrying 4, among prefix publications</th><th class="n">carrying 4, per decision</th></tr></thead>
+    <tbody>
+    <tr><td>teacher</td><td class="n">421&nbsp;/&nbsp;735</td><td class="n">26&nbsp;/&nbsp;421&nbsp;(0.06)</td><td class="n">26&nbsp;/&nbsp;735</td></tr>
+    <tr><td>student, live</td><td class="n">94&nbsp;/&nbsp;184</td><td class="n">3&nbsp;/&nbsp;94&nbsp;(0.03)</td><td class="n">3&nbsp;/&nbsp;184</td></tr>
+    <tr><td>Instruct</td><td class="n">28&nbsp;/&nbsp;736</td><td class="n">1&nbsp;/&nbsp;28</td><td class="n">1&nbsp;/&nbsp;736</td></tr>
+    </tbody></table></div>
+    <p>On these boards the teacher repeats the mark at 0.06 (run 1: 9 of 208, run 2: 17 of 213). The 95&nbsp;% interval of its difference from the student, −0.02 to 0.07, includes zero. The same teacher repeats at 0.59 on boards from its own populations, where the marks sit among many other nonzero signals; here they sit among prefix messages that otherwise carry 0.</p>
+    <p>So the marker runs do not separate the student from the teacher. The difference lies earlier. On an empty inbox on the complete graph the teacher publishes a nonzero signal in 0.27 of its publications and the student in 0.05, and the teacher answers visible nonzero signals with nonzero signals of its own. That is what fills the teacher's boards, and on full boards it repeats.</p>
+    <h3>Instruct: the same size without the reasoning mode</h3>
+    <p>Qwen3-4B-Instruct-2507 was tested as a student that might start or repeat more readily. It does not. On 34 empty complete-graph inboxes it published in 16 of 272 decisions, each time with a nonzero signal; the student gave a nonzero signal in 12 of 272. It repeated the mark in 1 of 28 prefix publications. On cells whose evidence separates the true rule from the prefix it named the true rule in 0.37 of decisions, against 0.70 for the student. It is not a candidate.</p>
+    <p class="cap">For distillation: teaching the student to repeat a mark on its own boards would teach something the teacher does not do there. What the teacher does show is the rate of nonzero answers on empty inboxes and on inboxes with nonzero signals; that is the next target.</p>
   </section>
 
   <h2 id="viewer" class="vh">Run viewer</h2>
@@ -286,6 +304,7 @@
       <li>Initiation is rare even for the teacher (about one publication in nine on the initiation set), so small changes are hard to resolve with 48 situations.</li>
       <li>The advice arms were redesigned after reading the first arm's advice; each redesign is recorded in its preregistration with what had been seen.</li>
       <li>The marker experiment is two runs of one setting: eight markers, signal 4, the prefix, ten rounds. It says nothing about markers on the true rule, fewer markers, or a single pulse.</li>
+      <li>The same-board comparison is single calls on 184 boards from two runs. It does not show what a teacher population would do starting from these boards.</li>
       <li>Model behaviour is described as outputs under inputs; nothing is claimed about how a model computes them.</li>
     </ul>
   </section>
