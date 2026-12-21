@@ -157,12 +157,12 @@ page = prefix + f"""<title>Teaching a convention</title>
     <tr><td>round 20, after the markers stopped: majority</td><td class="n">no (0 / 53)</td><td class="n">no (0 / 37)</td></tr>
     <tr><td>rounds 12–20 with a 4 on the prefix</td><td class="n">none</td><td class="n">12–16</td></tr>
     </tbody></table></div>
-    <p>Together the two runs give 3 of 94 round-2 publications (0.032, 95 % interval 0.011–0.090), below both single-call references. In run 2 two ordinary cells had published 4 in round 1, so every round-2 cell saw 10 marks, outside the range the references cover.</p>
+    <p>Together the two runs give 3 of 94 round-2 publications (0.032, 95 % interval 0.011–0.090), below both single-call references. In run 2 two ordinary cells had published 4 in round 1, so all 44 round-2 prefix publishers saw 10 marks, outside the range the references cover.</p>
     <h3>Seen after the data (not preregistered)</h3>
     <ul>
-      <li>More marks did not bring more repeats. In run 1, rounds 2–11, cells that saw 8–9 marks repeated 4 in 20 of 250 publications; cells that saw 10–16, in 2 of 203. The count of marks rose and fell instead of growing.</li>
-      <li>No cell kept the mark: 61 publications of 4 in run 2 came from 51 different cells. A cell's one-line memory records its rule, not its signal.</li>
-      <li>In run 2, after the markers stopped, three 4s in round 11 grew to 11 of 46 prefix publications in round 13 without any scripted input, then died out by round 18.</li>
+      <li>No consistent link between the number of marks and repeats. In rounds 2–11, cells that saw 8–9 marks repeated 4 in 20 of 302 prefix publications in run 1 and 6 of 237 in run 2; cells that saw 10 or more, in 2 of 203 and 9 of 259. The drop in run 1 did not recur in run 2.</li>
+      <li>No cell repeated the mark in its next publication. Of the 71 prefix publications with 4 followed by another round (both runs), the same cell's next decision was the prefix with signal 0 in 53, silence in 16 and another rule in 2; never 4 again. A cell's one-line memory records its rule, not its signal.</li>
+      <li>In run 2, after the markers stopped, three 4s in round 11 grew to 11 of 46 prefix publications in round 13 without any scripted input, then died out by round 18; 32 of the run's 49 ordinary prefix publications with 4 fall in rounds 12–16. The sequence alone cannot tell a delayed effect of the markers from ordinary variation.</li>
       <li>The single-call reference came from inboxes of teacher populations, with 20–29 nonzero messages around the marks. Here the marks were nearly the only nonzero messages. A plausible reason the reference did not carry over, not a tested one.</li>
     </ul>
     <p class="cap">For distillation this means the student lacks more than the start: it does not grow a mark that is supplied either, and training data for it would have to include situations from its own populations, not only from the teacher's.</p>
