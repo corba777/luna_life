@@ -9,9 +9,15 @@ d, _ = json.JSONDecoder().raw_decode(ov[i:])
 runs = [r for r in d["runs"] if r["exp"] == "common" and r["model"] in ("gpt-oss-20b", "Qwen3-4B-Thinking")]
 order = {"gpt-oss-20b": 0, "Qwen3-4B-Thinking": 1}
 runs.sort(key=lambda r: (order[r["model"]], r["topo"] != "all", int(r["rep"][1:])))
+for r in runs:
+    r["fixed_until"] = 0
+mk = json.loads((REPO / "data/life_qwen_markers_viewer.json").read_text())
+runs += mk["runs"]
 data = {
   "exps": [{"key": "common", "label": "Teacher and student populations, world 1",
-            "desc": "The populations the distillation starts from. 100 cells on a 10 × 10 torus, world 1, lattice (eight neighbours) or complete graph (every cell hears every published message). Each round a cell names a rule and may publish one message: its rule and a signal 0–7. gpt-oss-20b (the teacher) runs r1 and r2 to 80 rounds, the others 20; Qwen3-4B-Thinking (the student) runs 20 rounds. The same runs are in the overview's viewer."}],
+            "desc": "The populations the distillation starts from. 100 cells on a 10 × 10 torus, world 1, lattice (eight neighbours) or complete graph (every cell hears every published message). Each round a cell names a rule and may publish one message: its rule and a signal 0–7. gpt-oss-20b (the teacher) runs r1 and r2 to 80 rounds, the others 20; Qwen3-4B-Thinking (the student) runs 20 rounds. The same runs are in the overview's viewer."},
+           {"key": "markers", "label": "Student population with eight scripted marker cells",
+            "desc": "Qwen3-4B-Thinking, world 1, complete graph, 20 rounds, rule name + signal 0–7. In rounds 1–10 eight cells (◆) make no model call and publish the prefix shift_symbols(1) with signal 4; from round 11 they are ordinary Qwen cells. Two runs with different marker positions. The question: do the other cells take the mark up, and keep it once the markers stop?"}],
   "models": ["gpt-oss-20b", "Qwen3-4B-Thinking"],
   "witnesses": d["witnesses"],
   "runs": runs,
@@ -47,7 +53,7 @@ page = prefix + f"""<title>Teaching a convention</title>
 :root[data-theme="dark"] .lv{{--s0:#4a525b;--s1:#f0954f;--s2:#5aa0ea;--s3:#4cc07e;--s4:#e0638f;--s5:#a688ec;--s6:#d2ad43;--s7:#3cc4c4;--silent:#23272c}}
 </style>
 <div class="wrap">
-  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#now">Running now</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
+  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
   <header class="hero">
     <p class="meta">Constitutional Life · distillation line · December 2026</p>
     <span class="wip">Work in progress</span>
@@ -67,7 +73,8 @@ page = prefix + f"""<title>Teaching a convention</title>
       <li>On 48 situations in which no cell has yet used a nonzero signal, the teacher publishes with a nonzero signal in 145 of 1,247 publications (11.6 %); the student in 1 of 276 (0.4 %).</li>
       <li>First attempt: fine-tune the student on its own answers, weighted toward the teacher's choices, with the signal digit replaced by the teacher's. Result: 1 of 290 (0.3 %). Initiation did not move; neither did any rule-response measure.</li>
       <li>Why, as far as the training data show: the digit is 0.0125 % of the weighted training tokens, and in all 555 training answers whose target signal was nonzero, the student's own reasoning above it concludes 0.</li>
-      <li>Now running: a different route, in which written advice is placed in the student's prompt while it answers, and the student is then trained on those answers without the advice. In the first two attempts, advice written by the student itself ended up saying "use signal 0". A third arm, with advice written by the teacher, is queued. No result from these arms yet.</li>
+      <li>Second route: written advice placed in the student's prompt, to be distilled afterwards. Three of four arms tested their advice (written by the student, then by the teacher); no piece of advice moved the student toward the teacher's rate. One teacher statement, advising a small nonzero signal in about 10 % of publications, switched the student to a nonzero signal on every publication, on every rule.</li>
+      <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. In single calls on states from teacher populations the student repeats such a mark about 21 % of the time; in its own population it does not.</li>
     </ul>
   </section>
 
@@ -119,28 +126,53 @@ page = prefix + f"""<title>Teaching a convention</title>
     <p class="cap">These are counts on the training set. They describe what the student was trained on, not how the trained weights compute.</p>
   </section>
 
-  <section id="now" class="block">
-    <h2>Running now: learning from written advice</h2>
-    <p>The next route keeps reasoning and answer together (after Nasvytis et al., <a href="https://arxiv.org/abs/2612.20352">arXiv 2612.20352</a>). Short pieces of advice are written from the teacher's and the student's answers; each is tested alone in the student's prompt; advice that moves the student toward the teacher's initiation is kept; the student answers many situations with that advice in its prompt; and it is trained on those answers with the advice removed. A matched control is trained the same way on answers written without the advice.</p>
-    <div class="tw"><table class="plain"><thead><tr><th>arm</th><th>who writes the advice</th><th>what the writer sees</th><th>status</th></tr></thead>
+  <section id="advice" class="block">
+    <h2>Second route: learning from written advice</h2>
+    <p>This route keeps reasoning and answer together (after Nasvytis et al., <a href="https://arxiv.org/abs/2612.20352">arXiv 2612.20352</a>). Short pieces of advice are written from the teacher's and the student's answers. Each is placed alone in the student's prompt on 30 test situations, 4 answers each, and kept only if the student's initiation moves toward the teacher's, measured on the situations where an initiation is possible. Kept advice would then be distilled: the student answers with the advice and is trained on those answers without it.</p>
+    <p class="cap">Student Qwen3-4B-Thinking-2507 · teacher gpt-oss-20b · world 1 · one cell per call · test: 30 situations × 4 answers per piece of advice.</p>
+    <div class="tw"><table class="plain"><thead><tr><th>arm</th><th>who writes the advice</th><th>what the writer sees</th><th>pieces tested</th><th>kept</th></tr></thead>
     <tbody>
-    <tr><td>A</td><td>the student</td><td>3 teacher and 3 own answers per situation, with the end of the reasoning</td><td>stopped after the advice was written</td></tr>
-    <tr><td>A2</td><td>the student</td><td>all 40 answers and a table of how often each choice occurs, on the 20 situations where the teacher initiates most and the student does not</td><td>testing the advice</td></tr>
-    <tr><td>T</td><td>the teacher</td><td>the same as A2, with labels "player A / player B"</td><td>queued after A2</td></tr>
+    <tr><td>A</td><td>the student</td><td>3 teacher and 3 own answers per situation</td><td>stopped before testing</td><td>—</td></tr>
+    <tr><td>A2</td><td>the student</td><td>all 40 answers and a table of how often each choice occurs, on the 20 situations where the teacher initiates most and the student does not</td><td class="n">8</td><td class="n">0</td></tr>
+    <tr><td>T</td><td>the teacher</td><td>the same as A2, labelled "player A / player B"</td><td class="n">4</td><td class="n">0</td></tr>
+    <tr><td>T2</td><td>the teacher</td><td>the teacher's own three statements that gave a rate</td><td class="n">3</td><td class="n">0</td></tr>
     </tbody></table></div>
-    <h3>First observations (descriptive)</h3>
     <ul>
-      <li>A: of 180 pieces of advice, 19 said to use signal 0 and none named a nonzero signal. In 37 of the 60 writing calls, none of the teacher answers shown had a nonzero signal.</li>
-      <li>A2: with the frequency table in front of it, the student wrote 92 pieces of advice; 62 name signal 0, and 7 advise a nonzero or different signal. Merging them into at most 12, the student kept 8, none of those 7.</li>
-      <li>In one inspected situation the student mostly answered the game instead of comparing answers, and read "match how often each action is taken" as "use the most common value". The teacher's most common value is 0 even where it initiates most.</li>
+      <li>Advice written by the student mostly said to use signal 0: 19 of 180 pieces in A said so and none named a nonzero signal; in A2, 62 of 92 named signal 0, and the 7 that advised a nonzero signal were not among the 8 selected for testing.</li>
+      <li>On the test situations the teacher published a nonzero signal in 78 of 698 publications; the student with no advice in 0 of 153; the student with each piece of advice from A2 and T in 0 or 1.</li>
+      <li>T2, the statement advising a small nonzero signal (such as 1 or 5) in about 10 % of publications: the student published a nonzero signal in 103 of 103 publications, every one of them signal 1, whatever rule it named. The other two rate statements: 0 of 106 and 1 of 112.</li>
     </ul>
-    <p class="cap">Preregistrations: <code>AMENDMENT_LIFE_DISTILL_INSIGHT_A2.md</code>, <code>AMENDMENT_LIFE_DISTILL_INSIGHT_T.md</code>. Results will be added after they are rechecked.</p>
+    <p class="cap">Advice in the prompt works as a switch on the student, not as a rate. Preregistrations: <code>AMENDMENT_LIFE_DISTILL_INSIGHT_A.md</code>, <code>…_A2.md</code>, <code>…_T.md</code>, <code>…_T2.md</code>.</p>
+  </section>
+
+  <section id="markers" class="block">
+    <h2>Does the student take up marks it is given?</h2>
+    <p>A model of the signal layer fitted to single calls could not reproduce the live populations: for the student on the complete graph it predicted a lasting mark where live runs have none, because on the complete graph both models almost never repeat a mark carried by one to three messages. It was set aside and the question was put to a live population instead: supply the marks, and see whether the student grows and keeps them.</p>
+    <p class="cap">Qwen3-4B-Thinking-2507 population · world 1 · complete graph · 20 rounds · rule name + signal 0–7 · eight scripted cells publish the prefix with signal 4 in rounds 1–10, then become ordinary cells · two runs · preregistration <code>AMENDMENT_LIFE_QWEN_MARKERS.md</code>, locked before any model call.</p>
+    <p>Eight markers put a cell in round 2 in the situation where single calls give a reference: 8–9 of the prefix messages carry 4, under a fifth of all prefix messages. There the student repeats 4 in 59 of 285 answers (0.21) and the teacher in 739 of 1,244 (0.59), on situations taken from teacher populations.</p>
+    <div class="tw"><table class="plain"><thead><tr><th></th><th class="n">run 1</th><th class="n">run 2</th></tr></thead>
+    <tbody>
+    <tr><td>round 2: ordinary prefix publications carrying 4</td><td class="n">1 / 50 (all saw 8 marks)</td><td class="n">2 / 44 (all saw 10 marks)</td></tr>
+    <tr><td>round 10: majority of prefix publications carry 4</td><td class="n">no (0 / 54)</td><td class="n">no (0 / 55)</td></tr>
+    <tr><td>round 20, after the markers stopped: majority</td><td class="n">no (0 / 53)</td><td class="n">no (0 / 37)</td></tr>
+    <tr><td>rounds 12–20 with a 4 on the prefix</td><td class="n">none</td><td class="n">12–16</td></tr>
+    </tbody></table></div>
+    <p>Together the two runs give 3 of 94 round-2 publications (0.032, 95 % interval 0.011–0.090), below both single-call references. In run 2 two ordinary cells had published 4 in round 1, so every round-2 cell saw 10 marks, outside the range the references cover.</p>
+    <h3>Seen after the data (not preregistered)</h3>
+    <ul>
+      <li>More marks did not bring more repeats. In run 1, rounds 2–11, cells that saw 8–9 marks repeated 4 in 20 of 250 publications; cells that saw 10–16, in 2 of 203. The count of marks rose and fell instead of growing.</li>
+      <li>No cell kept the mark: 61 publications of 4 in run 2 came from 51 different cells. A cell's one-line memory records its rule, not its signal.</li>
+      <li>In run 2, after the markers stopped, three 4s in round 11 grew to 11 of 46 prefix publications in round 13 without any scripted input, then died out by round 18.</li>
+      <li>The single-call reference came from inboxes of teacher populations, with 20–29 nonzero messages around the marks. Here the marks were nearly the only nonzero messages. A plausible reason the reference did not carry over, not a tested one.</li>
+    </ul>
+    <p class="cap">For distillation this means the student lacks more than the start: it does not grow a mark that is supplied either, and training data for it would have to include situations from its own populations, not only from the teacher's.</p>
   </section>
 
   <h2 id="viewer" class="vh">Run viewer</h2>
-  <p class="cap">The populations the distillation starts from. Colour by signal (the default) shows which cells publish and with what signal; colour by rule shows which rule each cell names. In gpt-oss-20b populations nonzero signals appear from the first rounds; in Qwen populations they stay rare.</p>
+  <p class="cap">Two experiments: the teacher and student populations the distillation starts from, and the student population with scripted marker cells. Colour by signal (the default) shows which cells publish and with what signal; colour by rule shows which rule each cell names.</p>
   <div class="lv">
   <div class="box">
+      <div class="sel"><div class="k">Experiment</div><div class="chips" id="lv-s-exp"></div></div>
       <div class="sel"><div class="k">Colour</div><div class="chips modes" id="lv-s-mode"></div></div>
       <div class="sel"><div class="k">Model</div><div class="chips" id="lv-s-model"></div></div>
       <div class="sel"><div class="k">Topology</div><div class="chips" id="lv-s-topo"></div></div>
@@ -155,13 +187,13 @@ page = prefix + f"""<title>Teaching a convention</title>
               <span><i class="sw" style="background:var(--prefix)"></i>holds the prefix (first step of P_e)</span>
               <span><i class="sw" style="background:var(--other)"></i>another rule</span>
               <span><i class="sw" style="background:transparent;outline:2px solid var(--ring);outline-offset:-2px"></i>published this round</span>
-              <span>• witness (25 cells)</span>
+              <span>• witness (25 cells) · ◆ scripted marker (rounds 1–10)</span>
             </div>
             <div class="sigleg" id="lv-leg-sig">
               <span><i style="background:var(--silent);outline:1px solid var(--rule)"></i>silent</span>
               <span><i style="background:var(--s0)"></i>published, signal 0</span>
               <span>published, nonzero signal: the digit is written in the cell</span>
-              <span>• witness (25 cells)</span>
+              <span>• witness (25 cells) · dark outline: scripted marker (rounds 1–10)</span>
             </div></div>
           <div class="stats">
             <div class="stat"><b id="lv-n-pe"></b><span>cells on P_e</span></div>
@@ -187,6 +219,7 @@ page = prefix + f"""<title>Teaching a convention</title>
       <li>One world, one teacher, one student, one seed of training per arm. The measurements on this page are single calls on stored inboxes; whether a trained student starts a convention in a population is a later step.</li>
       <li>Initiation is rare even for the teacher (about one publication in nine on the initiation set), so small changes are hard to resolve with 48 situations.</li>
       <li>The advice arms were redesigned after reading the first arm's advice; each redesign is recorded in its preregistration with what had been seen.</li>
+      <li>The marker experiment is two runs of one setting: eight markers, signal 4, the prefix, ten rounds. It says nothing about markers on the true rule, fewer markers, or a single pulse.</li>
       <li>Model behaviour is described as outputs under inputs; nothing is claimed about how a model computes them.</li>
     </ul>
   </section>
@@ -204,7 +237,7 @@ page = prefix + f"""<title>Teaching a convention</title>
 (function(){{
 const LDATA = {DATA};
 const W = new Set(LDATA.witnesses);
-const state = {{mode:'signal', model:null, topo:null, rep:null}};
+const state = {{exp:'common', mode:'signal', model:null, topo:null, rep:null}};
 let run = null, round = 1, timer = null;
 const $ = id => document.getElementById(id);
 const uniq = a => [...new Set(a)];
@@ -212,23 +245,25 @@ const runsOf = f => LDATA.runs.filter(r => Object.entries(f).every(([k,v]) => v 
 function chips(id, values, cur, onPick, fmt){{ const el = $(id); el.innerHTML = '';
   for (const v of values){{ const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent = fmt ? fmt(v) : v;
     b.setAttribute('aria-pressed', String(v === cur)); b.addEventListener('click', () => onPick(v)); el.appendChild(b); }} }}
-function pick(k, v){{ state[k] = v; const order = ['model','topo','rep']; if (order.includes(k)) for (const o of order.slice(order.indexOf(k)+1)) state[o] = null; render(); }}
+function pick(k, v){{ state[k] = v; const order = ['exp','model','topo','rep']; if (order.includes(k)) for (const o of order.slice(order.indexOf(k)+1)) state[o] = null; render(); }}
 const topoName = v => v === 'all' ? 'complete graph' : 'lattice (8 neighbours)';
 function render(){{
-  const ex = LDATA.exps[0]; $('lv-c-title').textContent = ex.label; $('lv-c-desc').textContent = ex.desc;
+  const ex = LDATA.exps.find(e => e.key === state.exp); $('lv-c-title').textContent = ex.label; $('lv-c-desc').textContent = ex.desc;
+  chips('lv-s-exp', LDATA.exps.map(e=>e.key), state.exp, v => pick('exp', v), v => v === 'common' ? 'teacher and student' : 'student with markers');
   chips('lv-s-mode', ['signal','rule'], state.mode, v => pick('mode', v), v => v === 'signal' ? 'by signal' : 'by rule');
-  if (!state.model) state.model = LDATA.models[0];
-  chips('lv-s-model', LDATA.models, state.model, v => pick('model', v), v => v === 'gpt-oss-20b' ? 'gpt-oss-20b (teacher)' : 'Qwen3-4B-Thinking (student)');
-  const r1 = runsOf({{model:state.model}}); const topos = uniq(r1.map(r=>r.topo)); if (!topos.includes(state.topo)) state.topo = topos[0];
+  const mods = LDATA.models.filter(m => runsOf({{exp:state.exp, model:m}}).length);
+  if (!mods.includes(state.model)) state.model = mods[0];
+  chips('lv-s-model', mods, state.model, v => pick('model', v), v => v === 'gpt-oss-20b' ? 'gpt-oss-20b (teacher)' : 'Qwen3-4B-Thinking (student)');
+  const r1 = runsOf({{exp:state.exp, model:state.model}}); const topos = uniq(r1.map(r=>r.topo)); if (!topos.includes(state.topo)) state.topo = topos[0];
   chips('lv-s-topo', topos, state.topo, v => pick('topo', v), topoName);
-  const r2 = runsOf({{model:state.model, topo:state.topo}}); const reps = uniq(r2.map(r=>r.rep)); if (!reps.includes(state.rep)) state.rep = reps[0];
+  const r2 = runsOf({{exp:state.exp, model:state.model, topo:state.topo}}); const reps = uniq(r2.map(r=>r.rep)); if (!reps.includes(state.rep)) state.rep = reps[0];
   chips('lv-s-rep', reps, state.rep, v => pick('rep', v), v => {{ const rr = r2.find(r=>r.rep===v); return v + ' · ' + rr.rounds + ' rounds'; }});
   const nr = r2.find(r=>r.rep===state.rep); if (nr !== run){{ run = nr; round = Math.min(Math.max(round,1), run.rounds); }}
-  $('lv-c-label').textContent = `${{run.model}} · world ${{run.world}} · ${{topoName(run.topo)}} · ${{run.rounds}} rounds · ${{run.rep}} · P_e ${{run.pe}} · prefix ${{run.prefix}}`;
+  $('lv-c-label').textContent = `${{run.model}} · world ${{run.world}} · ${{topoName(run.topo)}} · ${{run.rounds}} rounds · ${{run.rep}} · P_e ${{run.pe}} · prefix ${{run.prefix}}` + (run.fixed.length ? ` · markers ${{run.fixed.join(', ')}} (rounds 1–${{run.fixed_until}})` : '');
   $('lv-scrub').max = run.rounds; $('lv-gn').textContent = run.rounds;
   $('lv-leg-rule').hidden = state.mode !== 'rule'; $('lv-leg-sig').hidden = state.mode !== 'signal';
   $('lv-foot').textContent = state.mode === 'signal'
-    ? 'Each square is one cell of the 10 × 10 torus. Grey: published with signal 0; coloured with a digit: published with that nonzero signal; pale: silent this round. Trace: share of publications that carry a nonzero signal (solid) and share of cells publishing (dashed).'
+    ? 'Each square is one cell of the 10 × 10 torus. Grey: published with signal 0; coloured with a digit: published with that nonzero signal; pale: silent this round; dark outline: scripted marker in rounds 1–10 (◆ in the rule view). Trace: share of publications that carry a nonzero signal (solid) and share of cells publishing (dashed).'
     : 'Each square is one cell of the 10 × 10 torus. The colour is the rule the cell named in that round; a ring means it published that rule. Trace: share of cells on P_e (solid) and share publishing (dashed).';
   draw();
 }}
@@ -237,6 +272,9 @@ function fit(cv){{ const d = window.devicePixelRatio || 1, w = cv.clientWidth, h
 const cnt = (s, ch) => {{ let n = 0; for (const c of s) if (c === ch) n++; return n; }};
 const nzOf = s => {{ let n = 0; for (const c of s) if (c !== '.' && c !== '0') n++; return n; }};
 const pubOf = s => {{ let n = 0; for (const c of s) if (c !== '.') n++; return n; }};
+const mk = i => run.fixed.includes(i) && round <= run.fixed_until;
+function diamond(g, x, y, s, color){{ const r = s*0.16, cx = x + s/2, cy = y + s/2;
+  g.fillStyle = color; g.beginPath(); g.moveTo(cx, cy-r); g.lineTo(cx+r, cy); g.lineTo(cx, cy+r); g.lineTo(cx-r, cy); g.closePath(); g.fill(); }}
 function draw(){{
   if (!run) return;
   const row = run.rows[round-1], pub = run.pub[round-1], sig = run.sig[round-1];
@@ -247,10 +285,12 @@ function draw(){{
     if (state.mode === 'rule'){{
       g.fillStyle = colR[row[i]]; g.beginPath(); g.roundRect(x+gap, y+gap, s-2*gap, s-2*gap, 3); g.fill();
       if (pub[i] === '1'){{ g.strokeStyle = ring; g.lineWidth = 2; g.beginPath(); g.roundRect(x+gap+1, y+gap+1, s-2*gap-2, s-2*gap-2, 3); g.stroke(); }}
-      if (W.has(i)){{ g.fillStyle = bg; g.beginPath(); g.arc(x+s/2, y+s/2, s*0.09, 0, 7); g.fill(); }}
+      if (mk(i)){{ diamond(g, x, y, s, bg); }}
+      else if (W.has(i)){{ g.fillStyle = bg; g.beginPath(); g.arc(x+s/2, y+s/2, s*0.09, 0, 7); g.fill(); }}
     }} else {{
       const c = sig[i];
       g.fillStyle = c === '.' ? css('--silent') : css('--s' + c); g.beginPath(); g.roundRect(x+gap, y+gap, s-2*gap, s-2*gap, 3); g.fill();
+      if (mk(i)){{ g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.roundRect(x+gap+1, y+gap+1, s-2*gap-2, s-2*gap-2, 3); g.stroke(); }}
       if (c !== '.' && c !== '0'){{ g.fillStyle = '#ffffff'; g.fillText(c, x+s/2, y+s/2+1); }}
       else if (W.has(i)){{ g.fillStyle = c === '.' ? css('--muted') : bg; g.beginPath(); g.arc(x+s/2, y+s/2, s*0.08, 0, 7); g.fill(); }}
     }}
