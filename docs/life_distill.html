@@ -121,7 +121,7 @@ button:focus-visible{outline:2px solid var(--pe);outline-offset:3px}
 :root[data-theme="dark"] .lv{--s0:#4a525b;--s1:#f0954f;--s2:#5aa0ea;--s3:#4cc07e;--s4:#e0638f;--s5:#a688ec;--s6:#d2ad43;--s7:#3cc4c4;--silent:#23272c}
 </style>
 <div class="wrap">
-  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#sameboards">Same boards</a><a href="#crew">Team-trained model</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
+  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#sameboards">Same boards</a><a href="#crew">Team-trained model</a><a href="#compare">What the student lacks</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
   <header class="hero">
     <p class="meta">Constitutional Life · distillation line · December 2026</p>
     <span class="wip">Work in progress</span>
@@ -145,6 +145,7 @@ button:focus-visible{outline:2px solid var(--pe);outline-offset:3px}
       <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications naming the prefix (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. Given the same round-2 boards in single calls, the teacher repeated the mark in 26 of 421 prefix publications (6&nbsp;%): on these boards neither model takes it up.</li>
       <li>Where the gap is: on an empty inbox on the complete graph (a narrower set than the 48 situations above), the teacher publishes a nonzero signal in 27&nbsp;% of its publications, the student in 5&nbsp;%. Qwen3-4B-Instruct-2507, tried as an alternative student in single calls, starts no more often per decision and names the true rule less often (0.37 against 0.70 on cells whose evidence separates it).</li>
       <li>A team-trained model: Qwen-Craft-Crew-4B starts more often than the model it was trained from (77 against 38 nonzero publications in 400 round-1 decisions; the student, 14), because it publishes more often. But in only 4 of its 77 starts does the published rule fit the sender's own example; for the student it is 13 of 14 and for the teacher 77 of 79. All eight populations of the team-trained model and its base settle on wrong rules. Merged into the student, the same adapter gave no resolved increase in starts (7 against 12 of 272).</li>
+      <li>What the student lacks: it finds rules that fit (93&nbsp;% of single calls on empty inboxes, teacher 96&nbsp;%) and publishes them, but takes “the signal has no given meaning” as a reason to send 0. It sends a nonzero signal in 4&nbsp;% of decisions, the teacher in 23&nbsp;%.</li>
     </ul>
   </section>
 
@@ -292,15 +293,15 @@ button:focus-visible{outline:2px solid var(--pe);outline-offset:3px}
       <li><strong>On the lattice the drop comes when all eight neighbours have published:</strong> 38 and 40&nbsp;% of Craft-Crew cells publish then, against 76 and 80&nbsp;% after seven; for Instruct 82 and 80&nbsp;% after eight, 90&nbsp;% after seven. The teacher shows no such drop (74&nbsp;% after seven and after eight). The next part looks for its source.</li>
       <li><strong>On the complete graph the signal often repeats the number in the rule</strong> (shift_symbols(5) sent with 5): 77 to 94&nbsp;% of publications with a shift in rounds 1–20, against 46 to 84&nbsp;% when signals are shuffled within each round. Both models do it. The link is weaker on the lattice, except in the later rounds of Instruct r2. On the lattice Craft-Crew opens with 3 in all 31 round-1 publications, whatever the rule.</li>
     </ul>
-    <h3>Part of the silence comes from one word in the prompt</h3>
-    <p>A lattice prompt always lists eight slots and writes “empty” for a neighbour that did not publish. So at eight messages two things change together: one more message arrives, and the last “empty” disappears. To separate them, 400 stored eight-message inboxes of each model were shown again in four versions, one call each. Share of cells that publish:</p>
+    <h3>Part of the lattice drop comes from the format of the prompt</h3>
+    <p>A lattice prompt always lists eight slots and writes “empty” for a neighbour that did not publish. So at eight messages two things change together: one more message arrives, and the last “empty” disappears. (Prompts on the complete graph never contain “empty”; the gradual fall there is a separate observation.) To separate them, 400 stored eight-message inboxes of each model were shown again in four versions, one call each. Share of cells that publish:</p>
     <p class="cap">Qwen-Craft-Crew-4B and Qwen3-4B-Instruct-2507 · single calls on stored lattice inboxes · world 1 · rule name + signal 0–7 · 1,600 calls per model · preregistration <code>AMENDMENT_LIFE_CRAFTCREW_EMPTY_SLOT.md</code></p>
     <div class="tw"><table class="plain"><thead><tr><th>model</th><th class="n">8 messages (as stored)</th><th class="n">8 and “empty”</th><th class="n">7 messages</th><th class="n">7 and “empty” (as in the runs)</th></tr></thead>
     <tbody>
     <tr><td>Craft-Crew</td><td class="n">38.8&nbsp;%</td><td class="n">64.3&nbsp;%</td><td class="n">56.3&nbsp;%</td><td class="n">77.8&nbsp;%</td></tr>
     <tr><td>Instruct (its base)</td><td class="n">83.0&nbsp;%</td><td class="n">81.5&nbsp;%</td><td class="n">85.0&nbsp;%</td><td class="n">92.5&nbsp;%</td></tr>
     </tbody></table></div>
-    <p>Drop = last column − first column. For Craft-Crew it is 39.0 points (95&nbsp;% interval 33.9 to 44.0). The “empty” line accounts for 23.5 of them (20.3 to 26.9) and one message fewer for 15.5 (11.5 to 19.4), each averaged over the two ways of making the change. So about 60&nbsp;% of the drop follows the format of the prompt and about 40&nbsp;% the number of messages. For Instruct the drop is 9.5 points (6.3 to 12.7) and has no such split: only seven messages together with “empty” stand out.</p>
+    <p>Drop = last column − first column. For Craft-Crew it is 39.0 points (95&nbsp;% interval 33.9 to 44.0). The “empty” line accounts for 23.5 of them (20.3 to 26.9) and one message fewer for 15.5 (11.5 to 19.4), each averaged over the two ways of making the change. So about 60&nbsp;% of the drop follows the format of the prompt and about 40&nbsp;% the number of messages. The number of slots named in the prompt changes with the added line, so the word itself is not isolated. For Instruct the drop is 9.5 points (6.3 to 12.7) and has no such split: only seven messages together with “empty” stand out.</p>
     <h3>The same adapter on the student</h3>
     <p>Could the trained adapter simply be added to the student? It was merged into Qwen3-4B-Thinking and asked about 34 empty inboxes, eight times each:</p>
     <p class="cap">Qwen3-4B-Thinking-2507 with and without the Craft-Crew adapter · single calls · world 1 · empty complete-graph inboxes · 272 calls each · preregistration <code>AMENDMENT_LIFE_QWEN_THINKING_ADAPTER_SINGLE.md</code> with two addenda</p>
@@ -313,6 +314,27 @@ button:focus-visible{outline:2px solid var(--pe);outline-offset:3px}
     </tbody></table></div>
     <p>No increase in starts could be resolved (−1.8 points per decision, −5.0 to 1.1), and the rule fits slightly less often (−3.3 points, −6.3 to −0.7). In Instruct the adapter raised publishing. The student already publishes often; what it rarely does is choose a nonzero signal, and the adapter was not seen to change that. This says nothing about training the student itself with a team reward.</p>
     <p class="cap">For distillation: Thinking stays the student. It rarely starts, but its starts carry rules that fit. The comparison measures everything the training changed (game, prompts, length and reward together), not the shared reward alone.</p>
+  </section>
+
+  <section id="compare" class="block">
+    <h2>What the student lacks</h2>
+    <p>Each Qwen3-4B model in this table has at most one half of what the teacher does. The models without a reasoning step put a nonzero signal on everything they publish and do not find the rule. The student finds the rule and almost always sends 0.</p>
+    <p class="cap">World 1 · rule name + signal 0–7 · left part: single calls on the same 34 empty complete-graph inboxes (teacher 1,088 calls, the others 272) · right part: populations, round 20, runs r1 and r2</p>
+    <div class="tw"><table class="plain"><thead><tr><th>model</th><th>reasons before answering</th><th class="n">publishes</th><th class="n">nonzero signal</th><th class="n">rule fits own example</th><th class="n">witnesses naming the true rule</th><th class="n">cells on the true rule, complete graph</th><th class="n">lattice</th></tr></thead>
+    <tbody>
+    <tr><td>gpt-oss-20b (the teacher)</td><td>yes</td><td class="n">86&nbsp;%</td><td class="n">23&nbsp;%</td><td class="n">96&nbsp;%</td><td class="n">56&nbsp;%</td><td class="n">92, 87</td><td class="n">34, 58</td></tr>
+    <tr><td>Thinking (the student)</td><td>yes</td><td class="n">88&nbsp;%</td><td class="n">4&nbsp;%</td><td class="n">93&nbsp;%</td><td class="n">43&nbsp;%</td><td class="n">11, 19</td><td class="n">23, 28</td></tr>
+    <tr><td>Thinking with the Craft-Crew adapter</td><td>yes</td><td class="n">88&nbsp;%</td><td class="n">3&nbsp;%</td><td class="n">90&nbsp;%</td><td class="n">42&nbsp;%</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Instruct</td><td>no</td><td class="n">6&nbsp;%</td><td class="n">6&nbsp;%</td><td class="n">8&nbsp;%</td><td class="n">0&nbsp;%</td><td class="n">0, 0</td><td class="n">0, 0</td></tr>
+    <tr><td>Craft-Crew *</td><td>no</td><td class="n">15&nbsp;%</td><td class="n">15&nbsp;%</td><td class="n">9&nbsp;%</td><td class="n">0&nbsp;%</td><td class="n">1, 0</td><td class="n">0, 0</td></tr>
+    </tbody></table></div>
+    <p class="cap">Shares are of all decisions. * Craft-Crew was not asked in single calls: its left part is round 1 of its two complete-graph runs on the same prompts, 66 decisions. No population was run with the adapter on Thinking.</p>
+    <h3>From “the signal means nothing” to 0</h3>
+    <p>The prompt does not say what the signal means. The stored texts of the student with the adapter show what follows from that. In about 225 of its 231 answers with signal 0 the text says that the meaning is not given or that the value is arbitrary, and in about 180 it calls 0 the simple, safe or default choice (a word search, so approximate).</p>
+    <p>It sends a nonzero digit when it finds a link between the digit and the rule: “I can choose signal 4, since R004”, where R004 is the catalogue key of <code>shift_symbols(1)</code>, or “I could choose signal 1 for shift by 1”. All 7 nonzero digits with the adapter and all 12 without it equal the last digit of the key or the number in the shift. For the teacher this holds for 105 of 253.</p>
+    <p>Reasoning alone does not lead to 0. The teacher also calls the signal arbitrary and often takes a nonzero digit all the same, most often 3 or 4.</p>
+    <p>The gap is widest where it matters most. Among publications whose rule fits, witness cells send a nonzero signal in 130 of 374 for the teacher (35&nbsp;%) and in 1 of 88 for the student. The witnesses are the cells whose examples tell the true rule from the prefix.</p>
+    <p class="cap">Counts made after seeing the data. For the next training step: the digit has to come out of the student's own reasoning. In the first attempt it was replaced under a reasoning that ended in 0.</p>
   </section>
 
   <h2 id="viewer" class="vh">Run viewer</h2>
