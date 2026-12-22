@@ -196,6 +196,7 @@ button:focus-visible{{outline:2px solid var(--pe);outline-offset:3px}}
   <section id="crew" class="block">
     <h2>A model trained with a team reward</h2>
     <p>Can training on teamwork supply the first step? Qwen-Craft-Crew-4B (<a href="https://huggingface.co/blog/anakin87/qwen-craft-crew">Stefano Fiorucci, December 2026</a>) is Qwen3-4B-Instruct with an adapter trained by reinforcement learning in a crafting game: three agents share one model, message each other in free text and are all rewarded for the team's result. It never saw this task. Both the trained model and its base were run here as full populations.</p>
+    <p><a class="btn" id="crew-watch" href="#crew-runs">Watch these runs in the viewer</a></p>
     <p class="cap">Qwen-Craft-Crew-4B and Qwen3-4B-Instruct-2507 populations · world 1 · complete graph and lattice, two runs each · 80 rounds · rule name + signal 0–7 · 32,000 calls per model · preregistrations <code>AMENDMENT_LIFE_QWEN_CRAFTCREW_POP.md</code> and <code>AMENDMENT_LIFE_QWEN_INSTRUCT_POP.md</code>, each locked before that model's first population call; the second was locked after 20 rounds of the first Craft-Crew run had been read.</p>
     <h3>It starts more often than its base</h3>
     <p>In round 1 every inbox is empty, so a nonzero publication is a start. Nonzero publications per 100 decisions:</p>
@@ -409,13 +410,20 @@ $('lv-scrub').addEventListener('input', e => {{ stop(); round = +e.target.value;
 window.addEventListener('resize', draw);
 try {{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); }} catch(e) {{}}
 render();
-for (const b of document.querySelectorAll('.open-run')) b.addEventListener('click', () => {{
+function openCrew(topo, mode, r, target){{
   stop();
-  Object.assign(state,{{exp:'crew',model:'Qwen-Craft-Crew-4B',topo:b.dataset.graph,rep:'r1',mode:b.dataset.colour}});
-  round=Number(b.dataset.round); render();
+  Object.assign(state,{{exp:'crew',model:'Qwen-Craft-Crew-4B',topo:topo,rep:'r1',mode:mode}});
+  round=r; render();
+  document.querySelector(target).scrollIntoView({{block:'start'}});
+}}
+for (const b of document.querySelectorAll('.open-run')) b.addEventListener('click', () => {{
+  openCrew(b.dataset.graph, b.dataset.colour, Number(b.dataset.round), '.lv .ctrl');
   $('lv-scrub').focus({{preventScroll:true}});
-  document.querySelector('.lv .ctrl').scrollIntoView({{block:'start'}});
 }});
+const fromHash = () => {{ if (location.hash === '#crew-runs') openCrew('all', 'signal', 1, '.lv'); }};
+$('crew-watch').addEventListener('click', () => {{ if (location.hash === '#crew-runs') fromHash(); }});
+window.addEventListener('hashchange', fromHash);
+window.addEventListener('load', fromHash);
 }})();
 </script>
 </body></html>
