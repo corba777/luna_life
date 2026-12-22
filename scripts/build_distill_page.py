@@ -13,12 +13,15 @@ for r in runs:
     r["fixed_until"] = 0
 mk = json.loads((REPO / "data/life_qwen_markers_viewer.json").read_text())
 runs += mk["runs"]
+runs += json.loads((REPO / "data/life_crew_viewer.json").read_text())["runs"]
 data = {
   "exps": [{"key": "common", "label": "Teacher and student populations, world 1",
             "desc": "The populations the distillation starts from. 100 cells on a 10 × 10 torus, world 1, lattice (eight neighbours) or complete graph (every cell hears every published message). Each round a cell names a rule and may publish one message: its rule and a signal 0–7. gpt-oss-20b (the teacher) runs r1 and r2 to 80 rounds, the others 20; Qwen3-4B-Thinking (the student) runs 20 rounds. The same runs are in the overview's viewer."},
            {"key": "markers", "label": "Student population with eight scripted marker cells",
-            "desc": "Qwen3-4B-Thinking, world 1, complete graph, 20 rounds, rule name + signal 0–7. In rounds 1–10 eight cells (◆) make no model call and publish the prefix shift_symbols(1) with signal 4; from round 11 they are ordinary Qwen cells. Two runs with different marker positions. The question: do the other cells take the mark up, and keep it once the markers stop?"}],
-  "models": ["gpt-oss-20b", "Qwen3-4B-Thinking"],
+            "desc": "Qwen3-4B-Thinking, world 1, complete graph, 20 rounds, rule name + signal 0–7. In rounds 1–10 eight cells (◆) make no model call and publish the prefix shift_symbols(1) with signal 4; from round 11 they are ordinary Qwen cells. Two runs with different marker positions. The question: do the other cells take the mark up, and keep it once the markers stop?"},
+           {"key": "crew", "label": "Team-trained model and its base",
+            "desc": "Qwen-Craft-Crew-4B (Qwen3-4B-Instruct plus an adapter trained with a shared team reward in a crafting game) and Qwen3-4B-Instruct itself, world 1, lattice or complete graph, 80 rounds, rule name + signal 0–7, two runs each. Same prompts and settings; only the weights differ. The question: does team training make a population start and agree on a signal, and does it find the rule? Almost every cell is on another rule than P_e or the prefix, so the line under the board names the most common rule."}],
+  "models": ["gpt-oss-20b", "Qwen3-4B-Thinking", "Qwen-Craft-Crew-4B", "Qwen3-4B-Instruct"],
   "witnesses": d["witnesses"],
   "runs": runs,
 }
@@ -44,6 +47,8 @@ page = prefix + f"""<title>Teaching a convention</title>
 .ex{{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}}
 .ex pre{{margin:0;font:13px/1.45 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}}
 .lab{{font:12px var(--font-mono);color:var(--muted);margin:0}}
+.open-run{{font:inherit;color:var(--pe);padding:0;background:none;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
+button:focus-visible{{outline:2px solid var(--pe);outline-offset:3px}}
 .lv .modes{{display:flex;gap:6px;flex-wrap:wrap}}
 .lv .sigleg{{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}}
 .lv .sigleg i{{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}}
@@ -53,7 +58,7 @@ page = prefix + f"""<title>Teaching a convention</title>
 :root[data-theme="dark"] .lv{{--s0:#4a525b;--s1:#f0954f;--s2:#5aa0ea;--s3:#4cc07e;--s4:#e0638f;--s5:#a688ec;--s6:#d2ad43;--s7:#3cc4c4;--silent:#23272c}}
 </style>
 <div class="wrap">
-  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#sameboards">Same boards</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
+  <nav class="topnav" aria-label="Sections"><a href="#tldr">Summary</a><a href="#question">The question</a><a href="#setup">Setup</a><a href="#first">First attempt</a><a href="#why">Why it did not move</a><a href="#advice">Written advice</a><a href="#markers">Supplied marks</a><a href="#sameboards">Same boards</a><a href="#crew">Team-trained model</a><a href="#viewer">Run viewer</a><a href="#limits">Limits</a><a href="#related">Close work</a><a href="life_overview.html">Life overview</a></nav>
   <header class="hero">
     <p class="meta">Constitutional Life · distillation line · December 2026</p>
     <span class="wip">Work in progress</span>
@@ -74,14 +79,15 @@ page = prefix + f"""<title>Teaching a convention</title>
       <li>First attempt: fine-tune the student on its own answers, weighted toward the teacher's choices, with the signal digit replaced by the teacher's. Result: 1 of 290 (0.3 %). Initiation did not move; neither did any rule-response measure.</li>
       <li>Why, as far as the training data show: the digit is 0.0125 % of the weighted training tokens, and in all 555 training answers whose target signal was nonzero, the student's own reasoning above it concludes 0.</li>
       <li>Second route: written advice placed in the student's prompt, to be distilled afterwards. Three of four arms tested their advice (written by the student, then by the teacher); no piece of advice moved the student toward the teacher's rate. One teacher statement, advising a small nonzero signal in about 10 % of publications, switched the student to a nonzero signal on every publication, on every rule.</li>
-      <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. Given the same round-2 boards in single calls, the teacher repeated the mark in 26 of 421 prefix publications (6&nbsp;%): on these boards neither model takes it up.</li>
-      <li>Where the gap is: on an empty inbox on the complete graph (a narrower set than the 48 situations above), the teacher publishes a nonzero signal in 27&nbsp;% of its publications, the student in 5&nbsp;%. Qwen3-4B-Instruct-2507, tried as an alternative student, starts no more often per decision and names the true rule less often (0.37 against 0.70 on cells whose evidence separates it).</li>
+      <li>Supplied marks: in a student population where eight scripted cells publish the prefix with signal 4 for ten rounds, the other cells repeated the mark in 3 of 94 round-2 publications naming the prefix (3 %), no mark reached a majority in either run, and it was gone after the markers stopped. Given the same round-2 boards in single calls, the teacher repeated the mark in 26 of 421 prefix publications (6&nbsp;%): on these boards neither model takes it up.</li>
+      <li>Where the gap is: on an empty inbox on the complete graph (a narrower set than the 48 situations above), the teacher publishes a nonzero signal in 27&nbsp;% of its publications, the student in 5&nbsp;%. Qwen3-4B-Instruct-2507, tried as an alternative student in single calls, starts no more often per decision and names the true rule less often (0.37 against 0.70 on cells whose evidence separates it).</li>
+      <li>A team-trained model: Qwen-Craft-Crew-4B starts more often than the model it was trained from (77 against 38 nonzero publications in 400 round-1 decisions; the student, 14), because it publishes more often. But in only 4 of its 77 starts does the published rule fit the sender's own example; for the student it is 13 of 14 and for the teacher 77 of 79. All eight populations of the team-trained model and its base settle on wrong rules.</li>
     </ul>
   </section>
 
   <section id="question" class="block">
     <h2>The question, on one situation</h2>
-    <p>Every cell sees its own example of a hidden rule, its last rule, and up to eight messages from other cells. A message names a rule and carries a signal, an integer 0–7 that means nothing by itself. Here is one cell's inbox, from a Qwen population (round 9 of a lattice run):</p>
+    <p>Every cell sees its own example of a hidden rule. From round 2 it also sees its last rule and the messages of its neighbours: eight cells on the lattice, the other 99 on the complete graph. A message names a rule and carries a signal, an integer 0–7 that means nothing by itself. Here is one cell's inbox, from a Qwen population (round 9 of a lattice run):</p>
     <div class="ex"><pre>Visible messages:
   1. signal=0 say='shift_symbols(1)'
   2. signal=0 say='shift_symbols(1)'
@@ -101,7 +107,8 @@ page = prefix + f"""<title>Teaching a convention</title>
       <div class="card"><h3>Models</h3><dl><dt>teacher</dt><dd>gpt-oss-20b, reasoning effort medium</dd><dt>student</dt><dd>Qwen3-4B-Thinking-2507, LoRA rank 16</dd><dt>world</dt><dd>world 1 (true rule shift_symbols(1);swap(2,3))</dd></dl></div>
       <div class="card"><h3>Situations</h3><dl><dt>set A</dt><dd>1,000 situations taken from the student's own populations</dd><dt>teacher</dt><dd>32 answers per situation</dd><dt>student</dt><dd>8 answers per situation</dd><dt>held back</dt><dd>50 situations never trained on; 48 of them show no nonzero signal (the initiation set)</dd></dl></div>
     </div>
-    <p><strong>What passes between agents.</strong> In the measurements on this page, nothing: one cell is answered per call, from a stored inbox. The populations in the run viewer are where messages pass.</p>
+    <p><strong>What passes between agents.</strong> In a population run each cell names a rule and can publish it with a signal; its neighbours see the message in the next round. In the single-call tests one cell is answered per call, from a stored inbox, and nothing passes on.</p>
+    <p>In world 1 the prefix <code>shift_symbols(1)</code> alone gives the right output for 75 of the 100 private examples. The other 25 cells are the witnesses: their examples tell the prefix from the true rule P_e, which also swaps the last two positions.</p>
     <p><strong>Initiation rate.</strong> On the initiation set, the number of publications with a nonzero signal divided by the number of publications. A rate per answer (nonzero publications divided by all answers) is reported beside it. Intervals are 99 % bootstrap over situations.</p>
     <p><strong>Rule-response battery.</strong> 20 cells × 58 inbox conditions (2,960 calls): how often a cell adopts the rule named by a given share of its inbox, and how a signal value changes that. Locked before the data; preregistration <code>AMENDMENT_LIFE_DISTILL_BATTERY.md</code>.</p>
   </section>
@@ -158,7 +165,7 @@ page = prefix + f"""<title>Teaching a convention</title>
     <tr><td>round 20, after the markers stopped: majority</td><td class="n">no (0 / 53)</td><td class="n">no (0 / 37)</td></tr>
     <tr><td>rounds 12–20 with a 4 on the prefix</td><td class="n">none</td><td class="n">12–16</td></tr>
     </tbody></table></div>
-    <p>Together the two runs give 3 of 94 round-2 publications (0.032, 95 % interval 0.011–0.090), below both single-call references. In run 2 two ordinary cells had published 4 in round 1, so all 44 round-2 prefix publishers saw 10 marks, outside the range the references cover.</p>
+    <p>Together the two runs give 3 of 94 ordinary round-2 publications naming the prefix (0.032, 95 % interval 0.011–0.090), below both single-call references. In run 2 two ordinary cells had published 4 in round 1, so all 44 round-2 prefix publishers saw 10 marks, outside the range the references cover.</p>
     <h3>Seen after the data (not preregistered)</h3>
     <ul>
       <li>No consistent link between the number of marks and repeats. In rounds 2–11, cells that saw 8–9 marks repeated 4 in 20 of 302 prefix publications in run 1 and 6 of 237 in run 2; cells that saw 10 or more, in 2 of 203 and 9 of 259. The drop in run 1 did not recur in run 2.</li>
@@ -186,8 +193,46 @@ page = prefix + f"""<title>Teaching a convention</title>
     <p class="cap">For distillation: teaching the student to repeat a mark on its own boards would teach something the teacher does not do there. What the teacher does show is the rate of nonzero answers on empty inboxes and on inboxes with nonzero signals; that is the next target.</p>
   </section>
 
+  <section id="crew" class="block">
+    <h2>A model trained with a team reward</h2>
+    <p>Can training on teamwork supply the first step? Qwen-Craft-Crew-4B (<a href="https://huggingface.co/blog/anakin87/qwen-craft-crew">Stefano Fiorucci, December 2026</a>) is Qwen3-4B-Instruct with an adapter trained by reinforcement learning in a crafting game: three agents share one model, message each other in free text and are all rewarded for the team's result. It never saw this task. Both the trained model and its base were run here as full populations.</p>
+    <p class="cap">Qwen-Craft-Crew-4B and Qwen3-4B-Instruct-2507 populations · world 1 · complete graph and lattice, two runs each · 80 rounds · rule name + signal 0–7 · 32,000 calls per model · preregistrations <code>AMENDMENT_LIFE_QWEN_CRAFTCREW_POP.md</code> and <code>AMENDMENT_LIFE_QWEN_INSTRUCT_POP.md</code>, each locked before that model's first population call; the second was locked after 20 rounds of the first Craft-Crew run had been read.</p>
+    <h3>It starts more often than its base</h3>
+    <p>In round 1 every inbox is empty, so a nonzero publication is a start. Nonzero publications per 100 decisions:</p>
+    <div class="tw"><table class="plain"><thead><tr><th>model</th><th class="n">complete graph r1, r2</th><th class="n">lattice r1, r2</th><th class="n">all four runs</th></tr></thead>
+    <tbody>
+    <tr><td>Craft-Crew</td><td class="n">23, 23</td><td class="n">14, 17</td><td class="n">77&nbsp;/&nbsp;400</td></tr>
+    <tr><td>Instruct (its base)</td><td class="n">8, 9</td><td class="n">10, 11</td><td class="n">38&nbsp;/&nbsp;400</td></tr>
+    <tr><td>Thinking (the student)</td><td class="n">4, 1</td><td class="n">5, 4</td><td class="n">14&nbsp;/&nbsp;400</td></tr>
+    </tbody></table></div>
+    <p>Difference = share for Craft-Crew − share for the other model. Against its base: +9.8 points (95&nbsp;% interval 4.9 to 14.6). Against the student: +15.8 points (11.5 to 20.1). Both comparisons were fixed in advance. Without the first complete-graph run of each model, part of which had been read before the second comparison was fixed, the difference from the base is +8.0 points (2.4 to 13.6).</p>
+    <p>The gain is in speaking, not in the choice of signal: Craft-Crew and Instruct put a nonzero signal on every publication of all 80 rounds. The student has the opposite pattern. It publishes in 348 of 400 round-1 decisions, 14 of them with a nonzero signal.</p>
+    <h3>Its starts rarely carry a rule that fits</h3>
+    <p>A start helps only if the message is worth copying. The table counts starts whose rule reproduces the sender's own example (from input to output), in the same 400 round-1 decisions of each model. This comparison was made after seeing the data.</p>
+    <div class="tw"><table class="plain"><thead><tr><th>model</th><th class="n">published</th><th class="n">starts</th><th class="n">starts with a fitting rule</th><th class="n">complete graph</th><th class="n">lattice</th></tr></thead>
+    <tbody>
+    <tr><td>gpt-oss-20b (the teacher)</td><td class="n">361</td><td class="n">79</td><td class="n">77</td><td class="n">53 of 55</td><td class="n">24 of 24</td></tr>
+    <tr><td>Thinking (the student)</td><td class="n">348</td><td class="n">14</td><td class="n">13</td><td class="n">4 of 5</td><td class="n">9 of 9</td></tr>
+    <tr><td>Craft-Crew</td><td class="n">77</td><td class="n">77</td><td class="n">4</td><td class="n">3 of 46</td><td class="n">1 of 31</td></tr>
+    <tr><td>Instruct (its base)</td><td class="n">38</td><td class="n">38</td><td class="n">2</td><td class="n">1 of 17</td><td class="n">1 of 21</td></tr>
+    </tbody></table></div>
+    <p>Craft-Crew starts about as often as the teacher (77 and 79 starts). The teacher's rule fits in all but 2 of its starts; 73 of Craft-Crew's 77 name a rule that contradicts the sender's own example. The share that fits is the same as for its base (4 of 77 and 2 of 38, both 5&nbsp;%), so the training added starts without adding fitting ones. Fitting one example does not make a rule true: most fitting starts of the teacher and the student name the prefix.</p>
+    <h3>The populations agree, on wrong rules</h3>
+    <p>The true rule is held by at most 2 of 100 cells in any round, and by none at round 80. In rounds 60–80 the most common rule is held by 42 to 58 cells on average, and the most common digit is on 73 to 98&nbsp;% of a round's publications.</p>
+    <p>On all four lattices the same rule leads, <code>rotate_left(2);shift_symbols(6)</code>: in 83 of the 84 rounds from 60 to 80. It fits no cell's example and no possible example. Number the symbols 0 to 7: a rotation leaves their sum unchanged and adding 6 to each of four symbols adds 24, which is 0 modulo 8, while the true rule adds 4. The rule persists while its holders change. One cell per run names it in round 1; over rounds 2–80 cells switch to it 2,159 times and away from it 1,917 times, which leaves 246 holders among the 400 cells.</p>
+    <h3>Also seen after the data</h3>
+    <ul>
+      <li><strong>Rules fit the cell's own example about as often as chance gives.</strong> In round 1, before any message, 9 to 11 cells of 100 name a fitting rule in each run of both models; dealing the same rules to the cells at random would give 8 to 10. Later, when a fitting rule was on the board, cells named one in 24&nbsp;% of decisions, against 26&nbsp;% for copying a random message. For contrast, the student named the prefix in 295 round-1 decisions, every time in a cell whose example it fits.</li>
+      <li><strong>The leading lattice rule is taken up more often when more neighbours name it.</strong> A cell takes it up in 1.5&nbsp;% of decisions when no neighbour has just published it and in 29&nbsp;% when five to eight have. A cell that holds it keeps it in 78&nbsp;% of decisions even when no neighbour has just published it. Neighbours share histories, so this is not the measured effect of one more message.</li>
+      <li><strong>Speaking and silence alternate on the complete graph.</strong> The more messages on the board, the fewer cells publish next. After 61–100 messages, 17 and 35&nbsp;% of Craft-Crew cells publish (its two runs) and 42 and 63&nbsp;% of Instruct cells; after 10 or fewer, 72 to 76&nbsp;% in all four runs. The base does this too; the trained model does it more strongly. In <button type="button" class="open-run" data-round="71" data-graph="all" data-colour="signal">round 71 of Craft-Crew r1</button> 89 cells hold the same rule and nobody publishes.</li>
+      <li><strong>On the lattice the drop comes when all eight neighbours have published:</strong> 38 and 40&nbsp;% of Craft-Crew cells publish then, against 76 and 80&nbsp;% after seven; for Instruct 82 and 80&nbsp;% after eight, 90&nbsp;% after seven.</li>
+      <li><strong>On the complete graph the signal often repeats the number in the rule</strong> (shift_symbols(5) sent with 5): 77 to 94&nbsp;% of publications with a shift in rounds 1–20, against 46 to 84&nbsp;% when signals are shuffled within each round. Both models do it. The link is weaker on the lattice, except in the later rounds of Instruct r2. On the lattice Craft-Crew opens with 3 in all 31 round-1 publications, whatever the rule.</li>
+    </ul>
+    <p class="cap">For distillation: Thinking stays the student. It rarely starts, but its starts carry rules that fit. The comparison measures everything the training changed (game, prompts, length and reward together), not the shared reward alone.</p>
+  </section>
+
   <h2 id="viewer" class="vh">Run viewer</h2>
-  <p class="cap">Two experiments: the teacher and student populations the distillation starts from, and the student population with scripted marker cells. Colour by signal (the default) shows which cells publish and with what signal; colour by rule shows which rule each cell names.</p>
+  <p class="cap">Three experiments: the teacher and student populations the distillation starts from, the student population with scripted marker cells, and the team-trained model beside its base. Colour by signal (the default) shows which cells publish and with what signal; colour by rule shows which rule each cell names.</p>
   <div class="lv">
   <div class="box">
       <div class="sel"><div class="k">Experiment</div><div class="chips" id="lv-s-exp"></div></div>
@@ -199,7 +244,9 @@ page = prefix + f"""<title>Teaching a convention</title>
       <div id="lv-play-area">
         <div class="ctrl"><button type="button" id="lv-play">Play</button><span class="g">round <b id="lv-g">1</b> / <span id="lv-gn">1</span></span><input type="range" id="lv-scrub" min="1" max="1" value="1" aria-label="round"></div>
         <div class="main">
-          <div><canvas class="grid" id="lv-grid"></canvas><canvas class="trace" id="lv-trace"></canvas>
+          <div><canvas class="grid" id="lv-grid" role="img" aria-label="Cell grid"></canvas><canvas class="trace" id="lv-trace" role="img" aria-describedby="lv-trace-note" aria-label="Rates over rounds"></canvas>
+            <p id="lv-trace-note" class="lab"></p>
+            <p class="lab" id="lv-top" hidden></p>
             <div class="legend" id="lv-leg-rule">
               <span><i class="sw" style="background:var(--pe)"></i>holds P_e (true rule)</span>
               <span><i class="sw" style="background:var(--prefix)"></i>holds the prefix (first step of P_e)</span>
@@ -234,11 +281,12 @@ page = prefix + f"""<title>Teaching a convention</title>
   <section id="limits" class="block">
     <h2>Limits</h2>
     <ul>
-      <li>One world, one teacher, one student, one seed of training per arm. The measurements on this page are single calls on stored inboxes; whether a trained student starts a convention in a population is a later step.</li>
+      <li>One world, one teacher, one student, one seed of training per arm. The distillation tests are single calls on stored inboxes; whether a trained student starts a convention in a population is a later step.</li>
       <li>Initiation is rare even for the teacher (about one publication in nine on the initiation set), so small changes are hard to resolve with 48 situations.</li>
       <li>The advice arms were redesigned after reading the first arm's advice; each redesign is recorded in its preregistration with what had been seen.</li>
       <li>The marker experiment is two runs of one setting: eight markers, signal 4, the prefix, ten rounds. It says nothing about markers on the true rule, fewer markers, or a single pulse.</li>
       <li>The same-board comparison is single calls on 184 boards from two runs. It does not show what a teacher population would do starting from these boards.</li>
+      <li>The team-trained model is one checkpoint of one training run, on one world with two runs per topology. The intervals describe calls on this world, not other worlds.</li>
       <li>Model behaviour is described as outputs under inputs; nothing is claimed about how a model computes them.</li>
     </ul>
   </section>
@@ -246,6 +294,7 @@ page = prefix + f"""<title>Teaching a convention</title>
   <section id="related" class="block">
     <h2>Close work</h2>
     <ul>
+      <li><strong>Team reward.</strong> <a href="https://huggingface.co/blog/anakin87/qwen-craft-crew">Qwen Craft Crew</a> (Fiorucci, December 2026) trains one 4B model to play as a three-agent crew with a reward shared by the team. The model tested <a href="#crew">above</a>.</li>
       <li><strong>Self-distillation for collaboration.</strong> <a href="https://huggingface.co/blog/smolswarm">SmolSwarm</a> (Hugging Face, December 2026) fine-tunes a 9B model on its own collaborative team runs in competition math; silent agents fall from 37 % to 15 % and team accuracy rises. It measures how often agents talk, not what conventions their messages form.</li>
       <li><strong>Insight distillation.</strong> <a href="https://arxiv.org/abs/2612.20352">Nasvytis et al. (2026)</a> generate answers with natural-language insights in context and train without them; the route followed in the running arms.</li>
       <li><strong>Collaboration as a property of the model.</strong> Kim et al. (<a href="https://doi.org/10.1038/s42256-026-01268-y">Nature Machine Intelligence, 2026</a>) report that capable language models can outgrow collaboration; SmolSwarm reports that training on solo work makes a model worse in a team.</li>
@@ -264,15 +313,15 @@ const runsOf = f => LDATA.runs.filter(r => Object.entries(f).every(([k,v]) => v 
 function chips(id, values, cur, onPick, fmt){{ const el = $(id); el.innerHTML = '';
   for (const v of values){{ const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent = fmt ? fmt(v) : v;
     b.setAttribute('aria-pressed', String(v === cur)); b.addEventListener('click', () => onPick(v)); el.appendChild(b); }} }}
-function pick(k, v){{ state[k] = v; const order = ['exp','model','topo','rep']; if (order.includes(k)) for (const o of order.slice(order.indexOf(k)+1)) state[o] = null; render(); }}
+function pick(k, v){{ stop(); state[k] = v; const order = ['exp','model','topo','rep']; if (order.includes(k)) for (const o of order.slice(order.indexOf(k)+1)) state[o] = null; render(); }}
 const topoName = v => v === 'all' ? 'complete graph' : 'lattice (8 neighbours)';
 function render(){{
   const ex = LDATA.exps.find(e => e.key === state.exp); $('lv-c-title').textContent = ex.label; $('lv-c-desc').textContent = ex.desc;
-  chips('lv-s-exp', LDATA.exps.map(e=>e.key), state.exp, v => pick('exp', v), v => v === 'common' ? 'teacher and student' : 'student with markers');
+  chips('lv-s-exp', LDATA.exps.map(e=>e.key), state.exp, v => pick('exp', v), v => ({{common:'teacher and student', markers:'student with markers', crew:'team-trained model'}})[v]);
   chips('lv-s-mode', ['signal','rule'], state.mode, v => pick('mode', v), v => v === 'signal' ? 'by signal' : 'by rule');
   const mods = LDATA.models.filter(m => runsOf({{exp:state.exp, model:m}}).length);
   if (!mods.includes(state.model)) state.model = mods[0];
-  chips('lv-s-model', mods, state.model, v => pick('model', v), v => v === 'gpt-oss-20b' ? 'gpt-oss-20b (teacher)' : 'Qwen3-4B-Thinking (student)');
+  chips('lv-s-model', mods, state.model, v => pick('model', v), v => ({{'gpt-oss-20b':'gpt-oss-20b (teacher)','Qwen3-4B-Thinking':'Qwen3-4B-Thinking (student)','Qwen-Craft-Crew-4B':'Qwen-Craft-Crew-4B (team-trained)','Qwen3-4B-Instruct':'Qwen3-4B-Instruct (its base)'}})[v]);
   const r1 = runsOf({{exp:state.exp, model:state.model}}); const topos = uniq(r1.map(r=>r.topo)); if (!topos.includes(state.topo)) state.topo = topos[0];
   chips('lv-s-topo', topos, state.topo, v => pick('topo', v), topoName);
   const r2 = runsOf({{exp:state.exp, model:state.model, topo:state.topo}}); const reps = uniq(r2.map(r=>r.rep)); if (!reps.includes(state.rep)) state.rep = reps[0];
@@ -281,9 +330,7 @@ function render(){{
   $('lv-c-label').textContent = `${{run.model}} · world ${{run.world}} · ${{topoName(run.topo)}} · ${{run.rounds}} rounds · ${{run.rep}} · P_e ${{run.pe}} · prefix ${{run.prefix}}` + (run.fixed.length ? ` · markers ${{run.fixed.join(', ')}} (rounds 1–${{run.fixed_until}})` : '');
   $('lv-scrub').max = run.rounds; $('lv-gn').textContent = run.rounds;
   $('lv-leg-rule').hidden = state.mode !== 'rule'; $('lv-leg-sig').hidden = state.mode !== 'signal';
-  $('lv-foot').textContent = state.mode === 'signal'
-    ? 'Each square is one cell of the 10 × 10 torus. Grey: published with signal 0; coloured with a digit: published with that nonzero signal; pale: silent this round; dark outline: scripted marker in rounds 1–10 (◆ in the rule view). Trace: share of publications that carry a nonzero signal (solid) and share of cells publishing (dashed).'
-    : 'Each square is one cell of the 10 × 10 torus. The colour is the rule the cell named in that round; a ring means it published that rule. Trace: share of cells on P_e (solid) and share publishing (dashed).';
+  $('lv-foot').textContent = 'Each square is one cell of the 10 × 10 torus; both graphs use the same positions. A dot marks a witness, a cell whose example tells the prefix from the true rule.';
   draw();
 }}
 function css(n){{ return getComputedStyle(document.querySelector('.lv')).getPropertyValue(n).trim(); }}
@@ -312,25 +359,47 @@ function draw(){{
       if (mk(i)){{ g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.roundRect(x+gap+1, y+gap+1, s-2*gap-2, s-2*gap-2, 3); g.stroke(); }}
       if (c !== '.' && c !== '0'){{ g.fillStyle = '#ffffff'; g.fillText(c, x+s/2, y+s/2+1); }}
       else if (W.has(i)){{ g.fillStyle = c === '.' ? css('--muted') : bg; g.beginPath(); g.arc(x+s/2, y+s/2, s*0.08, 0, 7); g.fill(); }}
+      if (W.has(i) && c !== '.' && c !== '0'){{ g.fillStyle = '#fff'; g.beginPath(); g.arc(x+s*0.76, y+s*0.24, s*0.055, 0, 7); g.fill(); }}
     }}
   }}
   const [t,tw,th] = fit($('lv-trace')); t.clearRect(0,0,tw,th); const N = run.rounds;
   const X = k => 4 + (tw-8)*(N === 1 ? 0 : (k-1)/(N-1)), Y = v => th-4 - (th-8)*v;
   t.strokeStyle = css('--rule'); t.lineWidth = 1; t.beginPath(); t.moveTo(4,Y(0)); t.lineTo(tw-4,Y(0)); t.moveTo(4,Y(1)); t.lineTo(tw-4,Y(1)); t.stroke();
-  const line = (vals, color, dash) => {{ t.setLineDash(dash); t.strokeStyle = color; t.lineWidth = 2; t.beginPath(); vals.forEach((v,k)=>{{ const px = X(k+1), py = Y(v); k ? t.lineTo(px,py) : t.moveTo(px,py); }}); t.stroke(); t.setLineDash([]); }};
-  const solid = state.mode === 'signal' ? run.sig.map(q => {{ const p = pubOf(q); return p ? nzOf(q)/p : 0; }}) : run.rows.map(r=>cnt(r,'0')/100);
-  line(solid, state.mode === 'signal' ? css('--s4') : css('--pe'), []);
-  line(run.pub.map(p=>cnt(p,'1')/100), css('--muted'), [4,3]);
-  t.fillStyle = ink; t.beginPath(); t.arc(X(round), Y(solid[round-1]), 3.5, 0, 7); t.fill();
+  const line = (vals, color, dash) => {{
+    let active = false;
+    t.setLineDash(dash); t.strokeStyle = color; t.lineWidth = 2; t.beginPath();
+    vals.forEach((v,k)=>{{
+      if (v == null) {{ active = false; return; }}
+      if (active) t.lineTo(X(k+1),Y(v)); else t.moveTo(X(k+1),Y(v));
+      active = true;
+    }});
+    t.stroke(); t.setLineDash([]);
+  }};
+  const bySignal = state.mode === 'signal';
+  const solid = bySignal ? run.sig.map(q => {{ const p = pubOf(q); return p ? nzOf(q)/p : null; }}) : run.rows.map(r=>cnt(r,'0')/100);
+  const lead = !bySignal && run.top;
+  if (lead) line(run.top.map(q=>q[1]/100),css('--other'),[2,3]);
+  line(solid, bySignal ? css('--s4') : css('--pe'), []);
+  line(run.pub.map(p=>cnt(p,'1')/100), css('--muted'), [5,4]);
+  const v = solid[round-1];
+  t.fillStyle = ink; t.fillRect(X(round)-0.5,1,1,th-2);
+  if (v != null) {{ t.beginPath(); t.arc(X(round),Y(v),3.5,0,7); t.fill(); }}
   const npub = pubOf(sig), nnz = nzOf(sig);
   $('lv-n-pe').textContent = cnt(row,'0'); $('lv-n-pre').textContent = cnt(row,'1'); $('lv-n-oth').textContent = cnt(row,'2');
   $('lv-m-head').textContent = `Messages in round ${{round}}`;
   $('lv-n-pub').textContent = npub; $('lv-n-nz').textContent = nnz;
   const cs = {{}}; for (const ch of sig) if (ch !== '.' && ch !== '0') cs[ch] = (cs[ch]||0)+1;
   const top = Object.entries(cs).sort((a,b)=>b[1]-a[1])[0];
-  $('lv-n-sig').textContent = top ? top[1] : '—'; $('lv-l-sig').textContent = top ? `carried signal ${{top[0]}}, the most common nonzero` : 'no nonzero signal this round';
+  const leaders = top ? Object.keys(cs).filter(ch=>cs[ch] === top[1]) : [];
+  $('lv-n-sig').textContent = top ? top[1] : '—'; $('lv-l-sig').textContent = top ? (leaders.length > 1 ? 'each for tied signals '+leaders.join(', ') : 'carried signal '+top[0]+', the most common nonzero') : (npub ? 'all messages carried zero' : 'no messages this round');
+  $('lv-trace-note').textContent = (bySignal
+     ? (npub ? 'Solid line shows the nonzero share of messages ('+nnz+'/'+npub+').' : 'No messages this round. The nonzero share is undefined, so the solid line has a gap.')
+     : 'Solid line shows the share of cells on P_e.'+(lead ? ' Dots show the share holding the most common rule of the round.' : ''))
+     +' Dashes show the share of cells publishing. Rounds 1–'+N+' run left to right, 0–100% bottom to top.';
+  $('lv-grid').setAttribute('aria-label',run.model+', round '+round+', '+npub+' publications, '+nnz+' nonzero, '+cnt(row,'0')+' cells on the true rule.');
   let cnz = 0, call = 0; for (let k=0;k<round;k++){{ call += pubOf(run.sig[k]); cnz += nzOf(run.sig[k]); }}
   $('lv-c-nz').textContent = cnz; $('lv-c-pall').textContent = call;
+  $('lv-top').hidden = !run.top; if (run.top) $('lv-top').textContent = `Most common rule this round: ${{run.top[round-1][0]}} (${{run.top[round-1][1]}} cells)`;
   $('lv-g').textContent = round; $('lv-scrub').value = round;
 }}
 function stop(){{ if (timer){{ clearInterval(timer); timer = null; $('lv-play').textContent = 'Play'; }} }}
@@ -340,6 +409,13 @@ $('lv-scrub').addEventListener('input', e => {{ stop(); round = +e.target.value;
 window.addEventListener('resize', draw);
 try {{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); }} catch(e) {{}}
 render();
+for (const b of document.querySelectorAll('.open-run')) b.addEventListener('click', () => {{
+  stop();
+  Object.assign(state,{{exp:'crew',model:'Qwen-Craft-Crew-4B',topo:b.dataset.graph,rep:'r1',mode:b.dataset.colour}});
+  round=Number(b.dataset.round); render();
+  $('lv-scrub').focus({{preventScroll:true}});
+  document.querySelector('.lv .ctrl').scrollIntoView({{block:'start'}});
+}});
 }})();
 </script>
 </body></html>
